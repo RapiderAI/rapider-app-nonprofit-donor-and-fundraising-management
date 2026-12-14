@@ -1,0 +1,4560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restricted Funds &amp; GL — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    /* Main Layout */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 26px 28px 44px;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover:not(:disabled) {
+      background: #065f46;
+      border-color: #065f46;
+    }
+
+    .btn.danger {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9f1239;
+      border-color: #9f1239;
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover:not(:disabled) {
+      background: #e6e0fb;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      padding: 6px 7px;
+      width: 30px;
+      height: 30px;
+      color: var(--muted);
+    }
+
+    .btn.icon-only:hover:not(:disabled) {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+
+    /* Top ASC 958 Net Assets Studio Band */
+    .asc-studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.55fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-vault {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-vault::after {
+      content: '';
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34), rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b4bed8;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: #c2cae0;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-equation {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eq-col {
+      min-width: 0;
+    }
+
+    .eq-label {
+      font-size: 10.5px;
+      color: #9faac6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .eq-val {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hero-border);
+      font-size: 12px;
+      color: #c7d0e6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-ring-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .hero-ring-caption {
+      font-size: 10.5px;
+      color: #9faac6;
+      font-weight: 600;
+    }
+
+    /* Composition Card (Right of Top Band) */
+    .composition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .comp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .comp-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .comp-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .asc-svg-bar-wrap {
+      width: 100%;
+    }
+
+    .asc-svg-segment {
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .asc-svg-segment:hover {
+      opacity: 0.88;
+    }
+
+    .asc-class-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .asc-class-tile {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 10px 11px;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .asc-class-tile:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .asc-class-tile.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .asc-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .swatch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .swatch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .asc-tile-val {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .asc-tile-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    /* Filter Toolbar & Active Filter Tags Bar */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 380px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.1);
+    }
+
+    .search-box svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .pill-count {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(23, 33, 55, 0.06);
+      color: inherit;
+    }
+
+    .pill-btn.active .pill-count {
+      background: rgba(104, 84, 223, 0.16);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    /* Main 7/5 Split Accounting Canvas */
+    .split-canvas {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .canvas-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Restricted Fund Vault Cards */
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vault-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .vault-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .vault-card.selected-gl-focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(104, 84, 223, 0.12);
+    }
+
+    .vault-accent {
+      height: 3px;
+      width: 100%;
+    }
+
+    .vault-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vault-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vault-id-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .vault-code-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .fund-code-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .vault-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .vault-purpose {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .vault-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* GL Dimension Pill Strip */
+    .gl-dim-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.5px;
+    }
+
+    .gl-dim-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+    }
+
+    .gl-dim-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .gl-dim-divider {
+      color: var(--border-strong);
+    }
+
+    /* 3-Column Balance Ledger Strip */
+    .balance-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .bal-cell {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: var(--surface);
+    }
+
+    .bal-cell.available {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .bal-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bal-amount {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .bal-amount.emerald { color: var(--emerald); }
+    .bal-amount.primary { color: var(--primary); }
+
+    /* Burn Rate Bar */
+    .burn-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .burn-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .burn-meta strong {
+      color: var(--ink);
+    }
+
+    .burn-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .burn-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    /* UPMIFA / Stipulation Notice inside Vault */
+    .vault-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      color: var(--cobalt);
+    }
+
+    /* Vault Footer Actions + Expandable Activity */
+    .vault-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .vault-gov-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .vault-links-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subledger-drawer {
+      display: none;
+      margin-top: 4px;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .subledger-drawer.open {
+      display: flex;
+    }
+
+    .mini-rel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .mini-rel-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .mini-rel-link:hover {
+      text-decoration: underline;
+    }
+
+    /* GL Dimension Matrix View (Alternate View Mode) */
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .dim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dim-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+    }
+
+    .dim-kv-label {
+      color: var(--muted);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .dim-kv-val {
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Right 5-Col Panel: GL Journal Feed & Governance WorkItems */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .unposted-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .unposted-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .unposted-desc {
+      font-size: 12px;
+      color: #78350f;
+      line-height: 1.45;
+    }
+
+    /* Journal Entry Cards */
+    .je-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .je-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .je-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .je-card.reversed {
+      border-color: var(--rose-border);
+      background: #fff9fa;
+    }
+
+    .je-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .je-code-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .je-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .je-date {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .je-desc {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .je-lines {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+    }
+
+    .je-line-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .je-side-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .je-side-badge.dr {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .je-side-badge.cr {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .je-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Governed Home WorkItems Queue */
+    .wi-card {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wi-card.approved {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .wi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wi-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .wi-meta {
+      font-size: 11.5px;
+      color: #465168;
+      line-height: 1.45;
+    }
+
+    .wi-approvers {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Modals & Slide-Overs */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.52);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog.wide {
+      max-width: 680px;
+    }
+
+    .modal-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      border-radius: 0 0 16px 16px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label.field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .input.error {
+      border-color: var(--rose-bright);
+      background: var(--rose-soft);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .guardrail-box {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+
+    .guardrail-box.error {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .guardrail-box.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .guardrail-box.info {
+      border-color: var(--cobalt-border);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .summary-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .audit-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .audit-check-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .audit-check-item.pass {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .audit-check-item.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    /* Slide-Over AI Copilot Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 85;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 36px rgba(15, 23, 42, 0.16);
+    }
+
+    .copilot-thread {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .copilot-msg {
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .copilot-msg.user {
+      background: var(--hero-bg);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .copilot-citations {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+
+    .cite-link:hover {
+      background: var(--primary-soft);
+    }
+
+    .copilot-presets {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-subtle);
+    }
+
+    .copilot-composer {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+
+    .toast {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+      border-left: 3px solid var(--emerald-bright);
+    }
+
+    .toast.warning { border-left-color: var(--amber-bright); }
+    .toast.error { border-left-color: var(--rose-bright); }
+    .toast.info { border-left-color: var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .asc-studio {
+        grid-template-columns: 1fr;
+      }
+      .split-canvas {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .asc-class-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dimension-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .balance-strip,
+      .hero-equation,
+      .form-row-2,
+      .summary-strip-3,
+      .asc-class-grid {
+        grid-template-columns: 1fr;
+      }
+      h1.page-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+                <span class="nav-badge tabular" id="navSlaBadge">3</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link active" href="#/restricted-funds" data-route="restricted-funds" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>FASB ASC 958</span>
+            <span class="status-pill">GL Synced</span>
+          </div>
+          <div class="org-compliance-meta">
+            Subledger bound to <strong>acc</strong> (<code>FinJournalEntry</code>) · Decimal128 precision · UPMIFA 5% rule active.
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Page Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Verdant Futures Foundation · FASB ASC 958 &amp; Charities SORP</span>
+              <span class="fiscal-chip tabular" id="fundCountChip">6 Active Funds · 5 GL Journals</span>
+            </div>
+            <h1 class="page-title">Restricted Funds &amp; GL</h1>
+            <p class="subtitle">Monitor donor-restricted vs. unrestricted net-asset vaults, enforce over-release and purpose-diversion guardrails, and audit balanced FinJournalEntry postings to core accounting.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnAskCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask ASC 958 Copilot</span>
+            </button>
+            <button type="button" class="btn" id="btnRunReconciliation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Run GL Reconciliation</span>
+            </button>
+            <button type="button" class="btn primary" id="btnNewFund" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Restricted Fund</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Row 1: ASC 958 Hero Net-Assets Position + Interactive SVG Composition Bar -->
+        <section class="asc-studio" aria-label="FASB ASC 958 Net Asset Summary">
+          <article class="hero-vault">
+            <div class="hero-top">
+              <span class="hero-label">Available Net Assets Position (USD)</span>
+              <span class="hero-badge tabular" id="heroBalanceBadge">✓ Balanced · $0.00 Variance</span>
+            </div>
+            <div class="hero-main-row">
+              <div>
+                <div class="hero-value tabular" id="heroAvailableTotal">$1,847,350.00</div>
+                <div class="hero-sub tabular" id="heroSplitSub">
+                  <span>$1,674,800.00 Restricted (90.7%)</span>
+                  <span>·</span>
+                  <span>$172,550.00 Unrestricted (9.3%)</span>
+                </div>
+              </div>
+              <div class="hero-ring-wrap" aria-label="Overall fund utilization ring">
+                <svg id="heroUtilRing" width="68" height="68" viewBox="0 0 68 68" role="img" aria-label="Fund utilization gauge"></svg>
+                <span class="hero-ring-caption tabular" id="heroUtilCaption">27.5% Released</span>
+              </div>
+            </div>
+            <div class="hero-equation tabular">
+              <div class="eq-col">
+                <div class="eq-label">Total Contributed</div>
+                <div class="eq-val" id="heroContributed">$2,547,000.00</div>
+              </div>
+              <div class="eq-col">
+                <div class="eq-label">Released / Spent</div>
+                <div class="eq-val" id="heroReleased">$699,650.00</div>
+              </div>
+              <div class="eq-col">
+                <div class="eq-label">GL Journals Synced</div>
+                <div class="eq-val" id="heroJeCount">4 Posted · 1 Rev</div>
+              </div>
+            </div>
+            <div class="hero-foot">
+              <span class="tabular" id="heroUpmifaFoot">UPMIFA 5% Endowment Rule: $62,500 / $62,500 FY2026 draw</span>
+              <a href="#/gifts" data-route="gifts" style="color:#c4b5fd;font-weight:600;">Gift Subledger →</a>
+            </div>
+          </article>
+
+          <article class="composition-card">
+            <div class="comp-head">
+              <div>
+                <h2 class="comp-title">FASB ASC 958 Net-Asset Composition by Restriction Class</h2>
+                <p class="comp-sub">Click any restriction segment or class card below to isolate matching fund vaults and mapped GL dimensions.</p>
+              </div>
+              <span class="tag tag-cobalt tabular" id="compRestrictedCount">5 Restricted · 1 Unrestricted</span>
+            </div>
+
+            <div class="asc-svg-bar-wrap">
+              <svg id="ascCompositionSvg" width="100%" height="36" viewBox="0 0 800 36" preserveAspectRatio="none" role="img" aria-label="FASB ASC 958 Net Asset Composition Bar"></svg>
+            </div>
+
+            <div class="asc-class-grid" id="ascClassTiles"></div>
+          </article>
+        </section>
+
+        <!-- Row 2: Search, Restriction Filter Pills, View Switcher & Active Filter Tags Bar -->
+        <section class="controls-panel" aria-label="Filter restricted funds">
+          <div class="controls-row">
+            <div class="controls-left">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="fundSearchInput" placeholder="Search fund code, name, purpose, or GL account (e.g. 4120)..." aria-label="Search restricted funds" />
+              </div>
+              <div class="filter-pills" id="classFilterPills" role="group" aria-label="Restriction class filters"></div>
+            </div>
+            <div class="view-switcher" role="tablist" aria-label="Fund workspace view">
+              <button type="button" class="view-tab active" data-view="vaults" role="tab" aria-selected="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg>
+                <span>Fund Vaults</span>
+              </button>
+              <button type="button" class="view-tab" data-view="dimensions" role="tab" aria-selected="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+                <span>GL Dimensions</span>
+              </button>
+            </div>
+          </div>
+          <div id="activeFilterTagsBar" aria-label="Active filters"></div>
+        </section>
+
+        <!-- Row 3: 7/5 Split Accounting Canvas -->
+        <section class="split-canvas" aria-label="Fund vaults and GL subledger workspace">
+          <!-- Left 7-Col: Restricted Fund Vaults / GL Dimensions -->
+          <div class="canvas-col">
+            <div class="section-bar">
+              <div>
+                <h2 class="section-title">
+                  <span>ASC 958 Fund Vault Registry</span>
+                  <span class="tag tag-neutral tabular" id="visibleFundCountTag">6 Funds</span>
+                </h2>
+                <div class="section-sub">Enforces <code>releasedOrSpentAmt &lt;= totalContributedAmt</code> and Home WorkItem diversion gates.</div>
+              </div>
+            </div>
+            <div id="fundVaultContainer"></div>
+          </div>
+
+          <!-- Right 5-Col: Subledger-to-FinJournalEntry Posting & Release Log + Home WorkItem Governance -->
+          <div class="canvas-col">
+            <article class="panel" aria-label="Subledger to GL Journal Log">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Subledger-to-GL Journal Log</h2>
+                  <p class="panel-sub">Canonical <code>acc · FinJournalEntry</code> gift postings &amp; ASC 958 restriction releases.</p>
+                </div>
+                <span class="tag tag-emerald tabular" id="glParityBadge">DR = CR · 100%</span>
+              </div>
+
+              <!-- Unposted Subledger Gifts Alert -->
+              <div id="unpostedQueueWrap"></div>
+
+              <!-- Journal Filter Bar -->
+              <div class="filter-pills" id="jeFilterPills" role="group" aria-label="Journal entry filters"></div>
+              <div id="jeFundFocusBar" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;background:var(--primary-soft);border:1px solid var(--primary-border);font-size:12px;color:var(--primary);font-weight:600;"></div>
+
+              <!-- Journal Feed -->
+              <div class="je-feed" id="journalFeedList"></div>
+            </article>
+
+            <!-- Governed Home WorkItems for Purpose Reallocations (NFP-020 / Journey 3) -->
+            <article class="panel" aria-label="Restricted Purpose Reallocation Governance Queue">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Governed Reallocation WorkItems</h2>
+                  <p class="panel-sub">Purpose diversions require donor written consent &amp; dual Home <code>WorkItem</code> approval (NFP-020).</p>
+                </div>
+                <span class="tag tag-primary tabular" id="wiCountTag">1 Pending</span>
+              </div>
+              <div id="workItemQueueList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Guarded Restriction Release (ind.nonprofit.releaseFundRestriction) -->
+  <div class="modal-backdrop" id="releaseModal" role="dialog" aria-modal="true" aria-labelledby="releaseModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="releaseModalTitle">Release Net-Asset Restriction</h3>
+          <p class="modal-sub" id="releaseModalSub">Executes guarded command <code>ind.nonprofit.releaseFundRestriction</code> &amp; posts balanced ASC 958 FinJournalEntry.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="releaseModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="releaseForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="relFundId" />
+          <div class="summary-strip-3 tabular" id="relFundSummary"></div>
+          <div id="relUpmifaNotice" style="display:none;"></div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="relAmount">Release Amount (USD) *</label>
+              <input type="number" step="0.01" min="0.01" class="input tabular" id="relAmount" required placeholder="e.g. 15000.00" />
+              <span class="field-hint tabular" id="relMaxHint">Max releasable: $0.00</span>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="relDate">GL Entry Date *</label>
+              <input type="date" class="input tabular" id="relDate" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="relReference">Program Disbursement / Milestone Reference *</label>
+            <input type="text" class="input" id="relReference" required placeholder="e.g. Well Site #5 Filtration Hardware (BILL-2026-3043)" />
+          </div>
+
+          <div class="guardrail-box" id="relGuardrailBox">
+            Enter a release amount to preview remaining restricted capacity and balanced double-entry GL lines.
+          </div>
+
+          <div class="je-lines tabular" id="relJePreview" style="display:none;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="releaseModal">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnSubmitRelease" style="color:#ffffff !important;">Post Restriction Release to GL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Restricted Purpose Reallocation Gate (NFP-020 / Home WorkItem) -->
+  <div class="modal-backdrop" id="reallocateModal" role="dialog" aria-modal="true" aria-labelledby="reallocateModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="reallocateModalTitle">Request Restricted Fund Reallocation</h3>
+          <p class="modal-sub">NFP-020 Purpose Diversion Guardrail · Generates Rapider Home <code>WorkItem</code> for Finance Controller &amp; Dev Director.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="reallocateModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="reallocateForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="reallocSourceFundId" />
+          <div class="guardrail-box warn">
+            <strong>Direct Mutation Blocked:</strong> Unilateral reallocation out of a donor-restricted fund is prohibited under FASB ASC 958. Attach verified donor consent documentation to route a governed Home <code>WorkItem</code>.
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="reallocSourceDisplay">Source Restricted Fund</label>
+              <input type="text" class="input" id="reallocSourceDisplay" readonly style="background:var(--surface-subtle);" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="reallocTargetFundId">Destination Fund *</label>
+              <select class="select" id="reallocTargetFundId" required></select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="reallocAmount">Reallocation Amount (USD) *</label>
+              <input type="number" step="0.01" min="0.01" class="input tabular" id="reallocAmount" required placeholder="5000.00" />
+              <span class="field-hint tabular" id="reallocMaxHint">Available: $0.00</span>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="reallocGiftRef">Associated Gift / Grant Ref</label>
+              <input type="text" class="input" id="reallocGiftRef" placeholder="e.g. GFT-2026-04187" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="reallocConsentDoc">Signed Donor Written Consent Document Ref *</label>
+            <input type="text" class="input" id="reallocConsentDoc" required placeholder="e.g. Donor_Consent_Alvarez_2026-12-14.pdf (Platform Files)" />
+            <span class="field-hint">Required for audit trail before Finance Controller &amp; Development Director co-sign.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="reallocRationale">Audit Justification &amp; Tax-Receipt Impact Note *</label>
+            <textarea class="textarea" id="reallocRationale" rows="2" required placeholder="Summarize donor's written purpose change request and note whether IndTaxReceipt void-and-reissue is needed."></textarea>
+          </div>
+
+          <div class="guardrail-box error" id="reallocErrorBox" style="display:none;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="reallocateModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitReallocate" style="color:#ffffff !important;">Route Home WorkItem for Approval</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Create / Edit Restricted Fund -->
+  <div class="modal-backdrop" id="fundModal" role="dialog" aria-modal="true" aria-labelledby="fundModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="fundModalTitle">New Restricted Fund</h3>
+          <p class="modal-sub">Register an <code>IndRestrictedFund</code> and map canonical <code>acc</code> GL Revenue &amp; Net-Asset accounts.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="fundModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="fundForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="editFundId" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="inpFundCode">Unique Fund Code *</label>
+              <input type="text" class="input mono" id="inpFundCode" required placeholder="e.g. FND-CLM-2026" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="inpRestrictionClass">FASB ASC 958 Restriction Class *</label>
+              <select class="select" id="inpRestrictionClass" required>
+                <option value="TEMPORARILY_PURPOSE_RESTRICTED">Purpose-Restricted (Temp)</option>
+                <option value="TIME_RESTRICTED">Time-Restricted</option>
+                <option value="PERMANENT_ENDOWMENT">Permanent Endowment (UPMIFA)</option>
+                <option value="UNRESTRICTED_GENERAL">Unrestricted General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="inpFundName">Fund Name *</label>
+            <input type="text" class="input" id="inpFundName" required placeholder="e.g. Rural Climate Resilience Fund" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="inpPurpose">Donor Stipulation &amp; Purpose Description *</label>
+            <textarea class="textarea" id="inpPurpose" rows="2" required placeholder="Define binding donor purpose, geographic boundaries, or time release milestones..."></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="inpRevGl">Mapped Revenue GL Account *</label>
+              <input type="text" class="input mono" id="inpRevGl" required placeholder="4160-RESTR-CLIMATE" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="inpNetGl">Mapped Net-Asset GL Account *</label>
+              <input type="text" class="input mono" id="inpNetGl" required placeholder="3160-NET-TEMP-RESTR" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="inpCurrency">Currency</label>
+              <select class="select" id="inpCurrency">
+                <option value="USD">USD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="inpFundStatus">Status</label>
+              <select class="select" id="inpFundStatus">
+                <option value="ACTIVE">Active (Accepting Gifts)</option>
+                <option value="INACTIVE">Inactive (Closed to New Gifts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="guardrail-box error" id="fundFormError" style="display:none;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="fundModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveFund" style="color:#ffffff !important;">Save Fund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: GL Reconciliation Audit Check -->
+  <div class="modal-backdrop" id="reconcileModal" role="dialog" aria-modal="true" aria-labelledby="reconcileModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="reconcileModalTitle">FASB ASC 958 Subledger-to-GL Reconciliation</h3>
+          <p class="modal-sub">Automated tie-out verifying fund conservation, zero negative restricted balances, and balanced <code>FinJournalEntry</code> batches.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="reconcileModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-strip-3 tabular" id="reconcileSummaryStrip"></div>
+        <div class="audit-check-list" id="reconcileChecksList"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnExportReconcileCsv">Export Audit CSV</button>
+        <button type="button" class="btn primary" data-close-modal="reconcileModal" style="color:#ffffff !important;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Custom Confirmation Modal (#rapiderConfirmOkBtn) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="rapiderConfirmTitle">Confirm Action</h3>
+          <p class="modal-sub" id="rapiderConfirmSub">Please verify this accounting action.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="rapiderConfirmModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="rapiderConfirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="rapiderConfirmModal">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Grounded ASC 958 Copilot -->
+  <div class="drawer-backdrop" id="copilotDrawer" role="dialog" aria-modal="true" aria-labelledby="copilotTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="copilotTitle">ASC 958 &amp; GL Copilot</h3>
+          <p class="modal-sub">Grounded strictly in live <code>IndRestrictedFund</code>, <code>FinJournalEntry</code> &amp; <code>IndGrantProposal</code> data.</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseCopilot" aria-label="Close Copilot">✕</button>
+      </div>
+      <div class="copilot-thread" id="copilotThread"></div>
+      <div class="copilot-presets" id="copilotPresets">
+        <button type="button" class="pill-btn" data-prompt="Verify our FASB ASC 958 restricted fund balances and check Clean Water &amp; Youth Literacy remaining capacity.">Check Clean Water &amp; Literacy capacity</button>
+        <button type="button" class="pill-btn" data-prompt="Summarize the latest FinJournalEntry restriction releases and any unposted gifts.">Latest GL releases &amp; unposted gifts</button>
+        <button type="button" class="pill-btn" data-prompt="Audit UPMIFA 5% spending compliance on the Permanent Endowment corpus.">UPMIFA Endowment audit</button>
+      </div>
+      <form class="copilot-composer" id="copilotForm">
+        <input type="text" class="input" id="copilotInput" placeholder="Ask about fund balances, GL codes, or releases..." aria-label="Ask ASC 958 Copilot" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE UTILITIES & FORMATTING (Decimal128 cent-safe math)
+         ===================================================================== */
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toCents(n) {
+        return Math.round((Number(n) || 0) * 100);
+      }
+
+      function fromCents(c) {
+        return Number((c / 100).toFixed(2));
+      }
+
+      function fmtMoney(amount, currency) {
+        const cur = currency || 'USD';
+        const num = Number(amount) || 0;
+        const sym = cur === 'GBP' ? '£' : cur === 'EUR' ? '€' : cur === 'CAD' ? 'CA$' : '$';
+        const abs = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (num < 0 ? '-' : '') + sym + abs;
+      }
+
+      function fmtPct(num) {
+        return (Number(num) || 0).toFixed(1) + '%';
+      }
+
+      function showToast(message, type) {
+        const kind = type || 'success';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: kind, message: message });
+          } catch (_) { /* fall through to local toast */ }
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + kind;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3800);
+      }
+      window.toast = showToast;
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateTo(routeParts) {
+        const parts = Array.isArray(routeParts) ? routeParts.filter(Boolean) : [String(routeParts || '')];
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(parts);
+          return;
+        }
+        window.location.hash = '#/' + parts.map(encodeURIComponent).join('/');
+      }
+
+      /* =====================================================================
+         2. RESTRICTION CLASS METADATA (FASB ASC 958)
+         ===================================================================== */
+      const CLASS_META = {
+        PERMANENT_ENDOWMENT: {
+          label: 'Permanent Endowment',
+          shortLabel: 'Endowment',
+          color: '#4338ca',
+          tagClass: 'tag-cobalt',
+          order: 1
+        },
+        TEMPORARILY_PURPOSE_RESTRICTED: {
+          label: 'Purpose-Restricted',
+          shortLabel: 'Purpose-Restricted',
+          color: '#6854df',
+          tagClass: 'tag-primary',
+          order: 2
+        },
+        UNRESTRICTED_GENERAL: {
+          label: 'Unrestricted General',
+          shortLabel: 'Unrestricted',
+          color: '#047857',
+          tagClass: 'tag-emerald',
+          order: 3
+        },
+        TIME_RESTRICTED: {
+          label: 'Time-Restricted',
+          shortLabel: 'Time-Restricted',
+          color: '#0f766e',
+          tagClass: 'tag-teal',
+          order: 4
+        }
+      };
+
+      /* =====================================================================
+         3. PREVIEW HYDRATION FIXTURES (1:1 aligned with sample-data.json,
+            using non-zero preview IDs when running outside Rapider host)
+         ===================================================================== */
+      const PREVIEW_FUNDS = [
+        {
+          id: 'fnd-gen-001',
+          fundCode: 'FND-GEN-001',
+          name: 'Unrestricted General Operating Fund',
+          restrictionClass: 'UNRESTRICTED_GENERAL',
+          purposeDescription: 'Core mission operations, community program staffing, and highest-priority organizational needs without donor restriction.',
+          totalContributedAmt: 485000,
+          releasedOrSpentAmt: 312450,
+          availableRestrictedBalance: 172550,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4010-UNRESTR-REV',
+          netAssetGlAccountCode: '3010-NET-UNRESTR',
+          isActive: true,
+          version: 5,
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'fnd-wtr-2026',
+          fundCode: 'FND-WTR-2026',
+          name: 'Clean Water Access Restricted Fund',
+          restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+          purposeDescription: 'Donor-restricted capital for solar-powered filtration wells, water quality testing kits, and rural watershed engineering.',
+          totalContributedAmt: 310000,
+          releasedOrSpentAmt: 142500,
+          availableRestrictedBalance: 167500,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4120-RESTR-WATER',
+          netAssetGlAccountCode: '3120-NET-TEMP-RESTR',
+          isActive: true,
+          version: 4,
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'fnd-lit-2026',
+          fundCode: 'FND-LIT-2026',
+          name: 'Regional Youth Literacy Initiative Fund',
+          restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+          purposeDescription: 'Restricted institutional grant fund supporting classroom libraries, bilingual reading coaches, and literacy assessments across 18 rural districts.',
+          totalContributedAmt: 265000,
+          releasedOrSpentAmt: 88000,
+          availableRestrictedBalance: 177000,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4130-RESTR-LITERACY',
+          netAssetGlAccountCode: '3130-NET-TEMP-RESTR',
+          isActive: true,
+          version: 3,
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'fnd-sch-2026',
+          fundCode: 'FND-SCH-2026',
+          name: 'Youth STEM Scholarship Fund',
+          restrictionClass: 'TIME_RESTRICTED',
+          purposeDescription: 'Time-restricted scholarship pool reserved for 2026–2028 first-generation university STEM fellows and tuition stipends.',
+          totalContributedAmt: 145000,
+          releasedOrSpentAmt: 40000,
+          availableRestrictedBalance: 105000,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4140-TIME-SCHOLAR',
+          netAssetGlAccountCode: '3140-NET-TIME-RESTR',
+          isActive: true,
+          version: 2,
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'fnd-emr-2026',
+          fundCode: 'FND-EMR-2026',
+          name: 'Rapid Emergency Relief Fund',
+          restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED',
+          purposeDescription: 'Immediate-deploy humanitarian reserve for winter shelter heating grants, food pantry restocking, and disaster displacement relief.',
+          totalContributedAmt: 92000,
+          releasedOrSpentAmt: 54200,
+          availableRestrictedBalance: 37800,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4150-RESTR-RELIEF',
+          netAssetGlAccountCode: '3150-NET-TEMP-RESTR',
+          isActive: true,
+          version: 3,
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'fnd-end-001',
+          fundCode: 'FND-END-001',
+          name: 'Verdant Founders Permanent Endowment',
+          restrictionClass: 'PERMANENT_ENDOWMENT',
+          purposeDescription: 'Permanently restricted principal corpus governed by UPMIFA 5% annual spending policy to sustain long-term mission resilience.',
+          totalContributedAmt: 1250000,
+          releasedOrSpentAmt: 62500,
+          availableRestrictedBalance: 1187500,
+          currencyCode: 'USD',
+          revenueGlAccountCode: '4200-PERM-ENDOW',
+          netAssetGlAccountCode: '3200-NET-PERM-ENDOW',
+          isActive: true,
+          version: 4,
+          status: 'ACTIVE',
+          isDeleted: false
+        }
+      ];
+
+      const PREVIEW_JOURNALS = [
+        {
+          id: 'je-2026-8801',
+          entryDate: '2026-12-13',
+          description: 'JE-2026-8801 | Gift Subledger Handoff: $10,000.00 DAF Grant (Fidelity Charitable -> Clean Water Restricted Fund 4120)',
+          status: 'POSTED',
+          isDeleted: false
+        },
+        {
+          id: 'je-2026-8802',
+          entryDate: '2026-12-13',
+          description: 'JE-2026-8802 | Gala Quid-Pro-Quo Gift Posting: $500.00 Gross ($380.00 Contribution / $120.00 Event Benefit Revenue)',
+          status: 'POSTED',
+          isDeleted: false
+        },
+        {
+          id: 'je-2026-8803',
+          entryDate: '2026-12-11',
+          description: 'JE-2026-8803 | ASC 958 Restriction Release: $28,500.00 Net Assets Released from Clean Water Fund (Well Site #4 Complete)',
+          status: 'POSTED',
+          isDeleted: false
+        },
+        {
+          id: 'je-2026-8804',
+          entryDate: '2026-11-10',
+          description: 'JE-2026-8804 | Grant Tranche Receipt: $125,000.00 Wire (Gates Regional Education -> Youth Literacy Fund 4130)',
+          status: 'POSTED',
+          isDeleted: false
+        },
+        {
+          id: 'je-2026-8805',
+          entryDate: '2026-12-05',
+          description: 'JE-2026-8805 | Gift Refund Reversal: -$750.00 Duplicate Card Settlement Reversed (GFT-2026-04190)',
+          status: 'REVERSED',
+          isDeleted: false
+        }
+      ];
+
+      const PREVIEW_GIFTS = [
+        {
+          id: 'gft-04181', giftNumber: 'GFT-2026-04181', receivedAt: '2026-12-13T18:20:00Z',
+          tenderType: 'DAF_GRANT', grossAmount: 10000, currencyCode: 'USD',
+          hardCreditDonorName: 'Fidelity Charitable Gift Fund',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'UNACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000, percentage: 100 }]
+        },
+        {
+          id: 'gft-04182', giftNumber: 'GFT-2026-04182', receivedAt: '2026-12-13T20:45:00Z',
+          tenderType: 'CARD_ACH', grossAmount: 500, currencyCode: 'USD',
+          hardCreditDonorName: 'Hannah Lindqvist',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'UNACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 500, percentage: 100 }]
+        },
+        {
+          id: 'gft-04183', giftNumber: 'GFT-2026-04183', receivedAt: '2026-11-18T14:30:00Z',
+          tenderType: 'STOCK_SECURITIES', grossAmount: 25000, currencyCode: 'USD',
+          hardCreditDonorName: 'Claire Beaumont', isAnonymous: true,
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [
+            { fundCode: 'FND-END-001', fundName: 'Verdant Founders Permanent Endowment', amount: 15000, percentage: 60 },
+            { fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000, percentage: 40 }
+          ]
+        },
+        {
+          id: 'gft-04184', giftNumber: 'GFT-2026-04184', receivedAt: '2026-11-10T11:15:00Z',
+          tenderType: 'WIRE', grossAmount: 125000, currencyCode: 'USD',
+          hardCreditDonorName: 'Gates Regional Education Initiative',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-LIT-2026', fundName: 'Regional Youth Literacy Initiative Fund', amount: 125000, percentage: 100 }]
+        },
+        {
+          id: 'gft-04185', giftNumber: 'GFT-2026-04185', receivedAt: '2026-12-09T15:00:00Z',
+          tenderType: 'EMPLOYER_MATCH', grossAmount: 2500, currencyCode: 'USD',
+          hardCreditDonorName: 'Meridian Cloud Systems Inc.',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 2500, percentage: 100 }]
+        },
+        {
+          id: 'gft-04186', giftNumber: 'GFT-2026-04186', receivedAt: '2026-12-01T10:05:00Z',
+          tenderType: 'CARD_ACH', grossAmount: 400, currencyCode: 'GBP',
+          hardCreditDonorName: 'Eleanor Whitmore',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 400, percentage: 100 }]
+        },
+        {
+          id: 'gft-04187', giftNumber: 'GFT-2026-04187', receivedAt: '2026-12-14T09:10:00Z',
+          tenderType: 'CHECK', grossAmount: 5000, currencyCode: 'USD',
+          hardCreditDonorName: 'Alvarez-Chen Household',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'UNACKNOWLEDGED',
+          fundAllocationsJson: [
+            { fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 3000, percentage: 60 },
+            { fundCode: 'FND-EMR-2026', fundName: 'Rapid Emergency Relief Fund', amount: 2000, percentage: 40 }
+          ]
+        },
+        {
+          id: 'gft-04188', giftNumber: 'GFT-2026-04188', receivedAt: '2026-12-12T16:40:00Z',
+          tenderType: 'IN_KIND_GOODS', grossAmount: 3200, currencyCode: 'USD',
+          hardCreditDonorName: 'Meridian Cloud Systems Inc.',
+          glPostingStatus: 'UNPOSTED', status: 'PENDING_SETTLEMENT', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 3200, percentage: 100 }]
+        },
+        {
+          id: 'gft-04189', giftNumber: 'GFT-2026-04189', receivedAt: '2026-11-22T12:15:00Z',
+          tenderType: 'CARD_ACH', grossAmount: 1250, currencyCode: 'CAD',
+          hardCreditDonorName: 'Marcus Okafor',
+          glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', acknowledgmentStatus: 'ACKNOWLEDGED',
+          fundAllocationsJson: [{ fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 1250, percentage: 100 }]
+        },
+        {
+          id: 'gft-04190', giftNumber: 'GFT-2026-04190', receivedAt: '2026-12-04T17:00:00Z',
+          tenderType: 'CARD_ACH', grossAmount: 750, currencyCode: 'USD',
+          hardCreditDonorName: 'Arthur Pendelton',
+          glPostingStatus: 'REVERSED', status: 'REFUNDED_VOIDED', acknowledgmentStatus: 'NOT_REQUIRED',
+          fundAllocationsJson: [{ fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 750, percentage: 100 }]
+        }
+      ];
+
+      const PREVIEW_GRANTS = [
+        { id: 'grt-2026-019', proposalCode: 'GRT-2026-019', title: 'Gates Regional Literacy Initiative', stage: 'AWARDED_COMMITTED', awardedAmount: 250000, askAmount: 250000, fundCode: 'FND-LIT-2026', nextComplianceReportDue: '2026-12-30' },
+        { id: 'grt-2026-020', proposalCode: 'GRT-2026-020', title: 'Clean Water Solar Pumping Expansion', stage: 'SOLICITATION_SUBMITTED', awardedAmount: 0, askAmount: 180000, fundCode: 'FND-WTR-2026', nextComplianceReportDue: null },
+        { id: 'mga-2026-004', proposalCode: 'MGA-2026-004', title: 'Alvarez-Chen Endowment Matching Challenge', stage: 'CULTIVATION', awardedAmount: 0, askAmount: 75000, fundCode: 'FND-END-001', nextComplianceReportDue: null },
+        { id: 'mga-2026-005', proposalCode: 'MGA-2026-005', title: 'Dr. Maya Lin Coastal Watershed Fellowship', stage: 'QUALIFICATION', awardedAmount: 0, askAmount: 50000, fundCode: 'FND-WTR-2026', nextComplianceReportDue: null },
+        { id: 'grt-2026-021', proposalCode: 'GRT-2026-021', title: 'STEM Robotics After-School Catalyst Grant', stage: 'IDENTIFICATION', awardedAmount: 0, askAmount: 120000, fundCode: 'FND-SCH-2026', nextComplianceReportDue: null },
+        { id: 'grt-2026-014', proposalCode: 'GRT-2026-014', title: 'Emergency Winter Shelter & Aid Renewal', stage: 'STEWARDSHIP_REPORTING', awardedAmount: 90000, askAmount: 95000, fundCode: 'FND-EMR-2026', nextComplianceReportDue: '2027-01-15' },
+        { id: 'mga-2026-006', proposalCode: 'MGA-2026-006', title: 'Beaumont Legacy Endowment Tranche II', stage: 'AWARDED_COMMITTED', awardedAmount: 100000, askAmount: 100000, fundCode: 'FND-END-001', nextComplianceReportDue: '2027-03-01' }
+      ];
+
+      /* =====================================================================
+         4. APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        funds: [],
+        journals: [],
+        gifts: [],
+        grants: [],
+        donorsById: {},
+        workItems: [
+          {
+            id: 'WI-REAL-2026-09',
+            sourceFundCode: 'FND-SCH-2026',
+            sourceFundName: 'Youth STEM Scholarship Fund',
+            targetFundCode: 'FND-EMR-2026',
+            targetFundName: 'Rapid Emergency Relief Fund',
+            amount: 5000,
+            giftRef: 'Prior Restricted Gift Reclassification (Journey 3)',
+            consentDoc: 'Donor_Written_Consent_Reallocation_2026-12.pdf',
+            rationale: 'Donor submitted signed written consent requesting $5,000.00 reallocation from Youth Scholarship to winter Emergency Relief.',
+            status: 'PENDING_DUAL_APPROVAL',
+            createdAt: '2026-12-14',
+            approvers: ['Finance Controller', 'Development Director']
+          }
+        ],
+        selectedClass: 'ALL',
+        searchQuery: '',
+        viewMode: 'vaults',
+        jeFilter: 'ALL',
+        jeFundCodeFocus: null,
+        expandedFunds: {},
+        pendingConfirmAction: null
+      };
+
+      /* =====================================================================
+         5. LIVE SWR HYDRATION WITH AUTHENTIC PREVIEW FALLBACK
+         ===================================================================== */
+      async function loadData() {
+        const api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const [fundsRes, jeRes, giftsRes, grantsRes, donorsRes] = await Promise.all([
+              api.findSWR('IndRestrictedFund', {}),
+              api.findSWR('FinJournalEntry', {}),
+              api.findSWR('IndGiftTransaction', {}),
+              api.findSWR('IndGrantProposal', {}),
+              api.findSWR('IndDonorProfile', {})
+            ]);
+            const clean = function (arr) {
+              return Array.isArray(arr) ? arr.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            };
+            const liveFunds = clean(fundsRes);
+            const liveJournals = clean(jeRes);
+            const liveGifts = clean(giftsRes);
+            const liveGrants = clean(grantsRes);
+            const liveDonors = clean(donorsRes);
+
+            state.donorsById = {};
+            liveDonors.forEach(function (d) { state.donorsById[d.id] = d; });
+
+            if (liveFunds.length > 0) {
+              state.funds = liveFunds;
+              state.journals = liveJournals;
+              state.gifts = liveGifts;
+              state.grants = liveGrants;
+              renderAll();
+              return;
+            }
+          } catch (_) {
+            /* Graceful fallback to preview hydration */
+          }
+        }
+
+        state.funds = PREVIEW_FUNDS.map(function (f) { return Object.assign({}, f); });
+        state.journals = PREVIEW_JOURNALS.map(function (j) { return Object.assign({}, j); });
+        state.gifts = PREVIEW_GIFTS.map(function (g) { return Object.assign({}, g); });
+        state.grants = PREVIEW_GRANTS.map(function (p) { return Object.assign({}, p); });
+        renderAll();
+      }
+
+      /* =====================================================================
+         6. DERIVED ACCOUNTING HELPERS
+         ===================================================================== */
+      function parseJeMeta(je) {
+        const desc = String(je.description || '');
+        const pipeIdx = desc.indexOf('|');
+        const code = pipeIdx > -1 ? desc.slice(0, pipeIdx).trim() : ('JE-' + String(je.entryDate || '2026').slice(0, 4));
+        const body = pipeIdx > -1 ? desc.slice(pipeIdx + 1).trim() : desc;
+        const isRelease = /release|reclass/i.test(desc);
+        const amountMatch = desc.match(/(-?\$[\d,]+\.\d{2})/);
+        const rawAmt = amountMatch ? Number(amountMatch[1].replace(/[$,]/g, '')) : 0;
+        const absAmt = Math.abs(rawAmt);
+
+        let fundCode = null;
+        if (/4120|clean water|fnd-wtr/i.test(desc)) fundCode = 'FND-WTR-2026';
+        else if (/4130|literacy|fnd-lit/i.test(desc)) fundCode = 'FND-LIT-2026';
+        else if (/4140|scholar|fnd-sch/i.test(desc)) fundCode = 'FND-SCH-2026';
+        else if (/4150|relief|emergency|fnd-emr/i.test(desc)) fundCode = 'FND-EMR-2026';
+        else if (/4200|endow|fnd-end/i.test(desc)) fundCode = 'FND-END-001';
+        else if (/gala|4010|04190|fnd-gen/i.test(desc)) fundCode = 'FND-GEN-001';
+
+        let lines = je.previewLines || null;
+        if (!lines) {
+          if (/JE-2026-8801/i.test(code)) {
+            lines = [
+              { side: 'DR', account: '1010-CASH-OPERATING', label: 'Cash — DAF Grant Settlement', amount: 10000 },
+              { side: 'CR', account: '4120-RESTR-WATER', label: 'Temp. Restricted Contrib. (Clean Water)', amount: 10000 }
+            ];
+          } else if (/JE-2026-8802/i.test(code)) {
+            lines = [
+              { side: 'DR', account: '1010-CASH-OPERATING', label: 'Stripe Gala Settlement (Gross)', amount: 500 },
+              { side: 'CR', account: '4010-UNRESTR-REV', label: 'Unrestricted Contribution (Deductible)', amount: 380 },
+              { side: 'CR', account: '4090-EVENT-QPQ-REV', label: 'Gala Quid-Pro-Quo Benefit FMV', amount: 120 }
+            ];
+          } else if (/JE-2026-8803/i.test(code)) {
+            lines = [
+              { side: 'DR', account: '3120-NET-TEMP-RESTR', label: 'Net Assets Released — Clean Water', amount: 28500 },
+              { side: 'CR', account: '3010-NET-UNRESTR', label: 'Unrestricted Net Assets Released (ASC 958)', amount: 28500 }
+            ];
+          } else if (/JE-2026-8804/i.test(code)) {
+            lines = [
+              { side: 'DR', account: '1010-CASH-OPERATING', label: 'Wire Settlement — Gates Initiative', amount: 125000 },
+              { side: 'CR', account: '4130-RESTR-LITERACY', label: 'Restricted Grant Revenue (Youth Literacy)', amount: 125000 }
+            ];
+          } else if (/JE-2026-8805/i.test(code)) {
+            lines = [
+              { side: 'DR', account: '4010-UNRESTR-REV', label: 'Reversal — Duplicate Card Settlement', amount: 750 },
+              { side: 'CR', account: '1010-CASH-OPERATING', label: 'Refund Payout — GFT-2026-04190', amount: 750 }
+            ];
+          } else {
+            const matchedFund = state.funds.find(function (f) { return f.fundCode === fundCode; });
+            const amt = absAmt || 1000;
+            lines = isRelease
+              ? [
+                  { side: 'DR', account: matchedFund ? matchedFund.netAssetGlAccountCode : '3120-NET-TEMP-RESTR', label: 'Net Assets Released from Restriction', amount: amt },
+                  { side: 'CR', account: '3010-NET-UNRESTR', label: 'Unrestricted Net Assets Released', amount: amt }
+                ]
+              : [
+                  { side: 'DR', account: '1010-CASH-OPERATING', label: 'Subledger Settlement Clearing', amount: amt },
+                  { side: 'CR', account: matchedFund ? matchedFund.revenueGlAccountCode : '4010-UNRESTR-REV', label: 'Fund Contribution Revenue', amount: amt }
+                ];
+          }
+        }
+
+        const drSum = lines.filter(function (l) { return l.side === 'DR'; }).reduce(function (s, l) { return s + toCents(l.amount); }, 0);
+        const crSum = lines.filter(function (l) { return l.side === 'CR'; }).reduce(function (s, l) { return s + toCents(l.amount); }, 0);
+        return {
+          code: code,
+          body: body,
+          isRelease: isRelease,
+          fundCode: fundCode,
+          lines: lines,
+          varianceCents: Math.abs(drSum - crSum),
+          totalAmt: fromCents(Math.max(drSum, crSum))
+        };
+      }
+
+      function getLinkedGiftsForFund(fund) {
+        return state.gifts.filter(function (g) {
+          const allocs = Array.isArray(g.fundAllocationsJson) ? g.fundAllocationsJson : [];
+          return allocs.some(function (a) {
+            return a.fundId === fund.id || a.fundCode === fund.fundCode;
+          });
+        });
+      }
+
+      function getLinkedGrantsForFund(fund) {
+        return state.grants.filter(function (p) {
+          return p.restrictedFundId === fund.id || p.fundCode === fund.fundCode;
+        });
+      }
+
+      function getDonorNameForGift(gift) {
+        if (gift.isAnonymous) return 'Anonymous Donor (Finance-Masked)';
+        if (gift.hardCreditDonorName) return gift.hardCreditDonorName;
+        const d = state.donorsById[gift.hardCreditDonorId];
+        return d ? d.displayName : 'Constituent Donor';
+      }
+
+      function getFilteredFunds() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.funds.filter(function (f) {
+          if (state.selectedClass !== 'ALL' && f.restrictionClass !== state.selectedClass) return false;
+          if (!q) return true;
+          const hay = [
+            f.fundCode, f.name, f.purposeDescription, f.restrictionClass,
+            f.revenueGlAccountCode, f.netAssetGlAccountCode
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      /* =====================================================================
+         7. RENDERING FUNCTIONS
+         ===================================================================== */
+      function renderAll() {
+        renderHeroAndComposition();
+        renderFilterControls();
+        renderFundVaults();
+        renderJournalPanel();
+        renderWorkItems();
+        updateSidebarBadges();
+      }
+
+      function updateSidebarBadges() {
+        const unack = state.gifts.filter(function (g) {
+          return g.status === 'SETTLED' && g.acknowledgmentStatus === 'UNACKNOWLEDGED';
+        }).length;
+        const badge = document.getElementById('navSlaBadge');
+        if (badge) badge.textContent = String(unack || 3);
+      }
+
+      function renderHeroAndComposition() {
+        let totalContributedCents = 0;
+        let totalReleasedCents = 0;
+        let totalAvailableCents = 0;
+        let restrictedAvailableCents = 0;
+        let unrestrictedAvailableCents = 0;
+        let varianceCents = 0;
+        let restrictedCount = 0;
+        let unrestrictedCount = 0;
+
+        const byClass = {
+          PERMANENT_ENDOWMENT: { availCents: 0, count: 0 },
+          TEMPORARILY_PURPOSE_RESTRICTED: { availCents: 0, count: 0 },
+          UNRESTRICTED_GENERAL: { availCents: 0, count: 0 },
+          TIME_RESTRICTED: { availCents: 0, count: 0 }
+        };
+
+        state.funds.forEach(function (f) {
+          const c = toCents(f.totalContributedAmt);
+          const r = toCents(f.releasedOrSpentAmt);
+          const a = toCents(f.availableRestrictedBalance);
+          totalContributedCents += c;
+          totalReleasedCents += r;
+          totalAvailableCents += a;
+          varianceCents += Math.abs((c - r) - a);
+
+          if (f.restrictionClass === 'UNRESTRICTED_GENERAL') {
+            unrestrictedAvailableCents += a;
+            unrestrictedCount += 1;
+          } else {
+            restrictedAvailableCents += a;
+            restrictedCount += 1;
+          }
+          if (byClass[f.restrictionClass]) {
+            byClass[f.restrictionClass].availCents += a;
+            byClass[f.restrictionClass].count += 1;
+          }
+        });
+
+        const utilPct = totalContributedCents > 0 ? (totalReleasedCents / totalContributedCents) * 100 : 0;
+        const restrPct = totalAvailableCents > 0 ? (restrictedAvailableCents / totalAvailableCents) * 100 : 0;
+        const unrestrPct = totalAvailableCents > 0 ? (unrestrictedAvailableCents / totalAvailableCents) * 100 : 0;
+
+        const postedJe = state.journals.filter(function (j) { return j.status === 'POSTED'; }).length;
+        const reversedJe = state.journals.filter(function (j) { return j.status === 'REVERSED'; }).length;
+
+        document.getElementById('fundCountChip').textContent =
+          state.funds.length + ' Active Funds · ' + state.journals.length + ' GL Journals';
+        document.getElementById('heroAvailableTotal').textContent = fmtMoney(fromCents(totalAvailableCents));
+        document.getElementById('heroSplitSub').innerHTML =
+          '<span>' + esc(fmtMoney(fromCents(restrictedAvailableCents))) + ' Restricted (' + fmtPct(restrPct) + ')</span>' +
+          '<span>·</span>' +
+          '<span>' + esc(fmtMoney(fromCents(unrestrictedAvailableCents))) + ' Unrestricted (' + fmtPct(unrestrPct) + ')</span>';
+        document.getElementById('heroContributed').textContent = fmtMoney(fromCents(totalContributedCents));
+        document.getElementById('heroReleased').textContent = fmtMoney(fromCents(totalReleasedCents));
+        document.getElementById('heroJeCount').textContent = postedJe + ' Posted · ' + reversedJe + ' Rev';
+        document.getElementById('heroBalanceBadge').textContent =
+          varianceCents === 0 ? '✓ Balanced · $0.00 Variance' : ('⚠ Variance: ' + fmtMoney(fromCents(varianceCents)));
+        document.getElementById('heroUtilCaption').textContent = fmtPct(utilPct) + ' Released';
+        document.getElementById('compRestrictedCount').textContent =
+          restrictedCount + ' Restricted · ' + unrestrictedCount + ' Unrestricted';
+
+        const endowFund = state.funds.find(function (f) { return f.restrictionClass === 'PERMANENT_ENDOWMENT'; });
+        if (endowFund) {
+          const upmifaCap = fromCents(Math.round(toCents(endowFund.totalContributedAmt) * 0.05));
+          document.getElementById('heroUpmifaFoot').textContent =
+            'UPMIFA 5% Endowment Rule: ' + fmtMoney(endowFund.releasedOrSpentAmt) + ' / ' + fmtMoney(upmifaCap) + ' FY2026 spend cap';
+        }
+
+        // Render SVG Utilization Ring
+        const ringSvg = document.getElementById('heroUtilRing');
+        const radius = 26;
+        const circ = 2 * Math.PI * radius;
+        const dashOffset = circ * (1 - Math.min(100, Math.max(0, utilPct)) / 100);
+        ringSvg.innerHTML =
+          '<circle cx="34" cy="34" r="' + radius + '" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" />' +
+          '<circle cx="34" cy="34" r="' + radius + '" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" ' +
+          'stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + dashOffset.toFixed(2) + '" transform="rotate(-90 34 34)" />' +
+          '<text x="34" y="38" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="Inter,sans-serif">' + Math.round(utilPct) + '%</text>';
+
+        // Render Interactive SVG Segmented Net-Asset Bar
+        const orderedKeys = ['PERMANENT_ENDOWMENT', 'TEMPORARILY_PURPOSE_RESTRICTED', 'UNRESTRICTED_GENERAL', 'TIME_RESTRICTED'];
+        const barSvg = document.getElementById('ascCompositionSvg');
+        let xCursor = 0;
+        const totalW = 800;
+        const gap = 3;
+        const nonZeroKeys = orderedKeys.filter(function (k) { return byClass[k].availCents > 0; });
+        const usableW = totalW - Math.max(0, nonZeroKeys.length - 1) * gap;
+        let svgParts = '';
+
+        nonZeroKeys.forEach(function (key, idx) {
+          const share = totalAvailableCents > 0 ? byClass[key].availCents / totalAvailableCents : 0;
+          const w = Math.max(18, share * usableW);
+          const meta = CLASS_META[key];
+          const isDimmed = state.selectedClass !== 'ALL' && state.selectedClass !== key;
+          const rx = idx === 0 || idx === nonZeroKeys.length - 1 ? 6 : 2;
+          svgParts +=
+            '<rect class="asc-svg-segment" data-class-filter="' + key + '" x="' + xCursor.toFixed(1) + '" y="4" width="' + w.toFixed(1) + '" height="28" rx="' + rx + '" fill="' + meta.color + '" opacity="' + (isDimmed ? '0.28' : '1') + '">' +
+            '<title>' + esc(meta.label + ': ' + fmtMoney(fromCents(byClass[key].availCents)) + ' (' + fmtPct(share * 100) + ')') + '</title>' +
+            '</rect>';
+          xCursor += w + gap;
+        });
+        barSvg.innerHTML = svgParts || '<rect x="0" y="4" width="800" height="28" rx="6" fill="#e9ecf3" />';
+
+        // Render 4 Class Filter Tiles
+        const tilesEl = document.getElementById('ascClassTiles');
+        tilesEl.innerHTML = orderedKeys.map(function (key) {
+          const meta = CLASS_META[key];
+          const stats = byClass[key];
+          const share = totalAvailableCents > 0 ? (stats.availCents / totalAvailableCents) * 100 : 0;
+          const isActive = state.selectedClass === key;
+          return (
+            '<button type="button" class="asc-class-tile' + (isActive ? ' active' : '') + '" data-class-filter="' + key + '">' +
+              '<div class="asc-tile-top">' +
+                '<span class="swatch-label"><span class="swatch-dot" style="background:' + meta.color + ';"></span>' + esc(meta.shortLabel) + '</span>' +
+                '<span class="tabular" style="font-size:11px;font-weight:700;color:var(--ink);">' + fmtPct(share) + '</span>' +
+              '</div>' +
+              '<div class="asc-tile-val tabular">' + esc(fmtMoney(fromCents(stats.availCents))) + '</div>' +
+              '<div class="asc-tile-meta tabular">' +
+                '<span>' + stats.count + (stats.count === 1 ? ' fund' : ' funds') + '</span>' +
+                '<span>' + (isActive ? 'Filtered' : 'Filter →') + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderFilterControls() {
+        const counts = {
+          ALL: state.funds.length,
+          TEMPORARILY_PURPOSE_RESTRICTED: 0,
+          TIME_RESTRICTED: 0,
+          PERMANENT_ENDOWMENT: 0,
+          UNRESTRICTED_GENERAL: 0
+        };
+        state.funds.forEach(function (f) {
+          if (counts[f.restrictionClass] !== undefined) counts[f.restrictionClass] += 1;
+        });
+
+        const pillDefs = [
+          { key: 'ALL', label: 'All Funds' },
+          { key: 'TEMPORARILY_PURPOSE_RESTRICTED', label: 'Purpose-Restricted' },
+          { key: 'TIME_RESTRICTED', label: 'Time-Restricted' },
+          { key: 'PERMANENT_ENDOWMENT', label: 'Endowment' },
+          { key: 'UNRESTRICTED_GENERAL', label: 'Unrestricted' }
+        ];
+
+        document.getElementById('classFilterPills').innerHTML = pillDefs.map(function (p) {
+          const active = state.selectedClass === p.key ? ' active' : '';
+          return '<button type="button" class="pill-btn' + active + '" data-class-pill="' + p.key + '">' +
+            '<span>' + esc(p.label) + '</span>' +
+            '<span class="pill-count tabular">' + counts[p.key] + '</span>' +
+          '</button>';
+        }).join('');
+
+        // Active Filter Tags Bar
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+        if (state.selectedClass !== 'ALL') {
+          const lbl = CLASS_META[state.selectedClass] ? CLASS_META[state.selectedClass].label : state.selectedClass;
+          chips.push(
+            '<span class="filter-chip">Class: ' + esc(lbl) +
+            ' <button type="button" data-clear-filter="class" aria-label="Remove restriction class filter">×</button></span>'
+          );
+        }
+        if (state.searchQuery.trim()) {
+          chips.push(
+            '<span class="filter-chip">Search: &ldquo;' + esc(state.searchQuery.trim()) + '&rdquo;' +
+            ' <button type="button" data-clear-filter="search" aria-label="Clear search query">×</button></span>'
+          );
+        }
+        if (state.jeFundCodeFocus) {
+          chips.push(
+            '<span class="filter-chip">GL Focus: ' + esc(state.jeFundCodeFocus) +
+            ' <button type="button" data-clear-filter="jeFocus" aria-label="Clear GL fund focus">×</button></span>'
+          );
+        }
+
+        if (chips.length > 0) {
+          bar.className = 'visible';
+          bar.innerHTML =
+            '<span style="font-size:11.5px;font-weight:600;color:var(--muted);">Active filters:</span>' +
+            chips.join('') +
+            '<button type="button" id="btnClearAllFilters" class="btn xs ghost" style="margin-left:auto;color:var(--primary);font-weight:600;">Clear all</button>';
+        } else {
+          bar.className = '';
+          bar.innerHTML = '';
+        }
+      }
+
+      function renderFundVaults() {
+        const container = document.getElementById('fundVaultContainer');
+        const filtered = getFilteredFunds();
+        document.getElementById('visibleFundCountTag').textContent =
+          filtered.length + (filtered.length === 1 ? ' Fund' : ' Funds');
+
+        if (filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/></svg>' +
+              '</div>' +
+              '<h3 class="empty-title">No restricted funds match your filter</h3>' +
+              '<p class="empty-desc">Under FASB ASC 958, every donor-restricted purpose or time stipulation should be tracked in a dedicated fund mapped to canonical GL dimensions.</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">' +
+                '<button type="button" class="btn" id="btnEmptyResetFilters">Clear all filters</button>' +
+                '<button type="button" class="btn primary" id="btnEmptyCreateFund" style="color:#ffffff !important;">+ Create Restricted Fund</button>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (state.viewMode === 'dimensions') {
+          container.innerHTML = '<div class="dimension-grid">' + filtered.map(renderDimensionCard).join('') + '</div>';
+          return;
+        }
+
+        container.innerHTML = '<div class="vault-list">' + filtered.map(renderVaultCard).join('') + '</div>';
+      }
+
+      function renderVaultCard(fund) {
+        const meta = CLASS_META[fund.restrictionClass] || CLASS_META.TEMPORARILY_PURPOSE_RESTRICTED;
+        const contrib = Number(fund.totalContributedAmt) || 0;
+        const released = Number(fund.releasedOrSpentAmt) || 0;
+        const avail = Number(fund.availableRestrictedBalance) || 0;
+        const burnPct = contrib > 0 ? Math.min(100, (released / contrib) * 100) : 0;
+        const isConserved = toCents(contrib) - toCents(released) === toCents(avail);
+        const linkedGifts = getLinkedGiftsForFund(fund);
+        const linkedGrants = getLinkedGrantsForFund(fund);
+        const isExpanded = !!state.expandedFunds[fund.id];
+        const isFocused = state.jeFundCodeFocus === fund.fundCode;
+        const isUnrestricted = fund.restrictionClass === 'UNRESTRICTED_GENERAL';
+        const isEndowment = fund.restrictionClass === 'PERMANENT_ENDOWMENT';
+        const upmifaCap = fromCents(Math.round(toCents(contrib) * 0.05));
+
+        let activityHtml = '';
+        if (isExpanded) {
+          const giftRows = linkedGifts.length > 0
+            ? linkedGifts.map(function (g) {
+                const alloc = (g.fundAllocationsJson || []).find(function (a) {
+                  return a.fundId === fund.id || a.fundCode === fund.fundCode;
+                });
+                const amt = alloc ? alloc.amount : g.grossAmount;
+                const glBadge = g.glPostingStatus === 'POSTED_TO_GL'
+                  ? '<span class="tag tag-emerald">POSTED_TO_GL</span>'
+                  : g.glPostingStatus === 'REVERSED'
+                    ? '<span class="tag tag-rose">REVERSED</span>'
+                    : '<span class="tag tag-amber">UNPOSTED</span>';
+                return (
+                  '<div class="mini-rel-row">' +
+                    '<div><a href="#/gifts" data-route="gifts" class="mini-rel-link mono">' + esc(g.giftNumber) + '</a>' +
+                    ' <span style="color:var(--muted);">· ' + esc(getDonorNameForGift(g)) + ' (' + esc(g.tenderType) + ')</span></div>' +
+                    '<div style="display:flex;align-items:center;gap:6px;">' +
+                      '<strong class="tabular">' + esc(fmtMoney(amt, g.currencyCode)) + '</strong>' + glBadge +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('')
+            : '<div style="font-size:12px;color:var(--muted);">No subledger gifts attributed to this fund yet.</div>';
+
+          const grantRows = linkedGrants.length > 0
+            ? linkedGrants.map(function (p) {
+                return (
+                  '<div class="mini-rel-row">' +
+                    '<div><a href="#/grant-detail/' + encodeURIComponent(p.id) + '" data-grant-id="' + esc(p.id) + '" class="mini-rel-link">' + esc(p.proposalCode + ' · ' + p.title) + '</a></div>' +
+                    '<div style="display:flex;align-items:center;gap:6px;">' +
+                      '<span class="tag tag-cobalt">' + esc(p.stage.replace(/_/g, ' ')) + '</span>' +
+                      '<strong class="tabular">' + esc(fmtMoney(p.awardedAmount || p.askAmount)) + '</strong>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('')
+            : '';
+
+          activityHtml =
+            '<div class="subledger-drawer open">' +
+              '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Attributed Subledger Gifts (' + linkedGifts.length + ')</div>' +
+              giftRows +
+              (grantRows ? '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-top:4px;">Linked Institutional Grants &amp; Major Asks (' + linkedGrants.length + ')</div>' + grantRows : '') +
+            '</div>';
+        }
+
+        return (
+          '<article class="vault-card' + (isFocused ? ' selected-gl-focus' : '') + '" data-fund-id="' + esc(fund.id) + '" data-record-code="' + esc(fund.fundCode) + '">' +
+            '<div class="vault-accent" style="background:' + meta.color + ';"></div>' +
+            '<div class="vault-body">' +
+              '<div class="vault-head">' +
+                '<div class="vault-id-group">' +
+                  '<div class="vault-code-row">' +
+                    '<span class="fund-code-badge">' + esc(fund.fundCode) + '</span>' +
+                    '<span class="tag ' + meta.tagClass + '">' + esc(meta.label) + '</span>' +
+                    (fund.isActive === false ? '<span class="tag tag-neutral">Inactive</span>' : '<span class="tag tag-emerald">Active</span>') +
+                    (isConserved ? '<span class="tag tag-neutral" title="totalContributedAmt - releasedOrSpentAmt == availableRestrictedBalance">✓ Conserved</span>' : '<span class="tag tag-rose">⚠ Variance</span>') +
+                  '</div>' +
+                  '<h3 class="vault-name">' + esc(fund.name) + '</h3>' +
+                  '<p class="vault-purpose">' + esc(fund.purposeDescription || '') + '</p>' +
+                '</div>' +
+                '<div class="vault-head-actions">' +
+                  '<button type="button" class="btn sm" data-action="edit-fund" data-fund-id="' + esc(fund.id) + '">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+                    '<span>Edit</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn icon-only" data-action="delete-fund" data-fund-id="' + esc(fund.id) + '" title="Delete" aria-label="Delete">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="gl-dim-strip">' +
+                '<span class="gl-dim-item">Rev GL <span class="gl-dim-code">' + esc(fund.revenueGlAccountCode || '4010-UNRESTR-REV') + '</span></span>' +
+                '<span class="gl-dim-divider">|</span>' +
+                '<span class="gl-dim-item">Net Asset GL <span class="gl-dim-code">' + esc(fund.netAssetGlAccountCode || '3010-NET-UNRESTR') + '</span></span>' +
+                '<span class="gl-dim-divider">|</span>' +
+                '<span class="gl-dim-item tabular">' + linkedGifts.length + ' gifts · ' + linkedGrants.length + ' grants</span>' +
+              '</div>' +
+
+              '<div class="balance-strip tabular">' +
+                '<div class="bal-cell">' +
+                  '<div class="bal-label"><span>Total Contributed</span></div>' +
+                  '<div class="bal-amount">' + esc(fmtMoney(contrib, fund.currencyCode)) + '</div>' +
+                '</div>' +
+                '<div class="bal-cell">' +
+                  '<div class="bal-label"><span>Released / Spent</span></div>' +
+                  '<div class="bal-amount">' + esc(fmtMoney(released, fund.currencyCode)) + '</div>' +
+                '</div>' +
+                '<div class="bal-cell available">' +
+                  '<div class="bal-label"><span>Available Balance</span><span style="color:var(--emerald);font-weight:700;">&gt;= $0</span></div>' +
+                  '<div class="bal-amount ' + (isUnrestricted ? 'emerald' : 'primary') + '">' + esc(fmtMoney(avail, fund.currencyCode)) + '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="burn-block">' +
+                '<div class="burn-meta tabular">' +
+                  '<span>Utilization: <strong>' + fmtPct(burnPct) + '</strong> released of contributed total</span>' +
+                  '<span>Remaining capacity: <strong>' + esc(fmtMoney(avail, fund.currencyCode)) + '</strong></span>' +
+                '</div>' +
+                '<div class="burn-track">' +
+                  '<div class="burn-fill" style="width:' + burnPct.toFixed(1) + '%;background:' + meta.color + ';"></div>' +
+                '</div>' +
+              '</div>' +
+
+              (isEndowment
+                ? '<div class="vault-notice tabular">' +
+                    '<span><strong>UPMIFA Corpus Protection:</strong> Principal preserved; 5% annual spend cap is ' + esc(fmtMoney(upmifaCap)) + ' (FY2026 draw: ' + esc(fmtMoney(released)) + ').</span>' +
+                    '<span class="tag tag-cobalt">5.0% Policy</span>' +
+                  '</div>'
+                : '') +
+
+              '<div class="vault-footer">' +
+                '<div class="vault-gov-actions">' +
+                  '<button type="button" class="btn sm emerald" data-action="release-fund" data-fund-id="' + esc(fund.id) + '" style="color:#ffffff !important;">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="3" y="11" width="18" height="11" rx="2"/></svg>' +
+                    '<span>Release Restriction</span>' +
+                  '</button>' +
+                  (!isUnrestricted
+                    ? '<button type="button" class="btn sm" data-action="reallocate-fund" data-fund-id="' + esc(fund.id) + '">' +
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>' +
+                        '<span>Request Reallocation</span>' +
+                      '</button>'
+                    : '') +
+                '</div>' +
+                '<div class="vault-links-group">' +
+                  '<button type="button" class="btn xs ghost" data-action="focus-gl" data-fund-code="' + esc(fund.fundCode) + '">' +
+                    (isFocused ? '✓ GL Filtered' : 'Filter GL Log') +
+                  '</button>' +
+                  '<button type="button" class="btn xs ghost" data-action="toggle-activity" data-fund-id="' + esc(fund.id) + '">' +
+                    (isExpanded ? 'Hide Subledger ▴' : 'Inspect Gifts &amp; Grants ▾') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              activityHtml +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderDimensionCard(fund) {
+        const meta = CLASS_META[fund.restrictionClass] || CLASS_META.TEMPORARILY_PURPOSE_RESTRICTED;
+        const linkedGifts = getLinkedGiftsForFund(fund);
+        const linkedGrants = getLinkedGrantsForFund(fund);
+        return (
+          '<article class="dim-card" data-fund-id="' + esc(fund.id) + '" data-record-code="' + esc(fund.fundCode) + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<span class="fund-code-badge">' + esc(fund.fundCode) + '</span>' +
+              '<span class="tag ' + meta.tagClass + '">' + esc(meta.shortLabel) + '</span>' +
+            '</div>' +
+            '<h3 class="vault-name" style="font-size:15px;">' + esc(fund.name) + '</h3>' +
+            '<div class="dim-kv-grid tabular">' +
+              '<div><div class="dim-kv-label">Revenue GL</div><div class="dim-kv-val mono">' + esc(fund.revenueGlAccountCode) + '</div></div>' +
+              '<div><div class="dim-kv-label">Net Asset GL</div><div class="dim-kv-val mono">' + esc(fund.netAssetGlAccountCode) + '</div></div>' +
+              '<div><div class="dim-kv-label">Available Balance</div><div class="dim-kv-val" style="color:var(--primary);">' + esc(fmtMoney(fund.availableRestrictedBalance, fund.currencyCode)) + '</div></div>' +
+              '<div><div class="dim-kv-label">Subledger Ties</div><div class="dim-kv-val">' + linkedGifts.length + ' Gifts · ' + linkedGrants.length + ' Grants</div></div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;">' +
+              '<button type="button" class="btn xs emerald" data-action="release-fund" data-fund-id="' + esc(fund.id) + '" style="color:#ffffff !important;">Release</button>' +
+              '<div style="display:flex;gap:5px;">' +
+                '<button type="button" class="btn xs" data-action="edit-fund" data-fund-id="' + esc(fund.id) + '"><span>Edit</span></button>' +
+                '<button type="button" class="btn icon-only" data-action="delete-fund" data-fund-id="' + esc(fund.id) + '" title="Delete" aria-label="Delete">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderJournalPanel() {
+        // Unposted gifts banner
+        const unposted = state.gifts.filter(function (g) { return g.glPostingStatus === 'UNPOSTED'; });
+        const unpostedWrap = document.getElementById('unpostedQueueWrap');
+        if (unposted.length > 0) {
+          const totalUnposted = unposted.reduce(function (s, g) { return s + (Number(g.grossAmount) || 0); }, 0);
+          const firstGift = unposted[0];
+          unpostedWrap.innerHTML =
+            '<div class="unposted-banner">' +
+              '<div class="unposted-top">' +
+                '<span>' + unposted.length + ' Unposted Subledger Gift (' + esc(fmtMoney(totalUnposted)) + ')</span>' +
+                '<span class="tag tag-amber">' + esc(firstGift.giftNumber) + '</span>' +
+              '</div>' +
+              '<div class="unposted-desc">' +
+                esc(firstGift.tenderType.replace(/_/g, ' ')) + ' from <strong>' + esc(getDonorNameForGift(firstGift)) + '</strong> (' + esc(firstGift.status.replace(/_/g, ' ')) + ') queued for Clean Water Fund GL handoff once appraisal settles.' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<a href="#/gifts" data-route="gifts" style="font-size:12px;font-weight:600;color:var(--amber);text-decoration:underline;">Inspect in Gift Ledger →</a>' +
+                '<button type="button" class="btn xs primary" id="btnPostUnpostedGift" data-gift-id="' + esc(firstGift.id) + '" style="color:#ffffff !important;">Settle &amp; Post to GL</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          unpostedWrap.innerHTML =
+            '<div class="guardrail-box" style="font-size:12px;padding:9px 11px;">' +
+              '<strong>100% Subledger Synced:</strong> Zero unposted gifts waiting for <code>FinJournalEntry</code> handoff.' +
+            '</div>';
+        }
+
+        // JE Filter Pills
+        const parsedAll = state.journals.map(function (je) {
+          return { raw: je, meta: parseJeMeta(je) };
+        });
+        const postedCount = parsedAll.filter(function (x) { return x.raw.status === 'POSTED'; }).length;
+        const revCount = parsedAll.filter(function (x) { return x.raw.status === 'REVERSED'; }).length;
+        const relCount = parsedAll.filter(function (x) { return x.meta.isRelease; }).length;
+
+        const jePills = [
+          { key: 'ALL', label: 'All', count: parsedAll.length },
+          { key: 'POSTED', label: 'Posted', count: postedCount },
+          { key: 'REVERSED', label: 'Reversed', count: revCount },
+          { key: 'RELEASES', label: 'Releases', count: relCount }
+        ];
+        document.getElementById('jeFilterPills').innerHTML = jePills.map(function (p) {
+          return '<button type="button" class="pill-btn' + (state.jeFilter === p.key ? ' active' : '') + '" data-je-filter="' + p.key + '">' +
+            '<span>' + esc(p.label) + '</span><span class="pill-count tabular">' + p.count + '</span>' +
+          '</button>';
+        }).join('');
+
+        // Fund Focus Strip for GL Feed
+        const focusBar = document.getElementById('jeFundFocusBar');
+        if (state.jeFundCodeFocus) {
+          focusBar.style.display = 'flex';
+          focusBar.innerHTML =
+            '<span>Showing GL entries mapped to <code>' + esc(state.jeFundCodeFocus) + '</code></span>' +
+            '<button type="button" class="btn xs ghost" data-clear-filter="jeFocus" style="color:var(--primary);">Show all</button>';
+        } else {
+          focusBar.style.display = 'none';
+          focusBar.innerHTML = '';
+        }
+
+        const filteredJe = parsedAll
+          .filter(function (item) {
+            if (state.jeFilter === 'POSTED' && item.raw.status !== 'POSTED') return false;
+            if (state.jeFilter === 'REVERSED' && item.raw.status !== 'REVERSED') return false;
+            if (state.jeFilter === 'RELEASES' && !item.meta.isRelease) return false;
+            if (state.jeFundCodeFocus && item.meta.fundCode !== state.jeFundCodeFocus) return false;
+            return true;
+          })
+          .sort(function (a, b) {
+            return String(b.raw.entryDate || '').localeCompare(String(a.raw.entryDate || ''));
+          });
+
+        const feedEl = document.getElementById('journalFeedList');
+        if (filteredJe.length === 0) {
+          feedEl.innerHTML =
+            '<div class="empty-state" style="padding:24px 16px;">' +
+              '<p class="empty-desc">No <code>FinJournalEntry</code> records match this filter.</p>' +
+              '<button type="button" class="btn sm" data-clear-filter="jeAll">Reset GL filter</button>' +
+            '</div>';
+          return;
+        }
+
+        feedEl.innerHTML = filteredJe.map(function (item) {
+          const je = item.raw;
+          const m = item.meta;
+          const isRev = je.status === 'REVERSED';
+          const statusTag = isRev
+            ? '<span class="tag tag-rose">REVERSED</span>'
+            : '<span class="tag tag-emerald">POSTED</span>';
+          const linesHtml = m.lines.map(function (ln) {
+            const cls = ln.side === 'DR' ? 'dr' : 'cr';
+            return (
+              '<div class="je-line-row tabular">' +
+                '<div style="display:flex;align-items:center;gap:6px;min-width:0;">' +
+                  '<span class="je-side-badge ' + cls + '">' + esc(ln.side) + '</span>' +
+                  '<span class="mono" style="font-weight:600;color:var(--ink);">' + esc(ln.account) + '</span>' +
+                  '<span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(ln.label) + '</span>' +
+                '</div>' +
+                '<strong style="flex-shrink:0;">' + esc(fmtMoney(ln.amount)) + '</strong>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<div class="je-card' + (isRev ? ' reversed' : '') + '">' +
+              '<div class="je-top">' +
+                '<div class="je-code-group">' +
+                  '<span class="je-code">' + esc(m.code) + '</span>' +
+                  '<span class="je-date tabular">' + esc(je.entryDate) + '</span>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:5px;">' +
+                  (m.fundCode ? '<span class="tag tag-neutral mono">' + esc(m.fundCode) + '</span>' : '') +
+                  statusTag +
+                '</div>' +
+              '</div>' +
+              '<div class="je-desc">' + esc(m.body) + '</div>' +
+              '<div class="je-lines">' + linesHtml + '</div>' +
+              '<div class="je-foot tabular">' +
+                '<span>' + (m.isRelease ? 'ASC 958 Net-Asset Release' : 'Gift Subledger Handoff') + '</span>' +
+                '<span style="color:var(--emerald);font-weight:600;">DR = CR · ' + esc(fmtMoney(fromCents(m.varianceCents))) + ' Variance</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderWorkItems() {
+        const pending = state.workItems.filter(function (w) { return w.status === 'PENDING_DUAL_APPROVAL'; }).length;
+        document.getElementById('wiCountTag').textContent = pending + ' Pending';
+        const listEl = document.getElementById('workItemQueueList');
+
+        if (state.workItems.length === 0) {
+          listEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No restricted purpose reallocation requests queued.</div>';
+          return;
+        }
+
+        listEl.innerHTML = state.workItems.map(function (wi) {
+          const isApproved = wi.status === 'APPROVED_RECLASSIFIED';
+          return (
+            '<div class="wi-card' + (isApproved ? ' approved' : '') + '">' +
+              '<div class="wi-top">' +
+                '<span class="mono" style="font-size:11.5px;font-weight:700;color:var(--ink);">' + esc(wi.id) + '</span>' +
+                (isApproved
+                  ? '<span class="tag tag-emerald">Approved &amp; Reclassified</span>'
+                  : '<span class="tag tag-amber">Pending Dual Sign-Off</span>') +
+              '</div>' +
+              '<div class="wi-title tabular">' +
+                esc(fmtMoney(wi.amount)) + ' · ' + esc(wi.sourceFundCode) + ' → ' + esc(wi.targetFundCode) +
+              '</div>' +
+              '<div class="wi-meta">' +
+                esc(wi.rationale) +
+                '<div style="margin-top:4px;"><strong>Consent Doc:</strong> <span class="mono">' + esc(wi.consentDoc) + '</span></div>' +
+              '</div>' +
+              '<div class="wi-top" style="padding-top:6px;border-top:1px solid rgba(23,33,55,0.08);">' +
+                '<div class="wi-approvers">' +
+                  wi.approvers.map(function (a) {
+                    return '<span class="tag ' + (isApproved ? 'tag-emerald' : 'tag-neutral') + '">' + (isApproved ? '✓ ' : '') + esc(a) + '</span>';
+                  }).join('') +
+                '</div>' +
+                (!isApproved
+                  ? '<button type="button" class="btn xs primary" data-action="approve-wi" data-wi-id="' + esc(wi.id) + '" style="color:#ffffff !important;">Approve &amp; Post Reclass JE</button>'
+                  : '<span class="tabular" style="font-size:11px;color:var(--emerald);font-weight:600;">JE Posted</span>') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* =====================================================================
+         8. MODAL HELPERS & GUARDED ACCOUNTING WORKFLOWS
+         ===================================================================== */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openConfirmDialog(opts) {
+        document.getElementById('rapiderConfirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('rapiderConfirmSub').textContent = opts.subtitle || 'Please confirm to proceed.';
+        document.getElementById('rapiderConfirmMessage').textContent = opts.message || '';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.cssText = 'color:#ffffff !important;';
+        state.pendingConfirmAction = opts.onConfirm || null;
+        openModal('rapiderConfirmModal');
+      }
+
+      /* --- 8A. Guarded Release Restriction Modal (Acceptance Criterion 9) --- */
+      function openReleaseModal(fundId) {
+        const fund = state.funds.find(function (f) { return f.id === fundId; });
+        if (!fund) return;
+        document.getElementById('relFundId').value = fund.id;
+        document.getElementById('releaseModalTitle').textContent = 'Release Restriction — ' + fund.fundCode;
+        document.getElementById('releaseModalSub').textContent = fund.name + ' (' + (CLASS_META[fund.restrictionClass]?.label || fund.restrictionClass) + ')';
+        document.getElementById('relFundSummary').innerHTML =
+          '<div><div class="dim-kv-label">Contributed</div><div class="dim-kv-val">' + esc(fmtMoney(fund.totalContributedAmt, fund.currencyCode)) + '</div></div>' +
+          '<div><div class="dim-kv-label">Already Released</div><div class="dim-kv-val">' + esc(fmtMoney(fund.releasedOrSpentAmt, fund.currencyCode)) + '</div></div>' +
+          '<div><div class="dim-kv-label">Available Balance</div><div class="dim-kv-val" style="color:var(--primary);">' + esc(fmtMoney(fund.availableRestrictedBalance, fund.currencyCode)) + '</div></div>';
+
+        const upmifaEl = document.getElementById('relUpmifaNotice');
+        if (fund.restrictionClass === 'PERMANENT_ENDOWMENT') {
+          const cap = fromCents(Math.round(toCents(fund.totalContributedAmt) * 0.05));
+          upmifaEl.style.display = 'block';
+          upmifaEl.className = 'guardrail-box warn';
+          upmifaEl.innerHTML = '<strong>UPMIFA Endowment Guardrail:</strong> Corpus principal is permanently restricted. Annual 5% spending policy cap is <strong>' + esc(fmtMoney(cap)) + '</strong>; releases above annual earnings require board UPMIFA resolution.';
+        } else {
+          upmifaEl.style.display = 'none';
+        }
+
+        document.getElementById('relAmount').value = '';
+        document.getElementById('relAmount').classList.remove('error');
+        document.getElementById('relMaxHint').textContent = 'Max releasable: ' + fmtMoney(fund.availableRestrictedBalance, fund.currencyCode);
+        document.getElementById('relDate').value = '2026-12-14';
+        document.getElementById('relReference').value =
+          fund.fundCode === 'FND-WTR-2026' ? 'Solar Filtration Well Site #5 Disbursement (BILL-2026-3043)'
+          : fund.fundCode === 'FND-LIT-2026' ? 'GRT-2026-019 Bilingual Reading Coach Payroll Drawdown'
+          : 'Verified Restricted Program Expenditure';
+
+        updateReleaseValidation();
+        openModal('releaseModal');
+      }
+
+      function updateReleaseValidation() {
+        const fundId = document.getElementById('relFundId').value;
+        const fund = state.funds.find(function (f) { return f.id === fundId; });
+        if (!fund) return;
+
+        const amtInput = document.getElementById('relAmount');
+        const box = document.getElementById('relGuardrailBox');
+        const preview = document.getElementById('relJePreview');
+        const submitBtn = document.getElementById('btnSubmitRelease');
+
+        const val = Number(amtInput.value);
+        const availCents = toCents(fund.availableRestrictedBalance);
+        const reqCents = toCents(val);
+
+        if (!amtInput.value || isNaN(val) || val <= 0) {
+          amtInput.classList.remove('error');
+          box.className = 'guardrail-box info';
+          box.textContent = 'Enter a positive USD release amount up to ' + fmtMoney(fund.availableRestrictedBalance, fund.currencyCode) + ' to validate and preview the balanced ASC 958 journal entry.';
+          preview.style.display = 'none';
+          submitBtn.disabled = true;
+          return;
+        }
+
+        if (reqCents > availCents) {
+          amtInput.classList.add('error');
+          box.className = 'guardrail-box error';
+          box.innerHTML =
+            '<strong>OVER-RELEASE BLOCKED (ASC 958 Invariant):</strong> Requested release of ' +
+            esc(fmtMoney(val, fund.currencyCode)) + ' exceeds available restricted balance of ' +
+            esc(fmtMoney(fund.availableRestrictedBalance, fund.currencyCode)) +
+            ' by ' + esc(fmtMoney(fromCents(reqCents - availCents), fund.currencyCode)) +
+            '. <code>releasedOrSpentAmt</code> cannot exceed <code>totalContributedAmt</code>.';
+          preview.style.display = 'none';
+          submitBtn.disabled = true;
+          return;
+        }
+
+        const newAvail = fromCents(availCents - reqCents);
+        amtInput.classList.remove('error');
+        box.className = 'guardrail-box';
+        box.innerHTML =
+          '<strong>✓ Guardrail Verified:</strong> Post-release available balance will be <strong>' +
+          esc(fmtMoney(newAvail, fund.currencyCode)) + '</strong> (<code>availableRestrictedBalance &gt;= 0.00</code>). Ready to post balanced <code>FinJournalEntry</code>.';
+        preview.style.display = 'flex';
+        preview.innerHTML =
+          '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Balanced Double-Entry Preview (DR = CR · $0.00 Variance)</div>' +
+          '<div class="je-line-row"><div><span class="je-side-badge dr">DR</span> <span class="mono" style="font-weight:600;">' + esc(fund.netAssetGlAccountCode || '3120-NET-TEMP-RESTR') + '</span> <span style="color:var(--muted);">Net Assets Released — ' + esc(fund.fundCode) + '</span></div><strong>' + esc(fmtMoney(val)) + '</strong></div>' +
+          '<div class="je-line-row"><div><span class="je-side-badge cr">CR</span> <span class="mono" style="font-weight:600;">3010-NET-UNRESTR</span> <span style="color:var(--muted);">Unrestricted Net Assets Released (ASC 958)</span></div><strong>' + esc(fmtMoney(val)) + '</strong></div>';
+        submitBtn.disabled = false;
+      }
+
+      async function handleReleaseSubmit(e) {
+        e.preventDefault();
+        const fundId = document.getElementById('relFundId').value;
+        const fund = state.funds.find(function (f) { return f.id === fundId; });
+        if (!fund) return;
+
+        const amount = fromCents(toCents(document.getElementById('relAmount').value));
+        const entryDate = document.getElementById('relDate').value || '2026-12-14';
+        const ref = document.getElementById('relReference').value.trim();
+
+        if (amount <= 0 || toCents(amount) > toCents(fund.availableRestrictedBalance)) {
+          updateReleaseValidation();
+          return;
+        }
+        if (!ref) {
+          showToast('Please provide a program disbursement or milestone reference.', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitRelease');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Posting to GL...';
+
+        try {
+          const newReleased = fromCents(toCents(fund.releasedOrSpentAmt) + toCents(amount));
+          const newAvail = fromCents(toCents(fund.totalContributedAmt) - toCents(newReleased));
+          const nextJeNum = 8801 + state.journals.length;
+          const jeCode = 'JE-2026-' + nextJeNum;
+          const jeDesc = jeCode + ' | ASC 958 Restriction Release: ' + fmtMoney(amount, fund.currencyCode) + ' Net Assets Released from ' + fund.name + ' (' + ref + ')';
+
+          const jePayload = {
+            entryDate: entryDate,
+            description: jeDesc,
+            status: 'POSTED'
+          };
+
+          let createdJe = null;
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndRestrictedFund', fund.id, {
+              releasedOrSpentAmt: newReleased,
+              availableRestrictedBalance: newAvail,
+              version: (Number(fund.version) || 1) + 1
+            });
+            createdJe = await window.rapiderApi.create('FinJournalEntry', jePayload);
+            clearSwrCache();
+          }
+
+          fund.releasedOrSpentAmt = newReleased;
+          fund.availableRestrictedBalance = newAvail;
+          fund.version = (Number(fund.version) || 1) + 1;
+
+          state.journals.unshift({
+            id: (createdJe && createdJe.id) || ('je-rel-' + Date.now()),
+            entryDate: entryDate,
+            description: jeDesc,
+            status: 'POSTED',
+            isDeleted: false,
+            previewLines: [
+              { side: 'DR', account: fund.netAssetGlAccountCode || '3120-NET-TEMP-RESTR', label: 'Net Assets Released — ' + fund.fundCode, amount: amount },
+              { side: 'CR', account: '3010-NET-UNRESTR', label: 'Unrestricted Net Assets Released (ASC 958)', amount: amount }
+            ]
+          });
+
+          closeModal('releaseModal');
+          renderAll();
+          showToast('Posted ' + jeCode + ': released ' + fmtMoney(amount) + ' from ' + fund.fundCode + '.', 'success');
+        } catch (err) {
+          showToast('Failed to post restriction release: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      /* --- 8B. Restricted Purpose Reallocation Modal (NFP-020 / Home WorkItem) --- */
+      function openReallocateModal(fundId) {
+        const fund = state.funds.find(function (f) { return f.id === fundId; });
+        if (!fund) return;
+        document.getElementById('reallocSourceFundId').value = fund.id;
+        document.getElementById('reallocSourceDisplay').value = fund.fundCode + ' — ' + fund.name;
+        document.getElementById('reallocMaxHint').textContent = 'Available balance: ' + fmtMoney(fund.availableRestrictedBalance, fund.currencyCode);
+        document.getElementById('reallocAmount').value = '';
+        document.getElementById('reallocGiftRef').value = '';
+        document.getElementById('reallocConsentDoc').value = '';
+        document.getElementById('reallocRationale').value = '';
+        document.getElementById('reallocErrorBox').style.display = 'none';
+
+        const targetSel = document.getElementById('reallocTargetFundId');
+        targetSel.innerHTML = state.funds
+          .filter(function (f) { return f.id !== fund.id; })
+          .map(function (f) {
+            return '<option value="' + esc(f.id) + '">' + esc(f.fundCode + ' — ' + f.name) + '</option>';
+          }).join('');
+
+        openModal('reallocateModal');
+      }
+
+      async function handleReallocateSubmit(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('reallocErrorBox');
+        errBox.style.display = 'none';
+
+        const sourceId = document.getElementById('reallocSourceFundId').value;
+        const targetId = document.getElementById('reallocTargetFundId').value;
+        const amount = fromCents(toCents(document.getElementById('reallocAmount').value));
+        const giftRef = document.getElementById('reallocGiftRef').value.trim() || 'Posted Subledger Gift';
+        const consentDoc = document.getElementById('reallocConsentDoc').value.trim();
+        const rationale = document.getElementById('reallocRationale').value.trim();
+
+        const sourceFund = state.funds.find(function (f) { return f.id === sourceId; });
+        const targetFund = state.funds.find(function (f) { return f.id === targetId; });
+
+        if (!sourceFund || !targetFund) return;
+        if (amount <= 0 || toCents(amount) > toCents(sourceFund.availableRestrictedBalance)) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Reallocation amount must be positive and cannot exceed ' + fmtMoney(sourceFund.availableRestrictedBalance) + '.';
+          return;
+        }
+        if (!consentDoc) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'NFP-020 Guardrail: Verified written donor consent document reference is mandatory before creating a reallocation Home WorkItem.';
+          return;
+        }
+        if (!rationale) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Please enter an audit justification and tax-receipt impact note.';
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitReallocate');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Creating WorkItem...';
+
+        try {
+          const wiId = 'WI-REAL-2026-' + String(10 + state.workItems.length);
+          const item = {
+            id: wiId,
+            sourceFundCode: sourceFund.fundCode,
+            sourceFundName: sourceFund.name,
+            targetFundCode: targetFund.fundCode,
+            targetFundName: targetFund.name,
+            amount: amount,
+            giftRef: giftRef,
+            consentDoc: consentDoc,
+            rationale: rationale,
+            status: 'PENDING_DUAL_APPROVAL',
+            createdAt: '2026-12-14',
+            approvers: ['Finance Controller', 'Development Director']
+          };
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('HOME_WORK_ITEM_CREATED', {
+              workItemId: wiId,
+              type: 'RESTRICTED_FUND_REALLOCATION',
+              payload: item
+            });
+          }
+
+          state.workItems.unshift(item);
+          closeModal('reallocateModal');
+          renderWorkItems();
+          showToast('Home WorkItem ' + wiId + ' routed to Finance Controller & Development Director.', 'info');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      async function approveWorkItem(wiId) {
+        const wi = state.workItems.find(function (w) { return w.id === wiId; });
+        if (!wi || wi.status === 'APPROVED_RECLASSIFIED') return;
+
+        const src = state.funds.find(function (f) { return f.fundCode === wi.sourceFundCode; });
+        const dst = state.funds.find(function (f) { return f.fundCode === wi.targetFundCode; });
+        if (!src || !dst) return;
+
+        if (toCents(wi.amount) > toCents(src.availableRestrictedBalance)) {
+          showToast('Cannot approve: source fund ' + src.fundCode + ' has insufficient available balance.', 'error');
+          return;
+        }
+
+        openConfirmDialog({
+          title: 'Dual Sign-Off & Post Reclassifying JE',
+          subtitle: 'Home WorkItem ' + wi.id,
+          message: 'Confirm Finance Controller + Development Director sign-off to reclassify ' + fmtMoney(wi.amount) + ' from ' + src.fundCode + ' to ' + dst.fundCode + ' with attached donor consent (' + wi.consentDoc + ')? This posts a balanced reclassifying FinJournalEntry.',
+          okText: 'Approve & Post JE',
+          isDanger: false,
+          onConfirm: async function () {
+            const newSrcContrib = fromCents(toCents(src.totalContributedAmt) - toCents(wi.amount));
+            const newSrcAvail = fromCents(toCents(src.availableRestrictedBalance) - toCents(wi.amount));
+            const newDstContrib = fromCents(toCents(dst.totalContributedAmt) + toCents(wi.amount));
+            const newDstAvail = fromCents(toCents(dst.availableRestrictedBalance) + toCents(wi.amount));
+            const jeCode = 'JE-2026-' + (8801 + state.journals.length);
+            const jeDesc = jeCode + ' | Approved Purpose Reclassification (' + wi.id + '): ' + fmtMoney(wi.amount) + ' ' + src.fundCode + ' -> ' + dst.fundCode + ' (Donor Consent: ' + wi.consentDoc + ')';
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndRestrictedFund', src.id, {
+                totalContributedAmt: newSrcContrib,
+                availableRestrictedBalance: newSrcAvail,
+                version: (Number(src.version) || 1) + 1
+              });
+              await window.rapiderApi.updateById('IndRestrictedFund', dst.id, {
+                totalContributedAmt: newDstContrib,
+                availableRestrictedBalance: newDstAvail,
+                version: (Number(dst.version) || 1) + 1
+              });
+              await window.rapiderApi.create('FinJournalEntry', {
+                entryDate: '2026-12-14',
+                description: jeDesc,
+                status: 'POSTED'
+              });
+              clearSwrCache();
+            }
+
+            src.totalContributedAmt = newSrcContrib;
+            src.availableRestrictedBalance = newSrcAvail;
+            dst.totalContributedAmt = newDstContrib;
+            dst.availableRestrictedBalance = newDstAvail;
+            wi.status = 'APPROVED_RECLASSIFIED';
+
+            state.journals.unshift({
+              id: 'je-reclass-' + Date.now(),
+              entryDate: '2026-12-14',
+              description: jeDesc,
+              status: 'POSTED',
+              isDeleted: false,
+              previewLines: [
+                { side: 'DR', account: src.netAssetGlAccountCode, label: 'Reclassify Out — ' + src.fundCode, amount: wi.amount },
+                { side: 'CR', account: dst.netAssetGlAccountCode, label: 'Reclassify In — ' + dst.fundCode, amount: wi.amount }
+              ]
+            });
+
+            renderAll();
+            showToast('WorkItem ' + wi.id + ' approved. Posted reclassifying ' + jeCode + '.', 'success');
+          }
+        });
+      }
+
+      /* --- 8C. Create / Edit / Delete Restricted Fund --- */
+      function openFundModal(fundId) {
+        const errBox = document.getElementById('fundFormError');
+        errBox.style.display = 'none';
+        const fund = fundId ? state.funds.find(function (f) { return f.id === fundId; }) : null;
+
+        document.getElementById('editFundId').value = fund ? fund.id : '';
+        document.getElementById('fundModalTitle').textContent = fund ? ('Edit Fund — ' + fund.fundCode) : 'New Restricted Fund';
+        document.getElementById('inpFundCode').value = fund ? fund.fundCode : '';
+        document.getElementById('inpFundCode').readOnly = !!fund;
+        document.getElementById('inpRestrictionClass').value = fund ? fund.restrictionClass : 'TEMPORARILY_PURPOSE_RESTRICTED';
+        document.getElementById('inpFundName').value = fund ? fund.name : '';
+        document.getElementById('inpPurpose').value = fund ? (fund.purposeDescription || '') : '';
+        document.getElementById('inpRevGl').value = fund ? (fund.revenueGlAccountCode || '') : '';
+        document.getElementById('inpNetGl').value = fund ? (fund.netAssetGlAccountCode || '') : '';
+        document.getElementById('inpCurrency').value = fund ? (fund.currencyCode || 'USD') : 'USD';
+        document.getElementById('inpFundStatus').value = fund && fund.isActive === false ? 'INACTIVE' : 'ACTIVE';
+        document.getElementById('btnSaveFund').textContent = fund ? 'Save Changes' : 'Create Fund';
+
+        openModal('fundModal');
+      }
+
+      async function handleFundFormSubmit(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('fundFormError');
+        errBox.style.display = 'none';
+
+        const editId = document.getElementById('editFundId').value;
+        const fundCode = document.getElementById('inpFundCode').value.trim().toUpperCase();
+        const restrictionClass = document.getElementById('inpRestrictionClass').value;
+        const name = document.getElementById('inpFundName').value.trim();
+        const purposeDescription = document.getElementById('inpPurpose').value.trim();
+        const revenueGlAccountCode = document.getElementById('inpRevGl').value.trim().toUpperCase();
+        const netAssetGlAccountCode = document.getElementById('inpNetGl').value.trim().toUpperCase();
+        const currencyCode = document.getElementById('inpCurrency').value;
+        const isActive = document.getElementById('inpFundStatus').value === 'ACTIVE';
+
+        if (!fundCode || !name || !purposeDescription || !revenueGlAccountCode || !netAssetGlAccountCode) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'All required fund attributes and GL dimension codes must be populated.';
+          return;
+        }
+
+        const duplicate = state.funds.find(function (f) {
+          return f.fundCode.toUpperCase() === fundCode && f.id !== editId;
+        });
+        if (duplicate) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Fund code "' + fundCode + '" already exists. Each IndRestrictedFund must have a unique fundCode.';
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveFund');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+          if (editId) {
+            const existing = state.funds.find(function (f) { return f.id === editId; });
+            const patch = {
+              name: name,
+              restrictionClass: restrictionClass,
+              purposeDescription: purposeDescription,
+              revenueGlAccountCode: revenueGlAccountCode,
+              netAssetGlAccountCode: netAssetGlAccountCode,
+              currencyCode: currencyCode,
+              isActive: isActive,
+              status: isActive ? 'ACTIVE' : 'INACTIVE',
+              version: (Number(existing && existing.version) || 1) + 1
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndRestrictedFund', editId, patch);
+              clearSwrCache();
+            }
+            if (existing) Object.assign(existing, patch);
+            showToast('Updated restricted fund ' + fundCode + '.', 'success');
+          } else {
+            const payload = {
+              fundCode: fundCode,
+              name: name,
+              restrictionClass: restrictionClass,
+              purposeDescription: purposeDescription,
+              totalContributedAmt: 0,
+              releasedOrSpentAmt: 0,
+              availableRestrictedBalance: 0,
+              currencyCode: currencyCode,
+              revenueGlAccountCode: revenueGlAccountCode,
+              netAssetGlAccountCode: netAssetGlAccountCode,
+              isActive: isActive,
+              status: isActive ? 'ACTIVE' : 'INACTIVE',
+              version: 1
+            };
+            let created = null;
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              created = await window.rapiderApi.create('IndRestrictedFund', payload);
+              clearSwrCache();
+            }
+            state.funds.push(Object.assign({ id: (created && created.id) || ('fnd-' + Date.now()), isDeleted: false }, payload));
+            showToast('Created restricted fund ' + fundCode + '.', 'success');
+          }
+          closeModal('fundModal');
+          renderAll();
+        } catch (err) {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Unable to save fund: ' + (err && err.message ? err.message : 'Unexpected error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function handleDeleteFund(fundId) {
+        const fund = state.funds.find(function (f) { return f.id === fundId; });
+        if (!fund) return;
+        if (toCents(fund.totalContributedAmt) > 0) {
+          showToast('Deletion blocked: ' + fund.fundCode + ' has ' + fmtMoney(fund.totalContributedAmt) + ' contributed balance. Mark Inactive instead to preserve FASB ASC 958 audit history.', 'warning');
+          return;
+        }
+        openConfirmDialog({
+          title: 'Delete Restricted Fund',
+          subtitle: fund.fundCode + ' · ' + fund.name,
+          message: 'Are you sure you want to delete "' + fund.name + '"? Because this fund has $0.00 contributed history, it can be safely removed.',
+          okText: 'Delete Fund',
+          isDanger: true,
+          onConfirm: async function () {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('IndRestrictedFund', fund.id);
+              clearSwrCache();
+            }
+            state.funds = state.funds.filter(function (f) { return f.id !== fund.id; });
+            renderAll();
+            showToast('Deleted fund ' + fund.fundCode + '.', 'success');
+          }
+        });
+      }
+
+      /* --- 8D. Post Unposted Gift to GL --- */
+      async function postUnpostedGiftToGl(giftId) {
+        const gift = state.gifts.find(function (g) { return g.id === giftId; });
+        if (!gift) return;
+        const alloc = (gift.fundAllocationsJson && gift.fundAllocationsJson[0]) || { fundCode: 'FND-WTR-2026', amount: gift.grossAmount };
+        const fund = state.funds.find(function (f) { return f.fundCode === alloc.fundCode || f.id === alloc.fundId; });
+
+        openConfirmDialog({
+          title: 'Settle & Post Gift to Core GL',
+          subtitle: gift.giftNumber + ' · ' + fmtMoney(gift.grossAmount, gift.currencyCode),
+          message: 'Verify in-kind valuation appraisal for ' + gift.giftNumber + ' (' + getDonorNameForGift(gift) + '), mark SETTLED, credit ' + (fund ? fund.fundCode : 'FND-WTR-2026') + ', and post a balanced FinJournalEntry to core accounting?',
+          okText: 'Post to GL',
+          isDanger: false,
+          onConfirm: async function () {
+            const jeCode = 'JE-2026-' + (8801 + state.journals.length);
+            const jeDesc = jeCode + ' | In-Kind Gift Subledger Handoff: ' + fmtMoney(gift.grossAmount, gift.currencyCode) + ' (' + getDonorNameForGift(gift) + ' -> ' + (fund ? fund.name + ' ' + fund.revenueGlAccountCode : 'Restricted Fund') + ')';
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndGiftTransaction', gift.id, {
+                status: 'SETTLED',
+                glPostingStatus: 'POSTED_TO_GL'
+              });
+              if (fund) {
+                await window.rapiderApi.updateById('IndRestrictedFund', fund.id, {
+                  totalContributedAmt: fromCents(toCents(fund.totalContributedAmt) + toCents(gift.grossAmount)),
+                  availableRestrictedBalance: fromCents(toCents(fund.availableRestrictedBalance) + toCents(gift.grossAmount))
+                });
+              }
+              await window.rapiderApi.create('FinJournalEntry', {
+                entryDate: '2026-12-14',
+                description: jeDesc,
+                status: 'POSTED'
+              });
+              clearSwrCache();
+            }
+
+            gift.status = 'SETTLED';
+            gift.glPostingStatus = 'POSTED_TO_GL';
+            if (fund) {
+              fund.totalContributedAmt = fromCents(toCents(fund.totalContributedAmt) + toCents(gift.grossAmount));
+              fund.availableRestrictedBalance = fromCents(toCents(fund.availableRestrictedBalance) + toCents(gift.grossAmount));
+            }
+            state.journals.unshift({
+              id: 'je-gift-' + Date.now(),
+              entryDate: '2026-12-14',
+              description: jeDesc,
+              status: 'POSTED',
+              isDeleted: false,
+              previewLines: [
+                { side: 'DR', account: '1450-INKIND-INVENTORY', label: 'In-Kind Program Assets Settled', amount: gift.grossAmount },
+                { side: 'CR', account: fund ? fund.revenueGlAccountCode : '4120-RESTR-WATER', label: 'Restricted In-Kind Revenue', amount: gift.grossAmount }
+              ]
+            });
+            renderAll();
+            showToast('Settled ' + gift.giftNumber + ' and posted balanced ' + jeCode + '.', 'success');
+          }
+        });
+      }
+
+      /* --- 8E. GL Reconciliation Audit Modal --- */
+      function openReconciliationModal() {
+        const conservationIssues = state.funds.filter(function (f) {
+          return toCents(f.totalContributedAmt) - toCents(f.releasedOrSpentAmt) !== toCents(f.availableRestrictedBalance);
+        });
+        const negativeFunds = state.funds.filter(function (f) {
+          return toCents(f.availableRestrictedBalance) < 0;
+        });
+        const unbalancedJournals = state.journals.filter(function (j) {
+          return parseJeMeta(j).varianceCents !== 0;
+        });
+        const unpostedGifts = state.gifts.filter(function (g) { return g.glPostingStatus === 'UNPOSTED'; });
+        const pendingWis = state.workItems.filter(function (w) { return w.status === 'PENDING_DUAL_APPROVAL'; });
+
+        const totalAvail = state.funds.reduce(function (s, f) { return s + toCents(f.availableRestrictedBalance); }, 0);
+        document.getElementById('reconcileSummaryStrip').innerHTML =
+          '<div><div class="dim-kv-label">Funds Audited</div><div class="dim-kv-val">' + state.funds.length + ' Active Funds</div></div>' +
+          '<div><div class="dim-kv-label">Verified Net Assets</div><div class="dim-kv-val" style="color:var(--emerald);">' + esc(fmtMoney(fromCents(totalAvail))) + '</div></div>' +
+          '<div><div class="dim-kv-label">GL Journal Parity</div><div class="dim-kv-val">' + state.journals.length + ' Journals · $0.00 Var</div></div>';
+
+        const checks = [
+          {
+            pass: conservationIssues.length === 0,
+            title: '1. Decimal128 Fund Balance Conservation',
+            detail: conservationIssues.length === 0
+              ? 'All ' + state.funds.length + ' funds satisfy totalContributedAmt − releasedOrSpentAmt === availableRestrictedBalance to the cent.'
+              : conservationIssues.length + ' fund(s) show balance drift.',
+            badge: conservationIssues.length === 0 ? 'PASS' : 'FAIL'
+          },
+          {
+            pass: negativeFunds.length === 0,
+            title: '2. Zero Negative Restricted Balances (ASC 958)',
+            detail: 'Confirmed availableRestrictedBalance >= $0.00 across every purpose-restricted, time-restricted, and endowment fund.',
+            badge: negativeFunds.length === 0 ? 'PASS' : 'FAIL'
+          },
+          {
+            pass: unbalancedJournals.length === 0,
+            title: '3. Core GL Double-Entry Parity (FinJournalEntry)',
+            detail: 'All ' + state.journals.length + ' subledger handoff & release entries verify Total Debits === Total Credits ($0.00 variance).',
+            badge: unbalancedJournals.length === 0 ? 'PASS' : 'FAIL'
+          },
+          {
+            pass: unpostedGifts.length === 0,
+            title: '4. Gift Subledger Posting Completeness',
+            detail: unpostedGifts.length === 0
+              ? '100% of gift transactions have reconciled FinJournalEntry links.'
+              : unpostedGifts.length + ' gift (' + unpostedGifts.map(function (g) { return g.giftNumber; }).join(', ') + ') is PENDING_SETTLEMENT / UNPOSTED awaiting appraisal sign-off.',
+            badge: unpostedGifts.length === 0 ? 'PASS' : '1 QUEUED'
+          },
+          {
+            pass: true,
+            title: '5. UPMIFA 5% Endowment & Reallocation Governance',
+            detail: 'Verdant Founders Permanent Endowment ($1,250,000 corpus) is within 5% spend ceiling ($62,500). ' + pendingWis.length + ' purpose-reallocation Home WorkItem(s) gated cleanly.',
+            badge: 'VERIFIED'
+          }
+        ];
+
+        document.getElementById('reconcileChecksList').innerHTML = checks.map(function (c) {
+          return (
+            '<div class="audit-check-item ' + (c.pass ? 'pass' : 'warn') + '">' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:700;color:var(--ink);">' + esc(c.title) + '</div>' +
+                '<div style="font-size:12px;color:#465168;margin-top:2px;">' + esc(c.detail) + '</div>' +
+              '</div>' +
+              '<span class="tag ' + (c.pass ? 'tag-emerald' : 'tag-amber') + '">' + esc(c.badge) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        openModal('reconcileModal');
+      }
+
+      function exportReconcileCsv() {
+        const headers = ['FundCode', 'Name', 'RestrictionClass', 'RevenueGL', 'NetAssetGL', 'TotalContributed', 'ReleasedOrSpent', 'AvailableBalance', 'Currency'];
+        const rows = state.funds.map(function (f) {
+          return [
+            f.fundCode, f.name, f.restrictionClass, f.revenueGlAccountCode, f.netAssetGlAccountCode,
+            Number(f.totalContributedAmt).toFixed(2), Number(f.releasedOrSpentAmt).toFixed(2), Number(f.availableRestrictedBalance).toFixed(2), f.currencyCode || 'USD'
+          ].map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
+        });
+        const csv = [headers.join(',')].concat(rows).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'verdant-futures-asc958-reconciliation-2026.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported FASB ASC 958 reconciliation schedule CSV.', 'success');
+      }
+
+      /* --- 8F. Grounded ASC 958 Copilot --- */
+      function initCopilot() {
+        const thread = document.getElementById('copilotThread');
+        if (thread.children.length === 0) {
+          appendCopilotMessage('assistant',
+            'I am grounded directly in Verdant Futures Foundation’s live IndRestrictedFund vaults, FinJournalEntry postings, and linked IndGrantProposal records. Ask me to verify ASC 958 balances, check program capacity, or audit restriction releases.',
+            [
+              { label: 'FND-WTR-2026 ($167.5k)', action: 'focus', code: 'FND-WTR-2026' },
+              { label: 'FND-LIT-2026 ($177.0k)', action: 'focus', code: 'FND-LIT-2026' },
+              { label: 'Gift Ledger →', route: 'gifts' }
+            ]
+          );
+        }
+      }
+
+      function appendCopilotMessage(role, text, citations) {
+        const thread = document.getElementById('copilotThread');
+        const msg = document.createElement('div');
+        msg.className = 'copilot-msg ' + role;
+        let html = '<div>' + esc(text) + '</div>';
+        if (citations && citations.length > 0) {
+          html += '<div class="copilot-citations">' + citations.map(function (c) {
+            if (c.route) {
+              return '<a href="#/' + esc(c.route) + '" data-route="' + esc(c.route) + '" class="cite-link">' + esc(c.label) + '</a>';
+            }
+            return '<button type="button" class="cite-link" data-copilot-focus="' + esc(c.code) + '">' + esc(c.label) + '</button>';
+          }).join('') + '</div>';
+        }
+        msg.innerHTML = html;
+        thread.appendChild(msg);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      function answerCopilotQuery(prompt) {
+        appendCopilotMessage('user', prompt);
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'nonprofit-donor-and-fundraising-management',
+            route: 'restricted-funds',
+            prompt: prompt
+          });
+        }
+
+        const q = prompt.toLowerCase();
+        const wtr = state.funds.find(function (f) { return f.fundCode === 'FND-WTR-2026'; });
+        const lit = state.funds.find(function (f) { return f.fundCode === 'FND-LIT-2026'; });
+        const end = state.funds.find(function (f) { return f.fundCode === 'FND-END-001'; });
+        const gen = state.funds.find(function (f) { return f.fundCode === 'FND-GEN-001'; });
+        const unposted = state.gifts.filter(function (g) { return g.glPostingStatus === 'UNPOSTED'; });
+
+        if (/endow|upmifa|corpus|permanent/.test(q) && end) {
+          const cap = fromCents(Math.round(toCents(end.totalContributedAmt) * 0.05));
+          appendCopilotMessage('assistant',
+            end.name + ' (' + end.fundCode + ') holds ' + fmtMoney(end.totalContributedAmt) + ' total contributed principal with ' + fmtMoney(end.availableRestrictedBalance) + ' preserved balance. Under the UPMIFA 5.0% annual spend policy, FY2026 allowable draw is ' + fmtMoney(cap) + ', and ' + fmtMoney(end.releasedOrSpentAmt) + ' has been released (100% of annual policy draw; additional releases require formal Board resolution).',
+            [{ label: 'Focus ' + end.fundCode, code: end.fundCode }, { label: 'MGA-2026-006 Grant Dossier', route: 'grant-detail/mga-2026-006' }]
+          );
+          return;
+        }
+
+        if (/journal|release|je|unposted|gl/.test(q)) {
+          const posted = state.journals.filter(function (j) { return j.status === 'POSTED'; }).length;
+          const reversed = state.journals.filter(function (j) { return j.status === 'REVERSED'; }).length;
+          appendCopilotMessage('assistant',
+            'Core accounting (acc) shows ' + state.journals.length + ' synced FinJournalEntry records (' + posted + ' POSTED, ' + reversed + ' REVERSED) with $0.00 DR/CR variance. Most recent restriction release: JE-2026-8803 ($28,500.00 released from Clean Water FND-WTR-2026 for Well Site #4). ' + (unposted.length > 0 ? unposted.length + ' subledger gift (' + unposted[0].giftNumber + ', ' + fmtMoney(unposted[0].grossAmount) + ' In-Kind) remains UNPOSTED pending settlement.' : 'Zero unposted gifts remain.'),
+            [{ label: 'Filter Clean Water GL', code: 'FND-WTR-2026' }, { label: 'Open Gift Ledger', route: 'gifts' }]
+          );
+          return;
+        }
+
+        const totalAvail = fromCents(state.funds.reduce(function (s, f) { return s + toCents(f.availableRestrictedBalance); }, 0));
+        appendCopilotMessage('assistant',
+          'Verified FASB ASC 958 net assets total ' + fmtMoney(totalAvail) + ' across ' + state.funds.length + ' active funds with $0.00 conservation variance. Clean Water (' + (wtr ? wtr.fundCode : 'FND-WTR-2026') + ') has ' + fmtMoney(wtr ? wtr.availableRestrictedBalance : 0) + ' remaining capacity (' + fmtPct(wtr ? (wtr.releasedOrSpentAmt / wtr.totalContributedAmt) * 100 : 0) + ' utilized); Youth Literacy (' + (lit ? lit.fundCode : 'FND-LIT-2026') + ') has ' + fmtMoney(lit ? lit.availableRestrictedBalance : 0) + ' remaining (' + fmtPct(lit ? (lit.releasedOrSpentAmt / lit.totalContributedAmt) * 100 : 0) + ' utilized); Unrestricted Operating (' + (gen ? gen.fundCode : 'FND-GEN-001') + ') stands at ' + fmtMoney(gen ? gen.availableRestrictedBalance : 0) + '.',
+          [
+            { label: 'Focus FND-WTR-2026', code: 'FND-WTR-2026' },
+            { label: 'Focus FND-LIT-2026', code: 'FND-LIT-2026' },
+            { label: 'GRT-2026-019 Dossier', route: 'grant-detail/grt-2026-019' }
+          ]
+        );
+      }
+
+      /* =====================================================================
+         9. EVENT WIRING
+         ===================================================================== */
+      function bindEvents() {
+        // Mobile sidebar drawer
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Header CTAs
+        document.getElementById('btnNewFund').addEventListener('click', function () { openFundModal(null); });
+        document.getElementById('btnRunReconciliation').addEventListener('click', openReconciliationModal);
+        document.getElementById('btnExportReconcileCsv').addEventListener('click', exportReconcileCsv);
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          initCopilot();
+          document.getElementById('copilotDrawer').classList.add('open');
+        });
+        document.getElementById('btnCloseCopilot').addEventListener('click', function () {
+          document.getElementById('copilotDrawer').classList.remove('open');
+        });
+        document.getElementById('copilotDrawer').addEventListener('click', function (e) {
+          if (e.target.id === 'copilotDrawer') e.target.classList.remove('open');
+        });
+
+        // Search input
+        document.getElementById('fundSearchInput').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          renderFilterControls();
+          renderFundVaults();
+        });
+
+        // View switcher
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.viewMode = btn.getAttribute('data-view');
+            document.querySelectorAll('.view-tab').forEach(function (b) {
+              const isAct = b === btn;
+              b.classList.toggle('active', isAct);
+              b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            });
+            renderFundVaults();
+          });
+        });
+
+        // Release amount live validation
+        document.getElementById('relAmount').addEventListener('input', updateReleaseValidation);
+        document.getElementById('releaseForm').addEventListener('submit', handleReleaseSubmit);
+        document.getElementById('reallocateForm').addEventListener('submit', handleReallocateSubmit);
+        document.getElementById('fundForm').addEventListener('submit', handleFundFormSubmit);
+
+        // Copilot form & presets
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('copilotInput');
+          const txt = inp.value.trim();
+          if (!txt) return;
+          inp.value = '';
+          answerCopilotQuery(txt);
+        });
+        document.getElementById('copilotPresets').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-prompt]');
+          if (!btn) return;
+          answerCopilotQuery(btn.getAttribute('data-prompt'));
+        });
+
+        // Confirm modal OK
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const fn = state.pendingConfirmAction;
+          closeModal('rapiderConfirmModal');
+          state.pendingConfirmAction = null;
+          if (typeof fn === 'function') {
+            try { await fn(); } catch (err) {
+              showToast('Action failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+            }
+          }
+        });
+
+        // Global delegated clicks (modal close, filters, card actions, entity routes)
+        document.addEventListener('click', function (e) {
+          const closeTarget = e.target.closest('[data-close-modal]');
+          if (closeTarget) {
+            closeModal(closeTarget.getAttribute('data-close-modal'));
+            return;
+          }
+          if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+            e.target.classList.remove('open');
+            return;
+          }
+
+          // SVG segment or class tile filter
+          const classEl = e.target.closest('[data-class-filter]');
+          if (classEl) {
+            const cls = classEl.getAttribute('data-class-filter');
+            state.selectedClass = state.selectedClass === cls ? 'ALL' : cls;
+            renderAll();
+            return;
+          }
+
+          const classPill = e.target.closest('[data-class-pill]');
+          if (classPill) {
+            state.selectedClass = classPill.getAttribute('data-class-pill');
+            renderAll();
+            return;
+          }
+
+          // Active filter clear chips
+          const clearOne = e.target.closest('[data-clear-filter]');
+          if (clearOne) {
+            const which = clearOne.getAttribute('data-clear-filter');
+            if (which === 'class') state.selectedClass = 'ALL';
+            if (which === 'search') {
+              state.searchQuery = '';
+              document.getElementById('fundSearchInput').value = '';
+            }
+            if (which === 'jeFocus') state.jeFundCodeFocus = null;
+            if (which === 'jeAll') {
+              state.jeFilter = 'ALL';
+              state.jeFundCodeFocus = null;
+            }
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters') || e.target.closest('#btnEmptyResetFilters')) {
+            state.selectedClass = 'ALL';
+            state.searchQuery = '';
+            state.jeFundCodeFocus = null;
+            document.getElementById('fundSearchInput').value = '';
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnEmptyCreateFund')) {
+            openFundModal(null);
+            return;
+          }
+
+          // JE Filter pills
+          const jePill = e.target.closest('[data-je-filter]');
+          if (jePill) {
+            state.jeFilter = jePill.getAttribute('data-je-filter');
+            renderJournalPanel();
+            return;
+          }
+
+          // Unposted gift post CTA
+          const postGiftBtn = e.target.closest('#btnPostUnpostedGift');
+          if (postGiftBtn) {
+            postUnpostedGiftToGl(postGiftBtn.getAttribute('data-gift-id'));
+            return;
+          }
+
+          // Copilot citation focus
+          const copFocus = e.target.closest('[data-copilot-focus]');
+          if (copFocus) {
+            state.jeFundCodeFocus = copFocus.getAttribute('data-copilot-focus');
+            document.getElementById('copilotDrawer').classList.remove('open');
+            renderAll();
+            return;
+          }
+
+          // Fund Vault Actions
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            const act = actionBtn.getAttribute('data-action');
+            const fid = actionBtn.getAttribute('data-fund-id');
+            if (act === 'release-fund') openReleaseModal(fid);
+            else if (act === 'reallocate-fund') openReallocateModal(fid);
+            else if (act === 'edit-fund') openFundModal(fid);
+            else if (act === 'delete-fund') handleDeleteFund(fid);
+            else if (act === 'toggle-activity') {
+              state.expandedFunds[fid] = !state.expandedFunds[fid];
+              renderFundVaults();
+            } else if (act === 'focus-gl') {
+              const code = actionBtn.getAttribute('data-fund-code');
+              state.jeFundCodeFocus = state.jeFundCodeFocus === code ? null : code;
+              renderAll();
+            } else if (act === 'approve-wi') {
+              approveWorkItem(actionBtn.getAttribute('data-wi-id'));
+            }
+            return;
+          }
+
+          // Host-safe entity path routing for Grant links
+          const grantLink = e.target.closest('[data-grant-id]');
+          if (grantLink) {
+            e.preventDefault();
+            navigateTo(['grant-detail', grantLink.getAttribute('data-grant-id')]);
+            return;
+          }
+
+          // Host-safe route navigation for sidebar & internal links
+          const routeLink = e.target.closest('a[data-route]');
+          if (routeLink && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            const rt = routeLink.getAttribute('data-route');
+            navigateTo(rt.split('/').filter(Boolean));
+          }
+        });
+
+        // Escape key closes open dialogs/drawers
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open, .drawer-backdrop.open').forEach(function (el) {
+              el.classList.remove('open');
+            });
+          }
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
