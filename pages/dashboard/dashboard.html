@@ -1,0 +1,4032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundraising Hub — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* Main Layout */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 26px 28px 40px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover {
+      background: #e6e0fb;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover {
+      background: #065f46;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .tag-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .tag-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    .tag-cobalt {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-color: var(--cobalt-border);
+    }
+
+    .tag-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .tag-neutral {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* Row 1: Asymmetric Hero + 3 KPI Bento Cards */
+    .kpi-bento {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      border: 1px solid #303554;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.28) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #b4bdd6;
+    }
+
+    .hero-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero-value {
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 8px 0 3px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #b8c1d9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tender-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tender-track {
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .tender-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .hero-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hero-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #c8d0e7;
+    }
+
+    .hero-link {
+      color: #ffffff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      text-decoration: underline;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .kpi-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .kpi-icon.primary { background: var(--primary-soft); color: var(--primary); }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 10px 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .kpi-value.accent-primary { color: var(--primary); }
+    .kpi-value.accent-emerald { color: var(--emerald); }
+    .kpi-value.accent-amber { color: var(--amber); }
+
+    .kpi-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .kpi-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .kpi-link:hover {
+      text-decoration: underline;
+    }
+
+    .cohort-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+      transition: all 0.14s ease;
+    }
+
+    .cohort-quick-btn:hover {
+      background: #fef3c7;
+    }
+
+    .cohort-quick-btn.sybunt {
+      border-color: var(--cobalt-border);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .cohort-quick-btn.sybunt:hover {
+      background: #e0e7ff;
+    }
+
+    /* Actionable Insight Strip */
+    .insight-strip {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-left: 3px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .insight-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .insight-spark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .insight-text {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .insight-text strong {
+      font-weight: 600;
+    }
+
+    .insight-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Row 2: 8 / 4 Asymmetric Main Bento Grid */
+    .main-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .bento-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Panel Cards */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Segmented View Switcher */
+    .seg-control {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    /* Card A: Semi-Circular Retention Gauge + Cohort Health */
+    .retention-layout {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .gauge-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .gauge-svg {
+      width: 214px;
+      height: 126px;
+      overflow: visible;
+    }
+
+    .gauge-caption {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .gauge-benchmark {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .cohort-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .cohort-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .cohort-tile:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-subtle);
+    }
+
+    .cohort-tile.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .cohort-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cohort-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cohort-count {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cohort-bar-track {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--canvas);
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .cohort-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .cohort-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Recovery Spotlight Strip below Gauge */
+    .recovery-spotlight {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .spotlight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .spotlight-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .donor-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-donor-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .mini-donor-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .mini-donor-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .donor-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .donor-link:hover {
+      text-decoration: underline;
+    }
+
+    .donor-code {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .score-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .mini-donor-metrics {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-donor-metrics strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .mini-donor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    /* Card B: FASB ASC 958 Restricted vs Unrestricted Net Assets */
+    .net-assets-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(210px, 0.85fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .stacked-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .net-headline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .net-total-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .stacked-svg-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .asc-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .asc-legend-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .asc-legend-item:hover, .asc-legend-item.highlighted {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .asc-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .asc-legend-val {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .asc-legend-pct {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .donut-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Fund Burn-Rate View */
+    .fund-burn-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fund-burn-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fund-burn-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fund-code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .fund-name-sm {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .burn-track {
+      height: 7px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .burn-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .fund-burn-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .fund-burn-stats strong {
+      color: var(--ink);
+    }
+
+    /* Card C: Dual Pulse Strip (Grants + Appeal ROI) */
+    .dual-pulse {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grant-mini-list, .roi-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grant-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .grant-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grant-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .grant-link:hover {
+      text-decoration: underline;
+    }
+
+    .grant-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .roi-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .roi-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .roi-name {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roi-track {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .roi-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--primary);
+    }
+
+    .roi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Right 4-Col Priority Action Rail: <48h SLA Queue */
+    .sla-panel {
+      border-top: 3px solid var(--amber-bright);
+    }
+
+    .sla-panel.all-clear {
+      border-top-color: var(--emerald-bright);
+    }
+
+    .sla-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sla-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .sla-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .sla-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sla-gift-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sla-amount {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .sla-donor-line {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .sla-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .sla-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      line-height: 1.4;
+    }
+
+    .sla-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .sla-actions .btn {
+      flex: 1;
+    }
+
+    .sla-empty {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: 11px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sla-empty-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .sla-empty-sub {
+      font-size: 12.5px;
+      color: #065f46;
+      line-height: 1.45;
+    }
+
+    /* Deadlines & Churn Watch Rail Card */
+    .deadline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .deadline-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.14s ease;
+    }
+
+    .deadline-item:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .deadline-date-box {
+      width: 44px;
+      padding: 5px 4px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .deadline-date-box.urgent {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .deadline-date-box.soon {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .deadline-mo {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .deadline-day {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .deadline-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .deadline-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .deadline-title:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .deadline-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* Workflow Telemetry Mini Strip */
+    .workflow-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .wf-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .wf-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    /* Floating Tooltip */
+    .svg-tooltip {
+      position: fixed;
+      z-index: 90;
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      max-width: 260px;
+      box-shadow: 0 8px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    .svg-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-Over Drawer & Modal Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 500px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(23, 33, 55, 0.14);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawer-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    /* Copilot UI */
+    .copilot-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      background: #e6e0fb;
+    }
+
+    .copilot-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .copilot-msg {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .copilot-msg.user {
+      background: var(--hero-bg);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .copilot-citations {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+
+    .cite-link:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Form Controls inside Quick Modals */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label.field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .compliance-box {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+
+    .compliance-box.daf-warn {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(23, 33, 55, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .toast.warning .toast-dot {
+      background: var(--amber-bright);
+    }
+
+    /* Mobile Sidebar Shade */
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .kpi-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .main-bento {
+        grid-template-columns: 1fr;
+      }
+      .donor-cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .retention-layout,
+      .net-assets-summary,
+      .dual-pulse,
+      .fund-burn-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-bento,
+      .cohort-grid,
+      .donor-cards-row,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      h1.page-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link active" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+                <span class="nav-badge tabular" id="navSlaBadge">3</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>501(c)(3) &amp; UK Trust</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta">
+            FASB ASC 958 · IRS Pub 1771 · HMRC Gift Aid 25% active
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header & Command Actions -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Verdant Futures Foundation · FY2026 Development Pulse</span>
+              <span class="fiscal-chip tabular" id="constituentCountChip">12 Active Constituents</span>
+            </div>
+            <h1 class="page-title">Fundraising Hub</h1>
+            <p class="subtitle">Executive stewardship cockpit tracking live donor retention, LYBUNT recovery pools, sub-48-hour gift acknowledgment SLAs, and FASB ASC 958 restricted vs. unrestricted liquidity.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnAskCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask LYBUNT Copilot</span>
+            </button>
+            <button type="button" class="btn" id="btnNewPledge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+              <span>+ New Pledge Schedule</span>
+            </button>
+            <button type="button" class="btn primary" id="btnRecordGift" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Record Gift / DAF</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Row 1: Asymmetric Hero + 3 KPI Bento Cards -->
+        <section class="kpi-bento" aria-label="Key fundraising metrics">
+          <!-- Hero Card: Settled Giving YTD -->
+          <article class="hero-card">
+            <div>
+              <div class="hero-top">
+                <span class="hero-label">Settled Giving YTD (USD)</span>
+                <span class="hero-badge tabular" id="heroGiftCountBadge">8 Settled</span>
+              </div>
+              <div class="hero-value tabular" id="kpiSettledUsd">$168,000.00</div>
+              <div class="hero-sub tabular" id="kpiMultiCurrencySub">
+                <span>+ £400.00 GBP · $1,250.00 CAD</span>
+                <span>·</span>
+                <span>$13,750 soft-credited</span>
+              </div>
+              <div class="hero-tender-bar">
+                <div class="tender-track" id="heroTenderTrack" aria-label="Gift tender mix breakdown"></div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#aeb7d0;" id="heroTenderLegend">
+                  <span>Wire 74% · Stock 15% · DAF 6%</span>
+                  <span>Zero GL double-count</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-footer">
+              <span class="tabular" id="heroRestrictedShare">90.7% net assets restricted</span>
+              <a href="#/gifts" class="hero-link" data-route="gifts">
+                <span>Gift &amp; DAF Ledger</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- KPI 2: Live Donor Retention % -->
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">Live Donor Retention %</span>
+                <span class="kpi-icon emerald" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value accent-emerald tabular" id="kpiRetentionPct">77.8%</span>
+                <span class="tag tag-emerald tabular" id="kpiRetentionDelta">+22.8pp vs 55% risk</span>
+              </div>
+              <div class="kpi-desc tabular" id="kpiRetentionSub">
+                7 of 9 prior-year donors retained (4 Repeat Active + 3 Sustainers)
+              </div>
+            </div>
+            <div class="kpi-foot">
+              <span class="tag tag-neutral tabular" id="kpiAvgScoreTag">Avg Score 83.2</span>
+              <a href="#/stewardship-analytics" class="kpi-link" data-route="stewardship-analytics">Cohorts &amp; ROI →</a>
+            </div>
+          </article>
+
+          <!-- KPI 3: LYBUNT & SYBUNT Recovery Pool -->
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">LYBUNT &amp; SYBUNT Recovery</span>
+                <span class="kpi-icon primary" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value accent-primary tabular" id="kpiRecoveryPoolCount">3 Donors</span>
+              </div>
+              <div class="kpi-desc tabular" id="kpiRecoverySub">
+                $37,200 prior hard credits + $45,900 soft credits ready for win-back
+              </div>
+            </div>
+            <div class="kpi-foot">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="cohort-quick-btn tabular" id="btnJumpLybunt">2 LYBUNT →</button>
+                <button type="button" class="cohort-quick-btn sybunt tabular" id="btnJumpSybunt">1 SYBUNT →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 4: Unacknowledged <48h SLA -->
+          <article class="kpi-card">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">Unacknowledged &lt;48h SLA</span>
+                <span class="kpi-icon amber" id="kpiSlaIcon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value accent-amber tabular" id="kpiSlaCount">3 Gifts</span>
+                <span class="tag tag-amber" id="kpiSlaStatusTag">SLA Priority</span>
+              </div>
+              <div class="kpi-desc tabular" id="kpiSlaCodes">
+                GFT-2026-04181 · GFT-2026-04182 · GFT-2026-04187 ($15,500.00)
+              </div>
+            </div>
+            <div class="kpi-foot">
+              <span class="tag tag-neutral" id="kpiSlaBreakdown">1 First-Time · 1 DAF · 1 Tribute</span>
+              <button type="button" class="kpi-link" style="background:none;border:none;padding:0;" id="btnFocusSla">Triage Queue ↓</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Actionable Insight Banner -->
+        <section class="insight-strip" aria-label="Stewardship intelligence summary">
+          <div class="insight-body">
+            <div class="insight-spark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </div>
+            <div class="insight-text" id="insightBannerText">
+              <strong>Morning Stewardship Brief:</strong> 3 settled gifts ($15,500.00) need personal acknowledgment within the 48-hour SLA, <strong>GRT-2026-019</strong> interim drawdown report is due Dec 30, and <strong>2 commitments</strong> ($5,200) show past-due or expiring-card churn signals.
+            </div>
+          </div>
+          <div class="insight-actions">
+            <button type="button" class="btn sm ai-btn" id="btnInsightCopilot">Brief Me via Copilot</button>
+            <a href="#/pledges-sustainers" class="btn sm" data-route="pledges-sustainers">Review Churn (2)</a>
+          </div>
+        </section>
+
+        <!-- Row 2: 8 / 4 Asymmetric Main Bento -->
+        <div class="main-bento">
+          <!-- LEFT 8-COL STACK -->
+          <div class="bento-col">
+            <!-- Card A: Semi-Circular SVG Donor Retention & Cohort Health Gauge -->
+            <section class="panel" aria-label="Donor retention and cohort health">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Donor Retention &amp; Cohort Health Gauge</h2>
+                  <p class="panel-sub">Real-time constituent retention rate against the 55% nonprofit first-year attrition benchmark — click any cohort to inspect recovery priorities.</p>
+                </div>
+                <a href="#/donors" class="btn sm" data-route="donors">Open Constituent Directory →</a>
+              </div>
+
+              <div class="retention-layout">
+                <div class="gauge-box">
+                  <svg class="gauge-svg" id="retentionGaugeSvg" viewBox="0 0 220 130" role="img" aria-label="Semi-circular donor retention rate gauge"></svg>
+                  <div class="gauge-caption">
+                    <div class="tag tag-emerald tabular" id="gaugeStatusPill">Above Benchmark (+22.8pp)</div>
+                    <div class="gauge-benchmark tabular">
+                      <span>Sector floor: 55%</span>
+                      <span>·</span>
+                      <span>Target: 75%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cohort-grid" id="cohortGrid"></div>
+              </div>
+
+              <div class="recovery-spotlight">
+                <div class="spotlight-head">
+                  <span class="spotlight-title" id="spotlightHeading">LYBUNT &amp; SYBUNT Recovery Spotlight (Click Donor for 360 Timeline)</span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="tag tag-primary tabular" id="spotlightCountBadge">3 Constituents</span>
+                    <button type="button" class="btn sm ghost" id="btnResetCohortFocus" style="display:none;">Show Recovery Pool</button>
+                  </div>
+                </div>
+                <div class="donor-cards-row" id="recoverySpotlightCards"></div>
+              </div>
+            </section>
+
+            <!-- Card B: FASB ASC 958 Restricted vs. Unrestricted Net Assets -->
+            <section class="panel" aria-label="FASB ASC 958 restricted vs unrestricted net assets">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">FASB ASC 958 Net Assets: Restricted vs. Unrestricted</h2>
+                  <p class="panel-sub">Available fund balances mapped to canonical GL dimensions — hover segments for release &amp; utilization details.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div class="seg-control" role="tablist" aria-label="Net assets view mode">
+                    <button type="button" class="seg-btn active" data-fund-view="composition" role="tab" aria-selected="true">Net Assets Split</button>
+                    <button type="button" class="seg-btn" data-fund-view="burn" role="tab" aria-selected="false">Fund Burn Rates</button>
+                  </div>
+                  <a href="#/restricted-funds" class="btn sm" data-route="restricted-funds">Fund Vaults &amp; GL →</a>
+                </div>
+              </div>
+
+              <!-- View 1: Stacked Bar + Donut Composition -->
+              <div id="fundViewComposition" class="net-assets-summary">
+                <div class="stacked-block">
+                  <div class="net-headline">
+                    <div>
+                      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Total Available Net Assets (6 Active Funds)</div>
+                      <div class="net-total-val tabular" id="totalAvailableFundsVal">$1,847,350.00</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <span class="tag tag-cobalt tabular" id="restrictedPctBadge">90.7% Donor-Restricted</span>
+                    </div>
+                  </div>
+                  <div class="stacked-svg-wrap">
+                    <svg id="netAssetsStackedSvg" width="100%" height="34" viewBox="0 0 560 34" preserveAspectRatio="none" role="img" aria-label="Horizontal stacked bar of restricted versus unrestricted fund balances"></svg>
+                  </div>
+                  <div class="asc-legend" id="ascLegendGrid"></div>
+                </div>
+
+                <div class="donut-card">
+                  <svg id="netAssetsDonutSvg" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="Donut chart comparing restricted and unrestricted funds"></svg>
+                  <div style="font-size:11.5px;color:var(--muted);text-align:center;" class="tabular" id="donutSubCaption">
+                    $699,650.00 released / spent of $2,547,000.00 contributed (27.5%)
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: Per-Fund Burn Rate Cards -->
+              <div id="fundViewBurn" class="fund-burn-list" style="display:none;"></div>
+            </section>
+
+            <!-- Card C: Dual Pulse Strip (Major Gifts/Grants Velocity + Appeal ROI) -->
+            <div class="dual-pulse">
+              <section class="panel" aria-label="Major gifts and institutional grants velocity">
+                <div class="panel-head" style="margin-bottom:12px;">
+                  <div>
+                    <h2 class="panel-title">Major Gifts &amp; Grants Pulse</h2>
+                    <p class="panel-sub tabular" id="grantPulseSub">$425,000 active ask · $440,000 awarded (75% win rate)</p>
+                  </div>
+                  <a href="#/major-gifts-grants" class="kpi-link" data-route="major-gifts-grants">Kanban →</a>
+                </div>
+                <div class="grant-mini-list" id="grantPulseList"></div>
+              </section>
+
+              <section class="panel" aria-label="Campaign appeal ROI and cost to raise a dollar">
+                <div class="panel-head" style="margin-bottom:12px;">
+                  <div>
+                    <h2 class="panel-title">Appeal ROI &amp; Cost-to-Raise</h2>
+                    <p class="panel-sub tabular" id="roiPulseSub">Blended $0.19 cost per dollar across 5 MktCampaign appeals</p>
+                  </div>
+                  <a href="#/stewardship-analytics" class="kpi-link" data-route="stewardship-analytics">Studio →</a>
+                </div>
+                <div class="roi-mini-list" id="appealRoiList"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- RIGHT 4-COL PRIORITY ACTION RAIL -->
+          <div class="bento-col">
+            <!-- <48-Hour Unacknowledged Gift SLA Queue -->
+            <section class="panel sla-panel" id="slaQueuePanel" aria-label="Sub-48-hour unacknowledged gift SLA queue">
+              <div class="panel-head" style="margin-bottom:12px;">
+                <div>
+                  <h2 class="panel-title">&lt;48h Unacknowledged SLA</h2>
+                  <p class="panel-sub">Prioritizes first-time givers, DAF advisors &amp; tribute gifts.</p>
+                </div>
+                <div class="seg-control" role="tablist" aria-label="SLA queue filter">
+                  <button type="button" class="seg-btn active" data-sla-tab="pending" id="tabSlaPending">Pending (3)</button>
+                  <button type="button" class="seg-btn" data-sla-tab="acknowledged" id="tabSlaDone">Done (5)</button>
+                </div>
+              </div>
+              <div class="sla-list" id="slaQueueList"></div>
+            </section>
+
+            <!-- Upcoming Deadlines & Sustainer Churn Watch -->
+            <section class="panel" aria-label="Upcoming grant deadlines and sustainer churn alerts">
+              <div class="panel-head" style="margin-bottom:12px;">
+                <div>
+                  <h2 class="panel-title">Deadlines &amp; Sustainer Watch</h2>
+                  <p class="panel-sub">Grant deliverables &amp; past-due / dunning alerts.</p>
+                </div>
+                <span class="tag tag-rose tabular" id="watchCountBadge">4 Alerts</span>
+              </div>
+              <div class="deadline-list" id="deadlineWatchList"></div>
+
+              <div class="workflow-strip">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Automated Workflows</span>
+                  <button type="button" class="btn sm ghost" id="btnRunCohortSweep" style="padding:3px 7px;font-size:11px;color:var(--primary);">Run Cohort Sweep</button>
+                </div>
+                <div class="wf-row">
+                  <span class="wf-name"><span class="wf-dot"></span>Gift Subledger &amp; 48h SLA</span>
+                  <span class="tabular">Synced</span>
+                </div>
+                <div class="wf-row">
+                  <span class="wf-name"><span class="wf-dot"></span>Retention &amp; LYBUNT Sweep</span>
+                  <span class="tabular" id="wfSweepTimestamp">Today 02:00</span>
+                </div>
+                <div class="wf-row">
+                  <span class="wf-name"><span class="wf-dot"></span>Annual Tax &amp; Gift Aid 25%</span>
+                  <span class="tabular">£400 ready</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Tooltip for SVG Charts -->
+  <div class="svg-tooltip" id="svgTooltip" role="tooltip"></div>
+
+  <!-- Slide-Over Drawer: Grounded AI Fundraising & LYBUNT Copilot / Stewardship Composer -->
+  <div class="overlay" id="copilotOverlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="copilotDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="copilotDrawerTitle">Grounded Fundraising &amp; LYBUNT Copilot</h3>
+          <p class="drawer-sub">Cites verified donor, gift, restricted fund &amp; grant records — respects anonymous masking.</p>
+        </div>
+        <button type="button" class="btn sm ghost" id="btnCloseCopilot" aria-label="Close Copilot">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="copilot-presets">
+          <button type="button" class="preset-btn" data-copilot-preset="summary">
+            Summarize 2026 retention health, 48h SLA gifts &amp; LYBUNT outreach priorities
+          </button>
+          <button type="button" class="preset-btn" data-copilot-preset="lybunt">
+            List LYBUNT donors with generosity score &gt; 75 &amp; DAF soft credits
+          </button>
+          <button type="button" class="preset-btn" data-copilot-preset="funds">
+            Audit FASB ASC 958 restricted balances &amp; upcoming grant compliance deadlines
+          </button>
+        </div>
+        <div class="copilot-thread" id="copilotThread"></div>
+      </div>
+      <form class="drawer-foot" id="copilotForm" style="justify-content:stretch;">
+        <input type="text" class="input" id="copilotInput" placeholder="Ask about LYBUNT donors, DAF rules, restricted funds..." autocomplete="off" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Quick Record Gift / DAF Fallback -->
+  <div class="overlay" id="giftModalOverlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="giftModalTitle">Record Gift / DAF / Stock</h3>
+          <p class="drawer-sub">Enforces Decimal128 quid-pro-quo FMV &amp; DAF $0.00 tax-deductibility guardrails.</p>
+        </div>
+        <button type="button" class="btn sm ghost" id="btnCloseGiftModal" aria-label="Close Gift Drawer">✕</button>
+      </div>
+      <form id="quickGiftForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="drawer-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="gfDonor">Hard-Credit Legal Payer</label>
+              <select class="select" id="gfDonor" required></select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="gfTender">Tender Type</label>
+              <select class="select" id="gfTender" required>
+                <option value="CARD_ACH">Card / ACH</option>
+                <option value="DAF_GRANT">DAF Grant (Non-Deductible to Advisor)</option>
+                <option value="CHECK">Check</option>
+                <option value="WIRE">Wire Transfer</option>
+                <option value="STOCK_SECURITIES">Appreciated Stock / Securities</option>
+                <option value="EMPLOYER_MATCH">Employer Corporate Match</option>
+                <option value="IN_KIND_GOODS">In-Kind Goods</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="gfAmount">Gross Amount (USD)</label>
+              <input type="number" step="0.01" min="1" class="input tabular" id="gfAmount" value="1000.00" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="gfFmv">Quid-Pro-Quo Benefit FMV (USD)</label>
+              <input type="number" step="0.01" min="0" class="input tabular" id="gfFmv" value="0.00" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="gfFund">Designated Fund (ASC 958)</label>
+              <select class="select" id="gfFund" required></select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="gfSoftDonor">Soft-Credit Advisor / Spouse (Optional)</label>
+              <select class="select" id="gfSoftDonor">
+                <option value="">None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="gfTributeType">Tribute Designation</label>
+              <select class="select" id="gfTributeType">
+                <option value="NONE">None</option>
+                <option value="IN_HONOR_OF">In Honor Of</option>
+                <option value="IN_MEMORY_OF">In Memory Of</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="gfTributeName">Honoree Name</label>
+              <input type="text" class="input" id="gfTributeName" placeholder="Optional honoree name" />
+            </div>
+          </div>
+
+          <div class="compliance-box" id="gfComplianceBox">
+            <strong>IRS 501(c)(3) Live Math:</strong> Gross $1,000.00 − FMV $0.00 = <strong>$1,000.00 Tax-Deductible</strong>. Queued into &lt;48h SLA acknowledgment rail upon save.
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" id="btnCancelGiftModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveGift" style="color:#ffffff !important;">Save &amp; Queue SLA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Quick Pledge Schedule Fallback -->
+  <div class="overlay" id="pledgeModalOverlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
+      <div class="drawer-head">
+        <div>
+          <h3 class="drawer-title" id="pledgeModalTitle">Create Pledge Schedule</h3>
+          <p class="drawer-sub">Auto-computes Decimal128 installments with exact accounting conservation.</p>
+        </div>
+        <button type="button" class="btn sm ghost" id="btnClosePledgeModal" aria-label="Close Pledge Drawer">✕</button>
+      </div>
+      <form id="quickPledgeForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="drawer-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="pfDonor">Constituent Donor</label>
+              <select class="select" id="pfDonor" required></select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="pfType">Commitment Type</label>
+              <select class="select" id="pfType">
+                <option value="FIXED_MULTI_YEAR_PLEDGE">Fixed Multi-Year Pledge</option>
+                <option value="SUSTAINER_RECURRING">Recurring Sustainer</option>
+                <option value="MATCHING_CLAIM">Employer Matching Claim</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label" for="pfAmount">Total Pledged (USD)</label>
+              <input type="number" step="0.01" min="50" class="input tabular" id="pfAmount" value="12000.00" required />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="pfFreq">Installment Frequency</label>
+              <select class="select" id="pfFreq">
+                <option value="ANNUAL">Annual (2 installments)</option>
+                <option value="QUARTERLY">Quarterly (4 installments)</option>
+                <option value="MONTHLY">Monthly (12 installments)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="pfFund">Designated Restricted Fund</label>
+            <select class="select" id="pfFund" required></select>
+          </div>
+          <div class="compliance-box" id="pfSchedulePreview"></div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" id="btnCancelPledgeModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSavePledge" style="color:#ffffff !important;">Create Pledge Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. AUTHENTIC DOMAIN PREVIEW DATASET (Aligned 1:1 with sample-data.json,
+            using clean non-zero preview IDs — replaced by live SWR records in host)
+         ========================================================================= */
+      const PREVIEW_DATA = {
+        donors: [
+          { id: 'dnr-2026-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', stewardshipPhone: '+14158902411', lifetimeHardCreditAmt: 14500, lifetimeSoftCreditAmt: 35000, firstGiftDate: '2022-04-12', latestGiftDate: '2025-11-19', largestGiftAmt: 10000, currencyCode: 'USD', generosityScore: 94.5, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'maya.lin@pacificresearch.org', status: 'ACTIVE' },
+          { id: 'dnr-2026-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', stewardshipPhone: '+18009524438', lifetimeHardCreditAmt: 145000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-02-01', latestGiftDate: '2026-12-13', largestGiftAmt: 25000, currencyCode: 'USD', generosityScore: 88, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'grants@fidelitycharitable.org', status: 'ACTIVE' },
+          { id: 'dnr-2026-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', stewardshipPhone: '+12067093100', lifetimeHardCreditAmt: 425000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2022-10-15', latestGiftDate: '2026-11-10', largestGiftAmt: 250000, currencyCode: 'USD', generosityScore: 98, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'grants@gatesregionaledu.org', status: 'ACTIVE' },
+          { id: 'dnr-2026-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', stewardshipPhone: '+12065550148', lifetimeHardCreditAmt: 28400, lifetimeSoftCreditAmt: 6200, firstGiftDate: '2022-12-01', latestGiftDate: '2026-12-14', largestGiftAmt: 12000, currencyCode: 'USD', generosityScore: 91.2, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'david.alvarez@cascadia-ventures.com', status: 'ACTIVE' },
+          { id: 'dnr-2026-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', stewardshipPhone: '+442079460821', lifetimeHardCreditAmt: 4800, lifetimeSoftCreditAmt: 4120, firstGiftDate: '2024-03-14', latestGiftDate: '2026-12-01', largestGiftAmt: 1200, currencyCode: 'GBP', generosityScore: 86.4, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: true, assignedGiftOfficerName: 'Sophia Laurent', email: 'e.whitmore@thames-architects.co.uk', status: 'ACTIVE' },
+          { id: 'dnr-2026-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', stewardshipPhone: '+14155550100', lifetimeHardCreditAmt: 82500, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-05-22', latestGiftDate: '2026-12-09', largestGiftAmt: 25000, currencyCode: 'USD', generosityScore: 89, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'csr-matching@meridiancloud.io', status: 'ACTIVE' },
+          { id: 'dnr-2026-007', constituentCode: 'DNR-2026-007', donorType: 'INDIVIDUAL', displayName: 'Marcus Okafor', stewardshipPhone: '+14155550192', lifetimeHardCreditAmt: 6400, lifetimeSoftCreditAmt: 18750, firstGiftDate: '2024-01-18', latestGiftDate: '2026-11-22', largestGiftAmt: 2500, currencyCode: 'USD', generosityScore: 84, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'm.okafor@meridiancloud.io', status: 'ACTIVE' },
+          { id: 'dnr-2026-008', constituentCode: 'DNR-2026-008', donorType: 'INDIVIDUAL', displayName: 'Hannah Lindqvist', stewardshipPhone: '+15035550164', lifetimeHardCreditAmt: 500, lifetimeSoftCreditAmt: 0, firstGiftDate: '2026-12-13', latestGiftDate: '2026-12-13', largestGiftAmt: 500, currencyCode: 'USD', generosityScore: 72.5, retentionCohort: 'NEW_FIRST_TIME', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'hannah.lindqvist@northstarbiolabs.com', status: 'ACTIVE' },
+          { id: 'dnr-2026-009', constituentCode: 'DNR-2026-009', donorType: 'INDIVIDUAL', displayName: 'Arthur Pendelton', stewardshipPhone: '+13125550187', lifetimeHardCreditAmt: 18500, lifetimeSoftCreditAmt: 1500, firstGiftDate: '2021-09-30', latestGiftDate: '2025-10-15', largestGiftAmt: 5000, currencyCode: 'USD', generosityScore: 79, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'arthur.pendelton@midwestcapital.net', status: 'ACTIVE' },
+          { id: 'dnr-2026-010', constituentCode: 'DNR-2026-010', donorType: 'INDIVIDUAL', displayName: 'Priya Nair', stewardshipPhone: '+16175550133', lifetimeHardCreditAmt: 4200, lifetimeSoftCreditAmt: 9400, firstGiftDate: '2022-06-14', latestGiftDate: '2024-11-08', largestGiftAmt: 1500, currencyCode: 'USD', generosityScore: 68.5, retentionCohort: 'SYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'priya.nair@beaconhillmed.org', status: 'ACTIVE' },
+          { id: 'dnr-2026-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', stewardshipPhone: '+12125550175', lifetimeHardCreditAmt: 115000, lifetimeSoftCreditAmt: 19800, firstGiftDate: '2021-12-20', latestGiftDate: '2026-11-18', largestGiftAmt: 50000, currencyCode: 'USD', generosityScore: 96.8, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: true, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'c.beaumont@beaumont-trust.org', status: 'ACTIVE' },
+          { id: 'dnr-2026-012', constituentCode: 'DNR-2026-012', donorType: 'FOUNDATION', displayName: 'Cascadia Environmental Trust', stewardshipPhone: '+15035550199', lifetimeHardCreditAmt: 75000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-04-10', latestGiftDate: '2023-12-01', largestGiftAmt: 75000, currencyCode: 'USD', generosityScore: 61, retentionCohort: 'LAPSED', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'stewardship@cascadiaenvtrust.org', status: 'ACTIVE' }
+        ],
+        funds: [
+          { id: 'fnd-gen-001', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', totalContributedAmt: 485000, releasedOrSpentAmt: 312450, availableRestrictedBalance: 172550, currencyCode: 'USD', revenueGlAccountCode: '4010-UNRESTR-REV', netAssetGlAccountCode: '3010-NET-UNRESTR', isActive: true },
+          { id: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 310000, releasedOrSpentAmt: 142500, availableRestrictedBalance: 167500, currencyCode: 'USD', revenueGlAccountCode: '4120-RESTR-WATER', netAssetGlAccountCode: '3120-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-lit-2026', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 265000, releasedOrSpentAmt: 88000, availableRestrictedBalance: 177000, currencyCode: 'USD', revenueGlAccountCode: '4130-RESTR-LITERACY', netAssetGlAccountCode: '3130-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-sch-2026', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', totalContributedAmt: 145000, releasedOrSpentAmt: 40000, availableRestrictedBalance: 105000, currencyCode: 'USD', revenueGlAccountCode: '4140-TIME-SCHOLAR', netAssetGlAccountCode: '3140-NET-TIME-RESTR', isActive: true },
+          { id: 'fnd-emr-2026', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 92000, releasedOrSpentAmt: 54200, availableRestrictedBalance: 37800, currencyCode: 'USD', revenueGlAccountCode: '4150-RESTR-RELIEF', netAssetGlAccountCode: '3150-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-end-001', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', totalContributedAmt: 1250000, releasedOrSpentAmt: 62500, availableRestrictedBalance: 1187500, currencyCode: 'USD', revenueGlAccountCode: '4200-PERM-ENDOW', netAssetGlAccountCode: '3200-NET-PERM-ENDOW', isActive: true }
+        ],
+        gifts: [
+          { id: 'gft-2026-04181', giftNumber: 'GFT-2026-04181', receivedAt: '2026-12-13T18:20:00Z', tenderType: 'DAF_GRANT', grossAmount: 10000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-002', appealCampaignId: 'cmp-2026-ye', fundAllocationsJson: [{ fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000, percentage: 100 }], softCreditsJson: [{ donorId: 'dnr-2026-001', donorName: 'Dr. Maya Lin', role: 'DAF_ADVISOR', amount: 10000 }], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'UNACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04182', giftNumber: 'GFT-2026-04182', receivedAt: '2026-12-13T20:45:00Z', tenderType: 'CARD_ACH', grossAmount: 500, fairMarketBenefitAmount: 120, taxDeductibleAmount: 380, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-008', appealCampaignId: 'cmp-2026-gala', fundAllocationsJson: [{ fundId: 'fnd-gen-001', fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 500, percentage: 100 }], softCreditsJson: [], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'UNACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04187', giftNumber: 'GFT-2026-04187', receivedAt: '2026-12-14T09:10:00Z', tenderType: 'CHECK', grossAmount: 5000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 5000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-004', appealCampaignId: 'cmp-2026-ye', fundAllocationsJson: [{ fundId: 'fnd-sch-2026', fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 3000, percentage: 60 }, { fundId: 'fnd-emr-2026', fundCode: 'FND-EMR-2026', fundName: 'Rapid Emergency Relief Fund', amount: 2000, percentage: 40 }], softCreditsJson: [], tributeType: 'IN_HONOR_OF', tributeHonoreeName: 'Elena Alvarez-Chen', isAnonymous: false, acknowledgmentStatus: 'UNACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04183', giftNumber: 'GFT-2026-04183', receivedAt: '2026-11-18T14:30:00Z', tenderType: 'STOCK_SECURITIES', grossAmount: 25000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 25000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-011', appealCampaignId: 'cmp-2026-ye', fundAllocationsJson: [{ fundId: 'fnd-end-001', fundCode: 'FND-END-001', fundName: 'Verdant Founders Permanent Endowment', amount: 15000, percentage: 60 }, { fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000, percentage: 40 }], softCreditsJson: [], tributeType: 'IN_MEMORY_OF', tributeHonoreeName: 'Dr. Henri Beaumont', isAnonymous: true, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 2 },
+          { id: 'gft-2026-04184', giftNumber: 'GFT-2026-04184', receivedAt: '2026-11-10T11:15:00Z', tenderType: 'WIRE', grossAmount: 125000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 125000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-003', appealCampaignId: 'cmp-2026-lit', fundAllocationsJson: [{ fundId: 'fnd-lit-2026', fundCode: 'FND-LIT-2026', fundName: 'Regional Youth Literacy Initiative Fund', amount: 125000, percentage: 100 }], softCreditsJson: [], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 2 },
+          { id: 'gft-2026-04185', giftNumber: 'GFT-2026-04185', receivedAt: '2026-12-09T15:00:00Z', tenderType: 'EMPLOYER_MATCH', grossAmount: 2500, fairMarketBenefitAmount: 0, taxDeductibleAmount: 2500, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-006', appealCampaignId: 'cmp-2026-ye', fundAllocationsJson: [{ fundId: 'fnd-sch-2026', fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 2500, percentage: 100 }], softCreditsJson: [{ donorId: 'dnr-2026-007', donorName: 'Marcus Okafor', role: 'MATCHED_EMPLOYEE', amount: 2500 }], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04186', giftNumber: 'GFT-2026-04186', receivedAt: '2026-12-01T10:05:00Z', tenderType: 'CARD_ACH', grossAmount: 400, fairMarketBenefitAmount: 0, taxDeductibleAmount: 400, currencyCode: 'GBP', hardCreditDonorId: 'dnr-2026-005', appealCampaignId: 'cmp-2026-water', fundAllocationsJson: [{ fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 400, percentage: 100 }], softCreditsJson: [], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04189', giftNumber: 'GFT-2026-04189', receivedAt: '2026-11-22T12:15:00Z', tenderType: 'CARD_ACH', grossAmount: 1250, fairMarketBenefitAmount: 50, taxDeductibleAmount: 1200, currencyCode: 'CAD', hardCreditDonorId: 'dnr-2026-007', appealCampaignId: 'cmp-2026-water', fundAllocationsJson: [{ fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 1250, percentage: 100 }], softCreditsJson: [{ donorId: 'dnr-2026-007', donorName: 'Marcus Okafor', role: 'P2P_CAPTAIN', amount: 1250 }], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'POSTED_TO_GL', status: 'SETTLED', version: 1 },
+          { id: 'gft-2026-04188', giftNumber: 'GFT-2026-04188', receivedAt: '2026-12-12T16:40:00Z', tenderType: 'IN_KIND_GOODS', grossAmount: 3200, fairMarketBenefitAmount: 0, taxDeductibleAmount: 3200, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-006', appealCampaignId: 'cmp-2026-water', fundAllocationsJson: [{ fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 3200, percentage: 100 }], softCreditsJson: [], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'ACKNOWLEDGED', glPostingStatus: 'UNPOSTED', status: 'PENDING_SETTLEMENT', version: 1 },
+          { id: 'gft-2026-04190', giftNumber: 'GFT-2026-04190', receivedAt: '2026-12-04T17:00:00Z', tenderType: 'CARD_ACH', grossAmount: 750, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-009', appealCampaignId: 'cmp-2026-ye', fundAllocationsJson: [{ fundId: 'fnd-gen-001', fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 750, percentage: 100 }], softCreditsJson: [], tributeType: 'NONE', tributeHonoreeName: '', isAnonymous: false, acknowledgmentStatus: 'NOT_REQUIRED', glPostingStatus: 'REVERSED', status: 'REFUNDED_VOIDED', version: 2 }
+        ],
+        grants: [
+          { id: 'grt-2026-019', proposalCode: 'GRT-2026-019', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Gates Regional Literacy Initiative', stage: 'AWARDED_COMMITTED', askAmount: 250000, awardedAmount: 250000, currencyCode: 'USD', funderDonorId: 'dnr-2026-003', restrictedFundId: 'fnd-lit-2026', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-09-30', nextComplianceReportDue: '2026-12-30' },
+          { id: 'grt-2026-020', proposalCode: 'GRT-2026-020', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Clean Water Solar Pumping Expansion', stage: 'SOLICITATION_SUBMITTED', askAmount: 180000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-2026-012', restrictedFundId: 'fnd-wtr-2026', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-12-20', nextComplianceReportDue: null },
+          { id: 'mga-2026-004', proposalCode: 'MGA-2026-004', opportunityType: 'MAJOR_GIFT_ASK', title: 'Alvarez-Chen Endowment Matching Challenge', stage: 'CULTIVATION', askAmount: 75000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-2026-004', restrictedFundId: 'fnd-end-001', leadOfficerName: 'Elena Rostova', submissionDeadline: '2027-02-15', nextComplianceReportDue: null },
+          { id: 'mga-2026-005', proposalCode: 'MGA-2026-005', opportunityType: 'MAJOR_GIFT_ASK', title: 'Dr. Maya Lin Coastal Watershed Fellowship', stage: 'QUALIFICATION', askAmount: 50000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-2026-001', restrictedFundId: 'fnd-wtr-2026', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2027-03-01', nextComplianceReportDue: null },
+          { id: 'grt-2026-021', proposalCode: 'GRT-2026-021', opportunityType: 'INSTITUTIONAL_GRANT', title: 'STEM Robotics After-School Catalyst Grant', stage: 'IDENTIFICATION', askAmount: 120000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-2026-006', restrictedFundId: 'fnd-sch-2026', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2027-04-15', nextComplianceReportDue: null },
+          { id: 'grt-2026-014', proposalCode: 'GRT-2026-014', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Emergency Winter Shelter & Aid Renewal', stage: 'STEWARDSHIP_REPORTING', askAmount: 95000, awardedAmount: 90000, currencyCode: 'USD', funderDonorId: 'dnr-2026-003', restrictedFundId: 'fnd-emr-2026', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-06-15', nextComplianceReportDue: '2027-01-15' },
+          { id: 'mga-2026-006', proposalCode: 'MGA-2026-006', opportunityType: 'MAJOR_GIFT_ASK', title: 'Beaumont Legacy Endowment Tranche II', stage: 'AWARDED_COMMITTED', askAmount: 100000, awardedAmount: 100000, currencyCode: 'USD', funderDonorId: 'dnr-2026-011', restrictedFundId: 'fnd-end-001', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-10-01', nextComplianceReportDue: '2027-03-01' },
+          { id: 'grt-2026-011', proposalCode: 'GRT-2026-011', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Municipal Urban Canopy Micro-Grant', stage: 'DECLINED', askAmount: 45000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-2026-012', restrictedFundId: 'fnd-gen-001', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2026-05-01', nextComplianceReportDue: null }
+        ],
+        pledges: [
+          { id: 'plg-2026-001', pledgeNumber: 'PLG-2026-001', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-2026-003', restrictedFundId: 'fnd-lit-2026', totalPledgedAmount: 250000, paidToDateAmount: 125000, writtenOffAmount: 0, remainingBalanceAmount: 125000, currencyCode: 'USD', installmentFrequency: 'ANNUAL', nextInstallmentDueDate: '2027-10-20', status: 'ACTIVE' },
+          { id: 'plg-2026-002', pledgeNumber: 'PLG-2026-002', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-2026-004', restrictedFundId: 'fnd-gen-001', totalPledgedAmount: 6000, paidToDateAmount: 3500, writtenOffAmount: 0, remainingBalanceAmount: 2500, currencyCode: 'USD', installmentFrequency: 'MONTHLY', nextInstallmentDueDate: '2027-01-01', status: 'ACTIVE' },
+          { id: 'plg-2026-003', pledgeNumber: 'PLG-2026-003', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-2026-005', restrictedFundId: 'fnd-wtr-2026', totalPledgedAmount: 1600, paidToDateAmount: 1200, writtenOffAmount: 0, remainingBalanceAmount: 400, currencyCode: 'GBP', installmentFrequency: 'QUARTERLY', nextInstallmentDueDate: '2027-01-15', status: 'ACTIVE' },
+          { id: 'plg-2026-004', pledgeNumber: 'PLG-2026-004', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-2026-009', restrictedFundId: 'fnd-wtr-2026', totalPledgedAmount: 10000, paidToDateAmount: 5000, writtenOffAmount: 0, remainingBalanceAmount: 5000, currencyCode: 'USD', installmentFrequency: 'SEMI_ANNUAL', nextInstallmentDueDate: '2026-10-15', status: 'PAST_DUE' },
+          { id: 'plg-2026-005', pledgeNumber: 'PLG-2026-005', commitmentType: 'MATCHING_CLAIM', donorId: 'dnr-2026-006', restrictedFundId: 'fnd-sch-2026', totalPledgedAmount: 5000, paidToDateAmount: 2500, writtenOffAmount: 0, remainingBalanceAmount: 2500, currencyCode: 'USD', installmentFrequency: 'CUSTOM', nextInstallmentDueDate: '2027-01-15', status: 'ACTIVE' },
+          { id: 'plg-2026-008', pledgeNumber: 'PLG-2026-008', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-2026-007', restrictedFundId: 'fnd-wtr-2026', totalPledgedAmount: 2400, paidToDateAmount: 1200, writtenOffAmount: 0, remainingBalanceAmount: 1200, currencyCode: 'USD', installmentFrequency: 'MONTHLY', nextInstallmentDueDate: '2026-12-01', status: 'PAST_DUE', dunningNote: 'Card expiring 12/26 (SUB-SUS-2026-003)' }
+        ],
+        campaigns: [
+          { id: 'cmp-2026-lit', code: 'CMP-2026-LIT', name: 'Regional Literacy Coalition', budget: 12000, raisedOverride: 132650, status: 'ACTIVE' },
+          { id: 'cmp-2026-water', code: 'CMP-2026-WATER', name: 'Run for Clean Water P2P', budget: 14500, raisedOverride: 88500, status: 'ACTIVE' },
+          { id: 'cmp-2026-ye', code: 'CMP-2026-YE', name: 'Year-End & Matching Drive', budget: 22000, raisedOverride: 118500, status: 'ACTIVE' },
+          { id: 'cmp-2026-gala', code: 'CMP-2026-GALA', name: 'Autumn Harvest Benefit Gala', budget: 38000, raisedOverride: 152000, status: 'ACTIVE' }
+        ]
+      };
+
+      /* =========================================================================
+         2. STATE & HELPERS
+         ========================================================================= */
+      const state = {
+        liveHost: false,
+        donors: [],
+        funds: [],
+        gifts: [],
+        grants: [],
+        pledges: [],
+        campaigns: [],
+        selectedCohort: null, // null => show LYBUNT + SYBUNT recovery spotlight
+        fundViewMode: 'composition',
+        slaTab: 'pending',
+        highlightedFundClass: null
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(amount, currency) {
+        const val = Number(amount || 0);
+        const cur = currency || 'USD';
+        const sym = cur === 'GBP' ? '£' : cur === 'EUR' ? '€' : cur === 'CAD' ? 'CA$' : '$';
+        return sym + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtCompact(amount, currency) {
+        const val = Number(amount || 0);
+        const cur = currency || 'USD';
+        const sym = cur === 'GBP' ? '£' : cur === 'EUR' ? '€' : '$';
+        if (val >= 1000000) return sym + (val / 1000000).toFixed(2) + 'M';
+        if (val >= 1000) return sym + (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'k';
+        return sym + val.toFixed(0);
+      }
+
+      function showToast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'success', message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (type === 'warning' ? ' warning' : '');
+        el.innerHTML = '<span class="toast-dot"></span><span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 3600);
+      }
+
+      function navigateRoute(route, id) {
+        const cleanRoute = String(route || '').replace(/^#?\/?/, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (id) {
+            window.rapiderApi.navigate([cleanRoute, id]);
+          } else {
+            window.rapiderApi.navigate(cleanRoute);
+          }
+          return;
+        }
+        window.location.hash = id ? '#/' + cleanRoute + '/' + encodeURIComponent(id) : '#/' + cleanRoute;
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function donorById(id) {
+        return state.donors.find(function (d) { return d.id === id; }) || null;
+      }
+
+      function fundById(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || null;
+      }
+
+      function formatDonorDisplay(donor, maskAnon) {
+        if (!donor) return 'Unknown Constituent';
+        if (maskAnon && donor.isAnonymousDefault) return 'Anonymous Donor (Protected)';
+        return donor.displayName || donor.constituentCode || 'Constituent';
+      }
+
+      /* =========================================================================
+         3. LIVE SWR HYDRATION WITH PREVIEW RESILIENCE
+         ========================================================================= */
+      async function loadDashboardData() {
+        const api = window.rapiderApi;
+        const pill = document.getElementById('dataSourcePill');
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const [donorsRes, fundsRes, giftsRes, grantsRes, pledgesRes, campaignsRes] = await Promise.all([
+              api.findSWR('IndDonorProfile', {}),
+              api.findSWR('IndRestrictedFund', {}),
+              api.findSWR('IndGiftTransaction', {}),
+              api.findSWR('IndGrantProposal', {}),
+              api.findSWR('IndPledgeCommitment', {}),
+              api.findSWR('MktCampaign', {})
+            ]);
+            const liveDonors = Array.isArray(donorsRes) ? donorsRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const liveFunds = Array.isArray(fundsRes) ? fundsRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const liveGifts = Array.isArray(giftsRes) ? giftsRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const liveGrants = Array.isArray(grantsRes) ? grantsRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const livePledges = Array.isArray(pledgesRes) ? pledgesRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const liveCampaigns = Array.isArray(campaignsRes) ? campaignsRes.filter(function (r) { return r && r.isDeleted !== true; }) : [];
+
+            if (liveDonors.length || liveFunds.length || liveGifts.length) {
+              state.liveHost = true;
+              state.donors = liveDonors;
+              state.funds = liveFunds;
+              state.gifts = liveGifts;
+              state.grants = liveGrants;
+              state.pledges = livePledges;
+              state.campaigns = liveCampaigns;
+              if (pill) pill.textContent = 'Live SWR';
+              renderAll();
+              return;
+            }
+          } catch (err) {
+            console.warn('SWR host fetch fallback:', err);
+          }
+        }
+
+        // Preview hydration when running standalone or before seed load
+        state.liveHost = false;
+        state.donors = PREVIEW_DATA.donors.map(function (d) { return Object.assign({}, d); });
+        state.funds = PREVIEW_DATA.funds.map(function (f) { return Object.assign({}, f); });
+        state.gifts = PREVIEW_DATA.gifts.map(function (g) { return Object.assign({}, g); });
+        state.grants = PREVIEW_DATA.grants.map(function (g) { return Object.assign({}, g); });
+        state.pledges = PREVIEW_DATA.pledges.map(function (p) { return Object.assign({}, p); });
+        state.campaigns = PREVIEW_DATA.campaigns.map(function (c) { return Object.assign({}, c); });
+        if (pill) pill.textContent = 'Preview Mode';
+        renderAll();
+      }
+
+      /* =========================================================================
+         4. METRIC CALCULATIONS (Exact SOW & sample-data.json Invariants)
+         ========================================================================= */
+      function computeMetrics() {
+        const donors = state.donors;
+        const gifts = state.gifts;
+        const funds = state.funds;
+        const grants = state.grants;
+        const pledges = state.pledges;
+
+        const cohortCounts = {
+          REPEAT_ACTIVE: 0,
+          SUSTAINER: 0,
+          NEW_FIRST_TIME: 0,
+          LYBUNT: 0,
+          SYBUNT: 0,
+          LAPSED: 0
+        };
+        let scoreSum = 0;
+        donors.forEach(function (d) {
+          if (cohortCounts[d.retentionCohort] !== undefined) cohortCounts[d.retentionCohort]++;
+          scoreSum += Number(d.generosityScore || 0);
+        });
+
+        const retained = cohortCounts.REPEAT_ACTIVE + cohortCounts.SUSTAINER;
+        const priorBase = retained + cohortCounts.LYBUNT;
+        const retentionPct = priorBase > 0 ? (retained / priorBase) * 100 : 0;
+        const avgGenerosity = donors.length ? scoreSum / donors.length : 0;
+
+        const settledGifts = gifts.filter(function (g) { return g.status === 'SETTLED'; });
+        const settledUsd = settledGifts
+          .filter(function (g) { return (g.currencyCode || 'USD') === 'USD'; })
+          .reduce(function (acc, g) { return acc + Number(g.grossAmount || 0); }, 0);
+        const settledGbp = settledGifts
+          .filter(function (g) { return g.currencyCode === 'GBP'; })
+          .reduce(function (acc, g) { return acc + Number(g.grossAmount || 0); }, 0);
+        const settledCad = settledGifts
+          .filter(function (g) { return g.currencyCode === 'CAD'; })
+          .reduce(function (acc, g) { return acc + Number(g.grossAmount || 0); }, 0);
+
+        const softTotal = settledGifts.reduce(function (acc, g) {
+          const sc = Array.isArray(g.softCreditsJson) ? g.softCreditsJson : [];
+          return acc + sc.reduce(function (s, item) { return s + Number(item.amount || 0); }, 0);
+        }, 0);
+
+        const unackGifts = settledGifts.filter(function (g) { return g.acknowledgmentStatus === 'UNACKNOWLEDGED'; });
+        const ackGifts = settledGifts.filter(function (g) { return g.acknowledgmentStatus === 'ACKNOWLEDGED'; });
+
+        const fundBuckets = {
+          PERMANENT_ENDOWMENT: { label: 'Permanent Endowment', amount: 0, color: '#6854df', count: 0 },
+          TEMPORARILY_PURPOSE_RESTRICTED: { label: 'Purpose-Restricted', amount: 0, color: '#4338ca', count: 0 },
+          TIME_RESTRICTED: { label: 'Time-Restricted', amount: 0, color: '#0f766e', count: 0 },
+          UNRESTRICTED_GENERAL: { label: 'Unrestricted Operating', amount: 0, color: '#10b981', count: 0 }
+        };
+        let totalContributed = 0;
+        let totalReleased = 0;
+        let totalAvailable = 0;
+        funds.forEach(function (f) {
+          const avail = Number(f.availableRestrictedBalance || 0);
+          totalContributed += Number(f.totalContributedAmt || 0);
+          totalReleased += Number(f.releasedOrSpentAmt || 0);
+          totalAvailable += avail;
+          if (fundBuckets[f.restrictionClass]) {
+            fundBuckets[f.restrictionClass].amount += avail;
+            fundBuckets[f.restrictionClass].count += 1;
+          }
+        });
+        const unrestrictedAvail = fundBuckets.UNRESTRICTED_GENERAL.amount;
+        const restrictedAvail = totalAvailable - unrestrictedAvail;
+        const restrictedPct = totalAvailable > 0 ? (restrictedAvail / totalAvailable) * 100 : 0;
+
+        const recoveryDonors = donors.filter(function (d) {
+          return d.retentionCohort === 'LYBUNT' || d.retentionCohort === 'SYBUNT';
+        });
+        const recoveryHard = recoveryDonors.reduce(function (s, d) { return s + Number(d.lifetimeHardCreditAmt || 0); }, 0);
+        const recoverySoft = recoveryDonors.reduce(function (s, d) { return s + Number(d.lifetimeSoftCreditAmt || 0); }, 0);
+
+        const preAwardStages = ['IDENTIFICATION', 'QUALIFICATION', 'CULTIVATION', 'SOLICITATION_SUBMITTED'];
+        const activeAsk = grants
+          .filter(function (g) { return preAwardStages.includes(g.stage); })
+          .reduce(function (s, g) { return s + Number(g.askAmount || 0); }, 0);
+        const awardedTotal = grants
+          .filter(function (g) { return g.stage === 'AWARDED_COMMITTED' || g.stage === 'STEWARDSHIP_REPORTING'; })
+          .reduce(function (s, g) { return s + Number(g.awardedAmount || 0); }, 0);
+        const decidedCount = grants.filter(function (g) {
+          return ['AWARDED_COMMITTED', 'STEWARDSHIP_REPORTING', 'DECLINED'].includes(g.stage);
+        }).length;
+        const wonCount = grants.filter(function (g) {
+          return ['AWARDED_COMMITTED', 'STEWARDSHIP_REPORTING'].includes(g.stage);
+        }).length;
+        const winRate = decidedCount > 0 ? (wonCount / decidedCount) * 100 : 0;
+
+        const pastDuePledges = pledges.filter(function (p) { return p.status === 'PAST_DUE'; });
+
+        return {
+          cohortCounts,
+          retained,
+          priorBase,
+          retentionPct,
+          avgGenerosity,
+          settledGifts,
+          settledUsd,
+          settledGbp,
+          settledCad,
+          softTotal,
+          unackGifts,
+          ackGifts,
+          fundBuckets,
+          totalContributed,
+          totalReleased,
+          totalAvailable,
+          restrictedAvail,
+          unrestrictedAvail,
+          restrictedPct,
+          recoveryDonors,
+          recoveryHard,
+          recoverySoft,
+          activeAsk,
+          awardedTotal,
+          winRate,
+          pastDuePledges
+        };
+      }
+
+      /* =========================================================================
+         5. RENDERERS
+         ========================================================================= */
+      function renderAll() {
+        const m = computeMetrics();
+        renderHeaderAndKpis(m);
+        renderRetentionGauge(m);
+        renderCohortGrid(m);
+        renderRecoverySpotlight(m);
+        renderNetAssets(m);
+        renderFundBurnCards();
+        renderGrantPulse(m);
+        renderAppealRoi();
+        renderSlaQueue(m);
+        renderDeadlinesWatch(m);
+        populateFormSelects();
+      }
+
+      function renderHeaderAndKpis(m) {
+        document.getElementById('constituentCountChip').textContent = state.donors.length + ' Active Constituents';
+        document.getElementById('heroGiftCountBadge').textContent = m.settledGifts.length + ' Settled';
+        document.getElementById('kpiSettledUsd').textContent = fmtMoney(m.settledUsd, 'USD');
+
+        const multiParts = [];
+        if (m.settledGbp > 0) multiParts.push('+ ' + fmtMoney(m.settledGbp, 'GBP') + ' GBP');
+        if (m.settledCad > 0) multiParts.push(fmtMoney(m.settledCad, 'CAD') + ' CAD');
+        multiParts.push(fmtCompact(m.softTotal, 'USD') + ' soft-credited');
+        document.getElementById('kpiMultiCurrencySub').textContent = multiParts.join(' · ');
+
+        // Tender mix mini stacked bar
+        const tenderSums = {};
+        m.settledGifts.filter(function (g) { return (g.currencyCode || 'USD') === 'USD'; }).forEach(function (g) {
+          tenderSums[g.tenderType] = (tenderSums[g.tenderType] || 0) + Number(g.grossAmount || 0);
+        });
+        const tenderColors = {
+          WIRE: '#8b7cf6',
+          STOCK_SECURITIES: '#38bdf8',
+          DAF_GRANT: '#f59e0b',
+          CHECK: '#10b981',
+          EMPLOYER_MATCH: '#2dd4bf',
+          CARD_ACH: '#fb7185'
+        };
+        const tenderLabels = {
+          WIRE: 'Wire',
+          STOCK_SECURITIES: 'Stock',
+          DAF_GRANT: 'DAF',
+          CHECK: 'Check',
+          EMPLOYER_MATCH: 'Match',
+          CARD_ACH: 'Card'
+        };
+        const trackEl = document.getElementById('heroTenderTrack');
+        const entries = Object.keys(tenderSums).sort(function (a, b) { return tenderSums[b] - tenderSums[a]; });
+        trackEl.innerHTML = entries.map(function (t) {
+          const pct = m.settledUsd > 0 ? Math.max(2, (tenderSums[t] / m.settledUsd) * 100) : 0;
+          return '<div class="tender-seg" style="width:' + pct.toFixed(1) + '%;background:' + (tenderColors[t] || '#94a3b8') + ';" title="' + esc((tenderLabels[t] || t) + ': ' + fmtMoney(tenderSums[t], 'USD')) + '"></div>';
+        }).join('');
+        const top3 = entries.slice(0, 3).map(function (t) {
+          const pct = m.settledUsd > 0 ? Math.round((tenderSums[t] / m.settledUsd) * 100) : 0;
+          return (tenderLabels[t] || t) + ' ' + pct + '%';
+        }).join(' · ');
+        document.getElementById('heroTenderLegend').innerHTML = '<span>' + esc(top3 || 'No settled USD tenders') + '</span><span>Zero GL double-count</span>';
+        document.getElementById('heroRestrictedShare').textContent = m.restrictedPct.toFixed(1) + '% net assets restricted';
+
+        // Retention KPI
+        const delta = m.retentionPct - 55;
+        document.getElementById('kpiRetentionPct').textContent = m.retentionPct.toFixed(1) + '%';
+        document.getElementById('kpiRetentionDelta').textContent = (delta >= 0 ? '+' : '') + delta.toFixed(1) + 'pp vs 55% risk';
+        document.getElementById('kpiRetentionSub').textContent = m.retained + ' of ' + m.priorBase + ' prior-year donors retained (' + m.cohortCounts.REPEAT_ACTIVE + ' Repeat Active + ' + m.cohortCounts.SUSTAINER + ' Sustainers)';
+        document.getElementById('kpiAvgScoreTag').textContent = 'Avg Score ' + m.avgGenerosity.toFixed(1);
+
+        // Recovery KPI
+        document.getElementById('kpiRecoveryPoolCount').textContent = m.recoveryDonors.length + ' Donors';
+        document.getElementById('kpiRecoverySub').textContent = fmtMoney(m.recoveryHard, 'USD') + ' prior hard + ' + fmtMoney(m.recoverySoft, 'USD') + ' soft credits';
+        document.getElementById('btnJumpLybunt').textContent = m.cohortCounts.LYBUNT + ' LYBUNT →';
+        document.getElementById('btnJumpSybunt').textContent = m.cohortCounts.SYBUNT + ' SYBUNT →';
+
+        // SLA KPI & Sidebar badge
+        const slaCount = m.unackGifts.length;
+        const navBadge = document.getElementById('navSlaBadge');
+        if (navBadge) {
+          navBadge.textContent = String(slaCount);
+          navBadge.style.display = slaCount > 0 ? 'inline-flex' : 'none';
+        }
+        const slaValEl = document.getElementById('kpiSlaCount');
+        const slaTagEl = document.getElementById('kpiSlaStatusTag');
+        const slaIconEl = document.getElementById('kpiSlaIcon');
+        slaValEl.textContent = slaCount === 1 ? '1 Gift' : slaCount + ' Gifts';
+        if (slaCount === 0) {
+          slaValEl.className = 'kpi-value accent-emerald tabular';
+          slaTagEl.className = 'tag tag-emerald';
+          slaTagEl.textContent = '100% SLA Met';
+          slaIconEl.className = 'kpi-icon emerald';
+          document.getElementById('kpiSlaCodes').textContent = 'All settled gifts personally acknowledged within 48h';
+          document.getElementById('kpiSlaBreakdown').textContent = 'Zero overdue acknowledgments';
+        } else {
+          slaValEl.className = 'kpi-value accent-amber tabular';
+          slaTagEl.className = 'tag tag-amber';
+          slaTagEl.textContent = 'SLA Priority';
+          slaIconEl.className = 'kpi-icon amber';
+          const slaSum = m.unackGifts.reduce(function (s, g) { return s + Number(g.grossAmount || 0); }, 0);
+          document.getElementById('kpiSlaCodes').textContent = m.unackGifts.slice(0, 3).map(function (g) { return g.giftNumber; }).join(' · ') + ' (' + fmtMoney(slaSum, 'USD') + ')';
+          const firstTimeCnt = m.unackGifts.filter(function (g) {
+            const d = donorById(g.hardCreditDonorId);
+            return d && d.retentionCohort === 'NEW_FIRST_TIME';
+          }).length;
+          const dafCnt = m.unackGifts.filter(function (g) { return g.tenderType === 'DAF_GRANT'; }).length;
+          const tribCnt = m.unackGifts.filter(function (g) { return g.tributeType && g.tributeType !== 'NONE'; }).length;
+          document.getElementById('kpiSlaBreakdown').textContent = firstTimeCnt + ' First-Time · ' + dafCnt + ' DAF · ' + tribCnt + ' Tribute';
+        }
+
+        // Insight Banner
+        const unackSum = m.unackGifts.reduce(function (s, g) { return s + Number(g.grossAmount || 0); }, 0);
+        const pastDueSum = m.pastDuePledges.reduce(function (s, p) { return s + Number(p.remainingBalanceAmount || 0); }, 0);
+        const insightEl = document.getElementById('insightBannerText');
+        if (slaCount > 0) {
+          insightEl.innerHTML = '<strong>Morning Stewardship Brief:</strong> <strong>' + slaCount + ' settled ' + (slaCount === 1 ? 'gift' : 'gifts') + '</strong> (' + esc(fmtMoney(unackSum, 'USD')) + ') await 48-hour acknowledgment, <strong>GRT-2026-019</strong> compliance report is due Dec 30, and <strong>' + m.pastDuePledges.length + ' commitments</strong> (' + esc(fmtMoney(pastDueSum, 'USD')) + ' remaining) show past-due or dunning signals.';
+        } else {
+          insightEl.innerHTML = '<strong>48h SLA 100% Clear:</strong> All settled gifts are acknowledged! Next focus: re-engage LYBUNT donors <strong>Dr. Maya Lin</strong> (Score 94.5) and <strong>Arthur Pendelton</strong> (Score 79.0) before Dec 31 fiscal close.';
+        }
+      }
+
+      function renderRetentionGauge(m) {
+        const svg = document.getElementById('retentionGaugeSvg');
+        const pct = Math.max(0, Math.min(100, m.retentionPct));
+        const cx = 110;
+        const cy = 104;
+        const r = 82;
+        const circ = Math.PI * r; // semi-circle length
+        const filled = (pct / 100) * circ;
+        const benchAngle = Math.PI - (0.55 * Math.PI); // 55% mark from left (PI -> 0)
+        const bx1 = cx + (r - 11) * Math.cos(benchAngle);
+        const by1 = cy - (r - 11) * Math.sin(benchAngle);
+        const bx2 = cx + (r + 10) * Math.cos(benchAngle);
+        const by2 = cy - (r + 10) * Math.sin(benchAngle);
+
+        const needleAngle = Math.PI - ((pct / 100) * Math.PI);
+        const nx = cx + (r - 18) * Math.cos(needleAngle);
+        const ny = cy - (r - 18) * Math.sin(needleAngle);
+
+        const arcColor = pct >= 70 ? '#10b981' : pct >= 55 ? '#f59e0b' : '#e11d48';
+
+        svg.innerHTML =
+          '<defs>' +
+            '<linearGradient id="retGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+              '<stop offset="0%" stop-color="#6854df"/>' +
+              '<stop offset="100%" stop-color="' + arcColor + '"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="#e9ecf3" stroke-width="16" stroke-linecap="round"/>' +
+          '<path class="gauge-arc" d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="url(#retGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + filled.toFixed(1) + ' ' + circ.toFixed(1) + '" data-tip="Live Donor Retention: ' + pct.toFixed(1) + '% (' + m.retained + ' of ' + m.priorBase + ' prior-year donors retained)"/>' +
+          '<line x1="' + bx1.toFixed(1) + '" y1="' + by1.toFixed(1) + '" x2="' + bx2.toFixed(1) + '" y2="' + by2.toFixed(1) + '" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" data-tip="55% Sector Attrition Risk Benchmark"/>' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#252840" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#252840"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="#ffffff"/>' +
+          '<text x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="26" font-weight="800" fill="#172137">' + pct.toFixed(1) + '%</text>' +
+          '<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6e798f">RETAINED (' + m.retained + '/' + m.priorBase + ')</text>' +
+          '<text x="24" y="124" text-anchor="middle" font-size="10" fill="#6e798f">0%</text>' +
+          '<text x="196" y="124" text-anchor="middle" font-size="10" fill="#6e798f">100%</text>';
+
+        const delta = pct - 55;
+        const pill = document.getElementById('gaugeStatusPill');
+        pill.textContent = (delta >= 0 ? 'Above Benchmark (+' : 'Below Benchmark (') + delta.toFixed(1) + 'pp)';
+        pill.className = 'tag tabular ' + (delta >= 0 ? 'tag-emerald' : 'tag-amber');
+        bindTooltips(svg);
+      }
+
+      function renderCohortGrid(m) {
+        const defs = [
+          { key: 'REPEAT_ACTIVE', label: 'Repeat Active', color: '#10b981', hint: 'Multi-year retained' },
+          { key: 'SUSTAINER', label: 'Sustainers', color: '#6854df', hint: 'Recurring FinSubscription' },
+          { key: 'NEW_FIRST_TIME', label: 'First-Time', color: '#0ea5e9', hint: 'Convert within 48h' },
+          { key: 'LYBUNT', label: 'LYBUNT', color: '#f59e0b', hint: 'Gave 2025, not 2026' },
+          { key: 'SYBUNT', label: 'SYBUNT', color: '#4338ca', hint: 'Prior years, not 2026' },
+          { key: 'LAPSED', label: 'Lapsed', color: '#e11d48', hint: '24+ months inactive' }
+        ];
+        const total = Math.max(1, state.donors.length);
+        const grid = document.getElementById('cohortGrid');
+        grid.innerHTML = defs.map(function (c) {
+          const cnt = m.cohortCounts[c.key] || 0;
+          const pct = Math.round((cnt / total) * 100);
+          const isActive = state.selectedCohort === c.key;
+          return (
+            '<button type="button" class="cohort-tile' + (isActive ? ' active' : '') + '" data-cohort-select="' + c.key + '">' +
+              '<div class="cohort-tile-top">' +
+                '<span class="cohort-name">' + esc(c.label) + '</span>' +
+                '<span class="cohort-count tabular">' + cnt + '</span>' +
+              '</div>' +
+              '<div class="cohort-bar-track"><div class="cohort-bar-fill" style="width:' + pct + '%;background:' + c.color + ';"></div></div>' +
+              '<div class="cohort-meta"><span>' + esc(c.hint) + '</span><span class="tabular">' + pct + '%</span></div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-cohort-select]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-cohort-select');
+            state.selectedCohort = state.selectedCohort === key ? null : key;
+            renderCohortGrid(computeMetrics());
+            renderRecoverySpotlight(computeMetrics());
+          });
+        });
+      }
+
+      function renderRecoverySpotlight(m) {
+        const container = document.getElementById('recoverySpotlightCards');
+        const heading = document.getElementById('spotlightHeading');
+        const badge = document.getElementById('spotlightCountBadge');
+        const resetBtn = document.getElementById('btnResetCohortFocus');
+
+        let list = [];
+        if (state.selectedCohort) {
+          list = state.donors.filter(function (d) { return d.retentionCohort === state.selectedCohort; });
+          heading.textContent = 'Filtered Cohort: ' + state.selectedCohort.replace(/_/g, ' ');
+          resetBtn.style.display = 'inline-flex';
+        } else {
+          list = m.recoveryDonors;
+          heading.textContent = 'LYBUNT & SYBUNT Recovery Spotlight (Click Donor for 360 Timeline)';
+          resetBtn.style.display = 'none';
+        }
+        badge.textContent = list.length + ' ' + (list.length === 1 ? 'Constituent' : 'Constituents');
+
+        if (!list.length) {
+          container.innerHTML = '<div style="grid-column:1/-1;padding:14px;border-radius:10px;border:1px dashed var(--border-strong);text-align:center;color:var(--muted);font-size:12.5px;">No constituents currently in this cohort segment.</div>';
+          return;
+        }
+
+        const cohortTagClass = {
+          LYBUNT: 'tag-amber',
+          SYBUNT: 'tag-cobalt',
+          SUSTAINER: 'tag-primary',
+          REPEAT_ACTIVE: 'tag-emerald',
+          NEW_FIRST_TIME: 'tag-teal',
+          LAPSED: 'tag-rose'
+        };
+
+        container.innerHTML = list.slice(0, 6).map(function (d) {
+          const displayName = d.isAnonymousDefault ? 'Anonymous Donor (Private)' : d.displayName;
+          return (
+            '<div class="mini-donor-card">' +
+              '<div class="mini-donor-top">' +
+                '<div>' +
+                  '<a class="donor-link" href="#/donor-detail/' + encodeURIComponent(d.id) + '" data-donor-nav="' + esc(d.id) + '">' + esc(displayName) + '</a>' +
+                  '<div class="donor-code">' + esc(d.constituentCode) + ' · ' + esc(d.assignedGiftOfficerName || 'Unassigned') + '</div>' +
+                '</div>' +
+                '<span class="score-pill tabular" title="Generosity Score">' + Number(d.generosityScore || 0).toFixed(1) + '</span>' +
+              '</div>' +
+              '<div class="mini-donor-metrics tabular">' +
+                '<span>Hard: <strong>' + esc(fmtMoney(d.lifetimeHardCreditAmt, d.currencyCode)) + '</strong></span>' +
+                '<span>Soft: <strong>' + esc(fmtMoney(d.lifetimeSoftCreditAmt, d.currencyCode)) + '</strong></span>' +
+              '</div>' +
+              '<div class="mini-donor-foot">' +
+                '<span class="tag ' + (cohortTagClass[d.retentionCohort] || 'tag-neutral') + '">' + esc(d.retentionCohort.replace(/_/g, ' ')) + '</span>' +
+                '<button type="button" class="btn sm ghost" style="padding:3px 7px;font-size:11.5px;color:var(--primary);" data-draft-outreach="' + esc(d.id) + '">Draft Note →</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-donor-nav]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateRoute('donor-detail', a.getAttribute('data-donor-nav'));
+          });
+        });
+        container.querySelectorAll('[data-draft-outreach]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const d = donorById(btn.getAttribute('data-draft-outreach'));
+            if (d) openCopilotWithDonorDraft(d);
+          });
+        });
+      }
+
+      function renderNetAssets(m) {
+        document.getElementById('totalAvailableFundsVal').textContent = fmtMoney(m.totalAvailable, 'USD');
+        document.getElementById('restrictedPctBadge').textContent = m.restrictedPct.toFixed(1) + '% Donor-Restricted';
+        const utilPct = m.totalContributed > 0 ? (m.totalReleased / m.totalContributed) * 100 : 0;
+        document.getElementById('donutSubCaption').textContent = fmtMoney(m.totalReleased, 'USD') + ' released/spent of ' + fmtMoney(m.totalContributed, 'USD') + ' contributed (' + utilPct.toFixed(1) + '%)';
+
+        const order = ['PERMANENT_ENDOWMENT', 'TEMPORARILY_PURPOSE_RESTRICTED', 'TIME_RESTRICTED', 'UNRESTRICTED_GENERAL'];
+        const total = Math.max(1, m.totalAvailable);
+
+        // Horizontal SVG Stacked Bar
+        const barSvg = document.getElementById('netAssetsStackedSvg');
+        let xCursor = 0;
+        const barW = 560;
+        const gap = 3;
+        const rects = order.map(function (k, idx) {
+          const b = m.fundBuckets[k];
+          const share = b.amount / total;
+          const w = Math.max(8, share * (barW - gap * (order.length - 1)));
+          const rx = idx === 0 || idx === order.length - 1 ? 6 : 2;
+          const opacity = state.highlightedFundClass && state.highlightedFundClass !== k ? '0.35' : '1';
+          const seg = '<rect x="' + xCursor.toFixed(1) + '" y="4" width="' + w.toFixed(1) + '" height="26" rx="' + rx + '" fill="' + b.color + '" opacity="' + opacity + '" style="cursor:pointer;transition:opacity 0.15s ease;" data-fund-class="' + k + '" data-tip="' + esc(b.label + ': ' + fmtMoney(b.amount, 'USD') + ' (' + (share * 100).toFixed(1) + '%)') + '"/>';
+          xCursor += w + gap;
+          return seg;
+        }).join('');
+        barSvg.innerHTML = rects;
+        bindTooltips(barSvg);
+
+        // Legend Grid
+        const legend = document.getElementById('ascLegendGrid');
+        legend.innerHTML = order.map(function (k) {
+          const b = m.fundBuckets[k];
+          const pct = (b.amount / total) * 100;
+          const isHl = state.highlightedFundClass === k;
+          return (
+            '<div class="asc-legend-item' + (isHl ? ' highlighted' : '') + '" data-fund-class-card="' + k + '">' +
+              '<div class="asc-legend-row"><span class="legend-swatch" style="background:' + b.color + ';"></span><span>' + esc(b.label) + '</span></div>' +
+              '<div class="asc-legend-val tabular"><span>' + esc(fmtMoney(b.amount, 'USD')) + '</span><span class="asc-legend-pct">' + pct.toFixed(1) + '%</span></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        legend.querySelectorAll('[data-fund-class-card]').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            state.highlightedFundClass = card.getAttribute('data-fund-class-card');
+            renderNetAssets(computeMetrics());
+          });
+          card.addEventListener('mouseleave', function () {
+            state.highlightedFundClass = null;
+            renderNetAssets(computeMetrics());
+          });
+          card.addEventListener('click', function () {
+            navigateRoute('restricted-funds');
+          });
+        });
+
+        // Donut SVG comparing Restricted vs Unrestricted
+        const donutSvg = document.getElementById('netAssetsDonutSvg');
+        const radius = 62;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+        const arcs = order.map(function (k) {
+          const b = m.fundBuckets[k];
+          const dash = (b.amount / total) * circumference;
+          const opacity = state.highlightedFundClass && state.highlightedFundClass !== k ? '0.3' : '1';
+          const arc = '<circle cx="84" cy="84" r="' + radius + '" fill="none" stroke="' + b.color + '" stroke-width="18" stroke-dasharray="' + Math.max(0, dash - 2).toFixed(1) + ' ' + circumference.toFixed(1) + '" stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 84 84)" opacity="' + opacity + '" data-tip="' + esc(b.label + ': ' + fmtMoney(b.amount, 'USD')) + '"/>';
+          offset += dash;
+          return arc;
+        }).join('');
+
+        donutSvg.innerHTML =
+          '<circle cx="84" cy="84" r="' + radius + '" fill="none" stroke="#e9ecf3" stroke-width="18"/>' +
+          arcs +
+          '<text x="84" y="79" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="800" fill="#172137">' + m.restrictedPct.toFixed(1) + '%</text>' +
+          '<text x="84" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6e798f">RESTRICTED</text>' +
+          '<text x="84" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#047857">' + (100 - m.restrictedPct).toFixed(1) + '% Unrestr.</text>';
+        bindTooltips(donutSvg);
+      }
+
+      function renderFundBurnCards() {
+        const wrap = document.getElementById('fundViewBurn');
+        const classMeta = {
+          UNRESTRICTED_GENERAL: { badge: 'Unrestricted', cls: 'tag-emerald', bar: '#10b981' },
+          TEMPORARILY_PURPOSE_RESTRICTED: { badge: 'Purpose-Restricted', cls: 'tag-cobalt', bar: '#4338ca' },
+          TIME_RESTRICTED: { badge: 'Time-Restricted', cls: 'tag-teal', bar: '#0f766e' },
+          PERMANENT_ENDOWMENT: { badge: 'Permanent Endowment', cls: 'tag-primary', bar: '#6854df' }
+        };
+        wrap.innerHTML = state.funds.map(function (f) {
+          const meta = classMeta[f.restrictionClass] || { badge: f.restrictionClass, cls: 'tag-neutral', bar: '#6854df' };
+          const contrib = Number(f.totalContributedAmt || 0);
+          const spent = Number(f.releasedOrSpentAmt || 0);
+          const avail = Number(f.availableRestrictedBalance || 0);
+          const burnPct = contrib > 0 ? Math.min(100, (spent / contrib) * 100) : 0;
+          return (
+            '<div class="fund-burn-card">' +
+              '<div class="fund-burn-top">' +
+                '<div>' +
+                  '<div class="fund-code-mono">' + esc(f.fundCode) + ' · ' + esc(f.revenueGlAccountCode || 'GL') + '</div>' +
+                  '<div class="fund-name-sm">' + esc(f.name) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + meta.cls + '">' + esc(meta.badge) + '</span>' +
+              '</div>' +
+              '<div class="burn-track"><div class="burn-fill" style="width:' + burnPct.toFixed(1) + '%;background:' + meta.bar + ';"></div></div>' +
+              '<div class="fund-burn-stats tabular">' +
+                '<span>Available: <strong>' + esc(fmtMoney(avail, f.currencyCode)) + '</strong></span>' +
+                '<span>' + burnPct.toFixed(1) + '% utilized (' + esc(fmtCompact(spent, f.currencyCode)) + ')</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderGrantPulse(m) {
+        document.getElementById('grantPulseSub').textContent = fmtCompact(m.activeAsk, 'USD') + ' active ask · ' + fmtCompact(m.awardedTotal, 'USD') + ' awarded (' + m.winRate.toFixed(0) + '% win rate)';
+        const list = document.getElementById('grantPulseList');
+        const priorityGrants = state.grants
+          .filter(function (g) { return g.stage !== 'DECLINED'; })
+          .sort(function (a, b) { return Number(b.awardedAmount || b.askAmount || 0) - Number(a.awardedAmount || a.askAmount || 0); })
+          .slice(0, 3);
+
+        const stageBadge = {
+          AWARDED_COMMITTED: { label: 'Awarded', cls: 'tag-emerald' },
+          SOLICITATION_SUBMITTED: { label: 'Submitted', cls: 'tag-amber' },
+          STEWARDSHIP_REPORTING: { label: 'Stewardship', cls: 'tag-primary' },
+          CULTIVATION: { label: 'Cultivation', cls: 'tag-cobalt' },
+          QUALIFICATION: { label: 'Qualification', cls: 'tag-neutral' },
+          IDENTIFICATION: { label: 'Identified', cls: 'tag-neutral' }
+        };
+
+        list.innerHTML = priorityGrants.map(function (g) {
+          const st = stageBadge[g.stage] || { label: g.stage, cls: 'tag-neutral' };
+          const fund = fundById(g.restrictedFundId);
+          const amt = Number(g.awardedAmount || 0) > 0 ? g.awardedAmount : g.askAmount;
+          const amtLabel = Number(g.awardedAmount || 0) > 0 ? 'Awarded' : 'Ask';
+          const due = g.nextComplianceReportDue || g.submissionDeadline || 'TBD';
+          return (
+            '<div class="grant-row">' +
+              '<div class="grant-row-top">' +
+                '<div>' +
+                  '<div class="donor-code">' + esc(g.proposalCode) + ' · ' + esc(fund ? fund.fundCode : 'General') + '</div>' +
+                  '<a class="grant-link" href="#/grant-detail/' + encodeURIComponent(g.id) + '" data-grant-nav="' + esc(g.id) + '">' + esc(g.title) + '</a>' +
+                '</div>' +
+                '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>' +
+              '</div>' +
+              '<div class="grant-meta tabular">' +
+                '<span>' + amtLabel + ': <strong style="color:var(--ink);">' + esc(fmtMoney(amt, g.currencyCode)) + '</strong></span>' +
+                '<span>Next date: ' + esc(due) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        list.querySelectorAll('[data-grant-nav]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateRoute('grant-detail', a.getAttribute('data-grant-nav'));
+          });
+        });
+      }
+
+      function renderAppealRoi() {
+        const list = document.getElementById('appealRoiList');
+        const rows = state.campaigns.slice(0, 4).map(function (c) {
+          const budget = Number(c.budget || c.budgetAmount || 10000);
+          // Combine live gift yields or preview campaign rollup
+          const directGifts = state.gifts
+            .filter(function (g) { return g.status === 'SETTLED' && g.appealCampaignId === c.id; })
+            .reduce(function (s, g) { return s + Number(g.grossAmount || 0); }, 0);
+          const raised = Math.max(directGifts, Number(c.raisedOverride || directGifts || budget * 4.5));
+          const costPerDollar = raised > 0 ? budget / raised : 0;
+          const efficiencyPct = Math.max(12, Math.min(100, (1 - costPerDollar) * 100));
+          return { code: c.code, name: c.name, budget: budget, raised: raised, costPerDollar: costPerDollar, efficiencyPct: efficiencyPct };
+        });
+
+        const totBudget = rows.reduce(function (s, r) { return s + r.budget; }, 0);
+        const totRaised = rows.reduce(function (s, r) { return s + r.raised; }, 0);
+        const blended = totRaised > 0 ? totBudget / totRaised : 0.19;
+        document.getElementById('roiPulseSub').textContent = 'Blended $' + blended.toFixed(2) + ' cost per dollar across ' + state.campaigns.length + ' MktCampaign appeals';
+
+        list.innerHTML = rows.map(function (r) {
+          const badgeCls = r.costPerDollar <= 0.20 ? 'tag-emerald' : 'tag-amber';
+          return (
+            '<div class="roi-row">' +
+              '<div class="roi-row-head">' +
+                '<span class="roi-name" title="' + esc(r.name) + '">' + esc(r.name) + '</span>' +
+                '<span class="tag ' + badgeCls + ' tabular">$' + r.costPerDollar.toFixed(2) + ' / $1</span>' +
+              '</div>' +
+              '<div class="roi-track"><div class="roi-fill" style="width:' + r.efficiencyPct.toFixed(0) + '%;"></div></div>' +
+              '<div class="roi-sub tabular">' +
+                '<span>Yield: ' + esc(fmtCompact(r.raised, 'USD')) + '</span>' +
+                '<span>Budget: ' + esc(fmtCompact(r.budget, 'USD')) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderSlaQueue(m) {
+        const panel = document.getElementById('slaQueuePanel');
+        const listEl = document.getElementById('slaQueueList');
+        const pendingBtn = document.getElementById('tabSlaPending');
+        const doneBtn = document.getElementById('tabSlaDone');
+
+        pendingBtn.textContent = 'Pending (' + m.unackGifts.length + ')';
+        doneBtn.textContent = 'Done (' + m.ackGifts.length + ')';
+        pendingBtn.classList.toggle('active', state.slaTab === 'pending');
+        doneBtn.classList.toggle('active', state.slaTab === 'acknowledged');
+        panel.classList.toggle('all-clear', m.unackGifts.length === 0);
+
+        const activeList = state.slaTab === 'pending' ? m.unackGifts : m.ackGifts;
+
+        if (state.slaTab === 'pending' && activeList.length === 0) {
+          listEl.innerHTML =
+            '<div class="sla-empty">' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+              '<div class="sla-empty-title">All caught up — 100% within 48h SLA</div>' +
+              '<div class="sla-empty-sub">Every settled gift has been personally acknowledged and receipted. Pivot to your LYBUNT recovery pool next.</div>' +
+              '<button type="button" class="btn sm emerald" id="btnSlaEmptyLybunt" style="color:#ffffff !important;">Review LYBUNT Donors →</button>' +
+            '</div>';
+          const btn = document.getElementById('btnSlaEmptyLybunt');
+          if (btn) btn.addEventListener('click', function () { jumpToDonorsCohort('LYBUNT'); });
+          return;
+        }
+
+        if (activeList.length === 0) {
+          listEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px;">No acknowledged gifts in this view yet.</div>';
+          return;
+        }
+
+        listEl.innerHTML = activeList.map(function (g) {
+          const payer = donorById(g.hardCreditDonorId);
+          const sc = Array.isArray(g.softCreditsJson) && g.softCreditsJson.length ? g.softCreditsJson[0] : null;
+          const targetDonorId = sc ? sc.donorId : g.hardCreditDonorId;
+          const targetDonorName = sc ? sc.donorName : formatDonorDisplay(payer, true);
+
+          const tags = [];
+          if (g.tenderType === 'DAF_GRANT') {
+            tags.push('<span class="tag tag-amber">Non-Tax Ack ($0 ded.)</span>');
+          } else if (Number(g.fairMarketBenefitAmount || 0) > 0) {
+            tags.push('<span class="tag tag-cobalt">QPQ −' + esc(fmtMoney(g.fairMarketBenefitAmount, g.currencyCode)) + ' FMV</span>');
+          }
+          if (payer && payer.retentionCohort === 'NEW_FIRST_TIME') {
+            tags.push('<span class="tag tag-primary">First-Time Priority</span>');
+          }
+          if (g.tributeType && g.tributeType !== 'NONE') {
+            tags.push('<span class="tag tag-teal">' + (g.tributeType === 'IN_HONOR_OF' ? 'In Honor' : 'In Memory') + '</span>');
+          }
+          if (Array.isArray(g.fundAllocationsJson) && g.fundAllocationsJson.length > 1) {
+            tags.push('<span class="tag tag-neutral">' + g.fundAllocationsJson.length + '-Fund Split</span>');
+          }
+
+          let noteText = '';
+          if (g.tenderType === 'DAF_GRANT' && sc) {
+            noteText = 'Advised by ' + sc.donorName + ' via ' + formatDonorDisplay(payer, false) + '. Issue NON_DEDUCTIBLE_ACK thank-you (IRS rule).';
+          } else if (Number(g.fairMarketBenefitAmount || 0) > 0) {
+            noteText = 'Gala/Event gift: net tax-deductible ' + fmtMoney(g.taxDeductibleAmount, g.currencyCode) + ' after benefit deduction.';
+          } else if (g.tributeType && g.tributeType !== 'NONE') {
+            noteText = 'Tribute to ' + (g.tributeHonoreeName || 'Honoree') + ' — notify next-of-kin without disclosing gift amount.';
+          } else {
+            const firstAlloc = Array.isArray(g.fundAllocationsJson) && g.fundAllocationsJson[0] ? g.fundAllocationsJson[0].fundName : 'General Operating';
+            noteText = 'Designated to ' + firstAlloc + ' (' + g.tenderType.replace(/_/g, ' ') + ').';
+          }
+
+          const actionFooter = state.slaTab === 'pending'
+            ? '<div class="sla-actions">' +
+                '<button type="button" class="btn sm emerald" data-ack-gift="' + esc(g.id) + '" style="color:#ffffff !important;">✓ Mark Acknowledged</button>' +
+                '<button type="button" class="btn sm" data-draft-gift="' + esc(g.id) + '">Draft Thank-You</button>' +
+              '</div>'
+            : '<div class="sla-actions">' +
+                '<span class="tag tag-emerald">✓ Acknowledged</span>' +
+                '<button type="button" class="btn sm ghost" style="margin-left:auto;flex:0;" data-undo-ack="' + esc(g.id) + '">Reopen</button>' +
+              '</div>';
+
+          return (
+            '<div class="sla-card">' +
+              '<div class="sla-card-top">' +
+                '<div>' +
+                  '<div class="sla-gift-code">' + esc(g.giftNumber) + ' · ' + esc(String(g.receivedAt || '').slice(0, 10)) + '</div>' +
+                  '<div class="sla-donor-line">' +
+                    '<a class="donor-link" href="#/donor-detail/' + encodeURIComponent(targetDonorId) + '" data-donor-nav="' + esc(targetDonorId) + '">' + esc(targetDonorName) + '</a>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="sla-amount tabular">' + esc(fmtMoney(g.grossAmount, g.currencyCode)) + '</div>' +
+              '</div>' +
+              (tags.length ? '<div class="sla-tags">' + tags.join('') + '</div>' : '') +
+              '<div class="sla-note">' + esc(noteText) + '</div>' +
+              actionFooter +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('[data-donor-nav]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateRoute('donor-detail', a.getAttribute('data-donor-nav'));
+          });
+        });
+        listEl.querySelectorAll('[data-ack-gift]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            markGiftAcknowledged(btn.getAttribute('data-ack-gift'), 'ACKNOWLEDGED', btn);
+          });
+        });
+        listEl.querySelectorAll('[data-undo-ack]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            markGiftAcknowledged(btn.getAttribute('data-undo-ack'), 'UNACKNOWLEDGED', btn);
+          });
+        });
+        listEl.querySelectorAll('[data-draft-gift]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const g = state.gifts.find(function (x) { return x.id === btn.getAttribute('data-draft-gift'); });
+            if (g) openCopilotWithGiftThankYou(g);
+          });
+        });
+      }
+
+      async function markGiftAcknowledged(giftId, newStatus, btnEl) {
+        const gift = state.gifts.find(function (g) { return g.id === giftId; });
+        if (!gift) return;
+        const prevStatus = gift.acknowledgmentStatus;
+        const origText = btnEl ? btnEl.textContent : '';
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = 'Saving...';
+        }
+        try {
+          // Optimistic state update
+          gift.acknowledgmentStatus = newStatus;
+          if (state.liveHost && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('IndGiftTransaction', gift.id, {
+              acknowledgmentStatus: newStatus,
+              version: Number(gift.version || 1) + 1
+            });
+            clearSwrCache();
+          }
+          renderAll();
+          showToast(
+            newStatus === 'ACKNOWLEDGED'
+              ? gift.giftNumber + ' marked acknowledged — 48h SLA queue updated.'
+              : gift.giftNumber + ' reopened in 48h SLA queue.',
+            'success'
+          );
+        } catch (err) {
+          gift.acknowledgmentStatus = prevStatus;
+          renderAll();
+          showToast('Could not update acknowledgment status: ' + (err && err.message ? err.message : 'Try again'), 'warning');
+        } finally {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = origText;
+          }
+        }
+      }
+
+      function renderDeadlinesWatch(m) {
+        const list = document.getElementById('deadlineWatchList');
+        const items = [];
+
+        // Upcoming grants (<45 days)
+        state.grants.forEach(function (g) {
+          if (g.nextComplianceReportDue && g.nextComplianceReportDue <= '2027-01-31') {
+            items.push({
+              date: g.nextComplianceReportDue,
+              urgency: g.nextComplianceReportDue <= '2026-12-31' ? 'soon' : 'normal',
+              title: g.proposalCode + ' · Compliance Report',
+              sub: g.title + ' (' + g.leadOfficerName + ')',
+              route: 'grant-detail',
+              id: g.id
+            });
+          } else if (g.stage === 'SOLICITATION_SUBMITTED' && g.submissionDeadline && g.submissionDeadline <= '2026-12-31') {
+            items.push({
+              date: g.submissionDeadline,
+              urgency: 'soon',
+              title: g.proposalCode + ' · Submission Deadline',
+              sub: g.title + ' (' + fmtCompact(g.askAmount, g.currencyCode) + ' ask)',
+              route: 'grant-detail',
+              id: g.id
+            });
+          }
+        });
+
+        // Past-due pledges & sustainer churn
+        m.pastDuePledges.forEach(function (p) {
+          const d = donorById(p.donorId);
+          const isDunning = p.commitmentType === 'SUSTAINER_RECURRING';
+          items.push({
+            date: p.nextInstallmentDueDate || '2026-12-01',
+            urgency: 'urgent',
+            title: p.pledgeNumber + ' · ' + (isDunning ? 'Sustainer Card Dunning' : 'Past-Due Pledge'),
+            sub: formatDonorDisplay(d, false) + ' — ' + fmtMoney(p.remainingBalanceAmount, p.currencyCode) + ' remaining',
+            route: 'pledges-sustainers',
+            id: null
+          });
+        });
+
+        items.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+        document.getElementById('watchCountBadge').textContent = items.length + ' Alerts';
+
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        list.innerHTML = items.slice(0, 4).map(function (it) {
+          const parts = String(it.date).split('-');
+          const mo = months[Math.max(0, Number(parts[1] || 12) - 1)] || 'DEC';
+          const day = parts[2] || '15';
+          const href = it.id ? '#/' + it.route + '/' + encodeURIComponent(it.id) : '#/' + it.route;
+          return (
+            '<div class="deadline-item">' +
+              '<div class="deadline-date-box ' + it.urgency + '">' +
+                '<div class="deadline-mo">' + esc(mo) + '</div>' +
+                '<div class="deadline-day tabular">' + esc(day) + '</div>' +
+              '</div>' +
+              '<div class="deadline-body">' +
+                '<a class="deadline-title" href="' + href + '" data-watch-route="' + esc(it.route) + '" data-watch-id="' + esc(it.id || '') + '">' + esc(it.title) + '</a>' +
+                '<div class="deadline-sub">' + esc(it.sub) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        list.querySelectorAll('[data-watch-route]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            const r = a.getAttribute('data-watch-route');
+            const id = a.getAttribute('data-watch-id');
+            navigateRoute(r, id || undefined);
+          });
+        });
+      }
+
+      /* =========================================================================
+         6. INTERACTIVE TOOLTIPS
+         ========================================================================= */
+      function bindTooltips(rootEl) {
+        const tip = document.getElementById('svgTooltip');
+        if (!tip || !rootEl) return;
+        rootEl.querySelectorAll('[data-tip]').forEach(function (node) {
+          node.addEventListener('mouseenter', function (e) {
+            tip.textContent = node.getAttribute('data-tip');
+            tip.classList.add('visible');
+            positionTooltip(e);
+          });
+          node.addEventListener('mousemove', positionTooltip);
+          node.addEventListener('mouseleave', function () {
+            tip.classList.remove('visible');
+          });
+        });
+      }
+
+      function positionTooltip(e) {
+        const tip = document.getElementById('svgTooltip');
+        if (!tip) return;
+        tip.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + 'px';
+        tip.style.top = Math.max(12, e.clientY - 38) + 'px';
+      }
+
+      /* =========================================================================
+         7. GROUNDED AI COPILOT & STEWARDSHIP COMPOSER (NFP-013, NFP-024)
+         ========================================================================= */
+      function openOverlay(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOverlay(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function appendCopilotReply(userPrompt, answerHtml, citations) {
+        const thread = document.getElementById('copilotThread');
+        const uMsg = document.createElement('div');
+        uMsg.className = 'copilot-msg user';
+        uMsg.textContent = userPrompt;
+        thread.appendChild(uMsg);
+
+        const aMsg = document.createElement('div');
+        aMsg.className = 'copilot-msg assistant';
+        let citeHtml = '';
+        if (citations && citations.length) {
+          citeHtml = '<div class="copilot-citations">' + citations.map(function (c) {
+            const href = c.id ? '#/' + c.route + '/' + encodeURIComponent(c.id) : '#/' + c.route;
+            return '<a class="cite-link" href="' + href + '" data-cite-route="' + esc(c.route) + '" data-cite-id="' + esc(c.id || '') + '">' + esc(c.label) + ' →</a>';
+          }).join('') + '</div>';
+        }
+        aMsg.innerHTML = answerHtml + citeHtml;
+        thread.appendChild(aMsg);
+
+        aMsg.querySelectorAll('[data-cite-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeOverlay('copilotOverlay');
+            navigateRoute(link.getAttribute('data-cite-route'), link.getAttribute('data-cite-id') || undefined);
+          });
+        });
+
+        thread.parentElement.scrollTop = thread.parentElement.scrollHeight;
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'nonprofit-donor-and-fundraising-management',
+            route: 'dashboard',
+            prompt: userPrompt
+          });
+        }
+      }
+
+      function runCopilotQuery(queryText) {
+        const q = String(queryText || '').trim();
+        if (!q) return;
+        const lower = q.toLowerCase();
+        const m = computeMetrics();
+
+        if (lower.includes('lybunt') || lower.includes('recovery') || lower.includes('generosity') || lower.includes('call')) {
+          const lybuntList = state.donors.filter(function (d) { return d.retentionCohort === 'LYBUNT'; });
+          const lines = lybuntList.map(function (d) {
+            return '<li><strong>' + esc(formatDonorDisplay(d, true)) + '</strong> (' + esc(d.constituentCode) + ') — Generosity Score <strong>' + d.generosityScore + '</strong>, Lifetime Hard ' + esc(fmtMoney(d.lifetimeHardCreditAmt, d.currencyCode)) + ', Soft ' + esc(fmtMoney(d.lifetimeSoftCreditAmt, d.currencyCode)) + ' (Officer: ' + esc(d.assignedGiftOfficerName) + ').</li>';
+          }).join('');
+          const cites = lybuntList.map(function (d) {
+            return { label: d.constituentCode + ' · ' + formatDonorDisplay(d, true), route: 'donor-detail', id: d.id };
+          });
+          cites.push({ label: 'Filter LYBUNT in Donors', route: 'donors' });
+          appendCopilotReply(
+            q,
+            '<strong>Grounded LYBUNT Priority Report (' + lybuntList.length + ' constituents):</strong><ul style="margin:6px 0 0 18px;padding:0;">' + lines + '</ul><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Recommendation: Call Dr. Maya Lin first — she advised a $10,000 Fidelity Charitable DAF grant (GFT-2026-04181) and has a 94.5 generosity score.</p>',
+            cites
+          );
+          return;
+        }
+
+        if (lower.includes('fund') || lower.includes('asc 958') || lower.includes('restricted') || lower.includes('grant')) {
+          const grantDue = state.grants.find(function (g) { return g.proposalCode === 'GRT-2026-019'; }) || state.grants[0];
+          appendCopilotReply(
+            q,
+            '<strong>FASB ASC 958 Net Assets &amp; Grant Compliance Audit:</strong><ul style="margin:6px 0 0 18px;padding:0;">' +
+              '<li>Total Available Balance: <strong>' + esc(fmtMoney(m.totalAvailable, 'USD')) + '</strong> (' + m.restrictedPct.toFixed(1) + '% donor-restricted vs. ' + (100 - m.restrictedPct).toFixed(1) + '% unrestricted operating).</li>' +
+              '<li>Permanent Endowment: <strong>' + esc(fmtMoney(m.fundBuckets.PERMANENT_ENDOWMENT.amount, 'USD')) + '</strong> · Purpose-Restricted: <strong>' + esc(fmtMoney(m.fundBuckets.TEMPORARILY_PURPOSE_RESTRICTED.amount, 'USD')) + '</strong> · Time-Restricted: <strong>' + esc(fmtMoney(m.fundBuckets.TIME_RESTRICTED.amount, 'USD')) + '</strong>.</li>' +
+              '<li>Upcoming Compliance Report: <strong>' + esc(grantDue ? grantDue.proposalCode + ' (' + grantDue.title + ')' : 'GRT-2026-019') + '</strong> due <strong>' + esc(grantDue ? grantDue.nextComplianceReportDue : '2026-12-30') + '</strong>.</li>' +
+            '</ul>',
+            [
+              { label: 'Restricted Funds & GL', route: 'restricted-funds' },
+              grantDue ? { label: grantDue.proposalCode + ' Dossier', route: 'grant-detail', id: grantDue.id } : { label: 'Grants Kanban', route: 'major-gifts-grants' }
+            ]
+          );
+          return;
+        }
+
+        // Default comprehensive executive brief
+        const slaItems = m.unackGifts.map(function (g) {
+          const p = donorById(g.hardCreditDonorId);
+          return esc(g.giftNumber) + ' (' + esc(fmtMoney(g.grossAmount, g.currencyCode)) + ' · ' + esc(formatDonorDisplay(p, true)) + ')';
+        }).join(', ');
+        const cites = m.unackGifts.slice(0, 2).map(function (g) {
+          const sc = Array.isArray(g.softCreditsJson) && g.softCreditsJson[0];
+          const did = sc ? sc.donorId : g.hardCreditDonorId;
+          const d = donorById(did);
+          return { label: g.giftNumber + ' · ' + formatDonorDisplay(d, true), route: 'donor-detail', id: did };
+        });
+        cites.push({ label: 'Gift & DAF Ledger', route: 'gifts' });
+        cites.push({ label: 'Retention Analytics', route: 'stewardship-analytics' });
+
+        appendCopilotReply(
+          q,
+          '<strong>FY2026 Executive Stewardship Summary:</strong><ul style="margin:6px 0 0 18px;padding:0;">' +
+            '<li><strong>Donor Retention:</strong> ' + m.retentionPct.toFixed(1) + '% (' + m.retained + '/' + m.priorBase + ' retained; +' + (m.retentionPct - 55).toFixed(1) + 'pp ahead of the 55% sector loss floor).</li>' +
+            '<li><strong>&lt;48h SLA Queue:</strong> ' + (m.unackGifts.length ? m.unackGifts.length + ' gifts pending — ' + slaItems + '.' : 'All settled gifts acknowledged!') + '</li>' +
+            '<li><strong>LYBUNT / SYBUNT Recovery:</strong> ' + m.cohortCounts.LYBUNT + ' LYBUNT and ' + m.cohortCounts.SYBUNT + ' SYBUNT donors (' + esc(fmtMoney(m.recoveryHard, 'USD')) + ' historical hard credits).</li>' +
+          '</ul><p style="margin:8px 0 0;font-size:12px;color:var(--muted);">Privacy verified: anonymous donor identities remain masked across external views. Human approval required before sending emails.</p>',
+          cites
+        );
+      }
+
+      function openCopilotWithGiftThankYou(gift) {
+        openOverlay('copilotOverlay');
+        const payer = donorById(gift.hardCreditDonorId);
+        const sc = Array.isArray(gift.softCreditsJson) && gift.softCreditsJson[0] ? gift.softCreditsJson[0] : null;
+        const recipientName = sc ? sc.donorName : formatDonorDisplay(payer, false);
+        const recipientId = sc ? sc.donorId : gift.hardCreditDonorId;
+        const alloc = Array.isArray(gift.fundAllocationsJson) && gift.fundAllocationsJson[0] ? gift.fundAllocationsJson[0].fundName : 'Unrestricted General Operating Fund';
+
+        let disclosure = 'No goods or services were provided in exchange for this contribution.';
+        if (gift.tenderType === 'DAF_GRANT') {
+          disclosure = 'IRS Compliance Note: Non-tax-deductible Donor-Advised Fund acknowledgment. Legal gift received from ' + formatDonorDisplay(payer, false) + '; tax deduction was issued upon initial DAF contribution ($0.00 deductible here).';
+        } else if (Number(gift.fairMarketBenefitAmount || 0) > 0) {
+          disclosure = 'Quid-Pro-Quo Disclosure: Fair Market Value of benefits received is ' + fmtMoney(gift.fairMarketBenefitAmount, gift.currencyCode) + '. Net tax-deductible contribution is ' + fmtMoney(gift.taxDeductibleAmount, gift.currencyCode) + '.';
+        } else if (gift.tributeType && gift.tributeType !== 'NONE') {
+          disclosure = 'Tribute Notice (' + gift.tributeType.replace(/_/g, ' ') + ' ' + (gift.tributeHonoreeName || 'Honoree') + '): Next-of-kin notification card queued without disclosing gift amount.';
+        }
+
+        appendCopilotReply(
+          'Draft 48-hour acknowledgment for ' + gift.giftNumber + ' (' + recipientName + ')',
+          '<strong>Grounded Stewardship Draft (Human Review Required):</strong>' +
+          '<div style="margin-top:8px;padding:10px;background:#ffffff;border:1px solid var(--border);border-radius:8px;font-size:12.5px;">' +
+            'Dear ' + esc(recipientName) + ',<br/><br/>' +
+            'Thank you for your generous ' + esc(fmtMoney(gift.grossAmount, gift.currencyCode)) + ' gift (' + esc(gift.giftNumber) + ') supporting the <strong>' + esc(alloc) + '</strong> at Verdant Futures Foundation.<br/><br/>' +
+            '<em>' + esc(disclosure) + '</em>' +
+          '</div>',
+          [{ label: 'Open ' + recipientName + ' 360 Timeline', route: 'donor-detail', id: recipientId }]
+        );
+      }
+
+      function openCopilotWithDonorDraft(donor) {
+        openOverlay('copilotOverlay');
+        const displayName = formatDonorDisplay(donor, true);
+        appendCopilotReply(
+          'Draft recovery stewardship check-in for ' + displayName + ' (' + donor.constituentCode + ')',
+          '<strong>Grounded ' + esc(donor.retentionCohort) + ' Recovery Brief:</strong>' +
+          '<div style="margin-top:8px;padding:10px;background:#ffffff;border:1px solid var(--border);border-radius:8px;font-size:12.5px;">' +
+            'Dear ' + esc(displayName) + ',<br/><br/>' +
+            'As we close FY2026, we wanted to personally thank you for your ' + esc(fmtMoney(donor.lifetimeHardCreditAmt, donor.currencyCode)) + ' in lifetime direct giving' +
+            (Number(donor.lifetimeSoftCreditAmt || 0) > 0 ? ' and ' + esc(fmtMoney(donor.lifetimeSoftCreditAmt, donor.currencyCode)) + ' in advised/peer impact' : '') +
+            '. Your last direct gift was recorded on ' + esc(donor.latestGiftDate || 'prior fiscal year') + '. We would love to share how our Clean Water and Literacy programs expanded this year.' +
+          '</div>',
+          [{ label: 'Open Constituent 360', route: 'donor-detail', id: donor.id }]
+        );
+      }
+
+      /* =========================================================================
+         8. QUICK GIFT & PLEDGE DRAWER HANDLERS
+         ========================================================================= */
+      function populateFormSelects() {
+        const gfDonor = document.getElementById('gfDonor');
+        const gfSoft = document.getElementById('gfSoftDonor');
+        const gfFund = document.getElementById('gfFund');
+        const pfDonor = document.getElementById('pfDonor');
+        const pfFund = document.getElementById('pfFund');
+
+        const donorOpts = state.donors.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.displayName + ' (' + d.constituentCode + ')') + '</option>';
+        }).join('');
+        const fundOpts = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.fundCode + ' — ' + f.name) + '</option>';
+        }).join('');
+
+        if (gfDonor) gfDonor.innerHTML = donorOpts;
+        if (gfSoft) gfSoft.innerHTML = '<option value="">None</option>' + donorOpts;
+        if (gfFund) gfFund.innerHTML = fundOpts;
+        if (pfDonor) pfDonor.innerHTML = donorOpts;
+        if (pfFund) pfFund.innerHTML = fundOpts;
+
+        updateGiftCompliancePreview();
+        updatePledgeSchedulePreview();
+      }
+
+      function updateGiftCompliancePreview() {
+        const tender = document.getElementById('gfTender').value;
+        const gross = Math.max(0, Number(document.getElementById('gfAmount').value || 0));
+        const fmv = Math.max(0, Number(document.getElementById('gfFmv').value || 0));
+        const box = document.getElementById('gfComplianceBox');
+
+        if (tender === 'DAF_GRANT') {
+          box.className = 'compliance-box daf-warn';
+          box.innerHTML = '<strong>IRS DAF Guardrail Active:</strong> DAF grants set <strong>Tax-Deductible Amount = $0.00</strong> for individual advisor receipting. A <code>NON_DEDUCTIBLE_ACK</code> letter will be queued in the &lt;48h SLA rail.';
+        } else {
+          const ded = Math.max(0, gross - fmv);
+          box.className = 'compliance-box';
+          box.innerHTML = '<strong>IRS 501(c)(3) Decimal128 Math:</strong> Gross ' + esc(fmtMoney(gross, 'USD')) + ' − Quid-Pro-Quo FMV ' + esc(fmtMoney(fmv, 'USD')) + ' = <strong>' + esc(fmtMoney(ded, 'USD')) + ' Tax-Deductible</strong>. Queues into &lt;48h SLA rail.';
+        }
+      }
+
+      function updatePledgeSchedulePreview() {
+        const total = Math.max(0, Number(document.getElementById('pfAmount').value || 0));
+        const freq = document.getElementById('pfFreq').value;
+        const count = freq === 'MONTHLY' ? 12 : freq === 'QUARTERLY' ? 4 : 2;
+        const per = Math.floor((total / count) * 100) / 100;
+        const finalAmt = Number((total - per * (count - 1)).toFixed(2));
+        const box = document.getElementById('pfSchedulePreview');
+        box.innerHTML = '<strong>Live Installment Conservation:</strong> ' + count + ' ' + freq.toLowerCase() + ' installments (' + (count - 1) + ' × ' + esc(fmtMoney(per, 'USD')) + ' + final ' + esc(fmtMoney(finalAmt, 'USD')) + ') = <strong>' + esc(fmtMoney(total, 'USD')) + '</strong> exact match.';
+      }
+
+      function jumpToDonorsCohort(cohort) {
+        try {
+          sessionStorage.setItem('nfp_donors_cohort_filter', cohort);
+        } catch (_) {}
+        showToast('Opening Constituent Donors filtered to ' + cohort + '...', 'info');
+        navigateRoute('donors');
+      }
+
+      /* =========================================================================
+         9. EVENT BINDINGS
+         ========================================================================= */
+      function bindEvents() {
+        // Sidebar navigation links (host-safe)
+        document.querySelectorAll('[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const route = link.getAttribute('data-route');
+            if (!route || route === 'dashboard') {
+              e.preventDefault();
+              closeMobileSidebar();
+              return;
+            }
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              navigateRoute(route);
+            }
+            closeMobileSidebar();
+          });
+        });
+
+        // Mobile sidebar drawer
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        function closeMobileSidebar() {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        }
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', closeMobileSidebar);
+
+        // Quick-Action Buttons
+        document.getElementById('btnRecordGift').addEventListener('click', function () {
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({ route: 'gift-drawer', title: 'Record Gift / DAF / Stock', placement: 'right', width: '560px' });
+          } else {
+            openOverlay('giftModalOverlay');
+          }
+        });
+
+        document.getElementById('btnNewPledge').addEventListener('click', function () {
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({ route: 'pledge-drawer', title: 'Create Pledge Schedule', placement: 'right', width: '560px' });
+          } else {
+            openOverlay('pledgeModalOverlay');
+          }
+        });
+
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          openOverlay('copilotOverlay');
+        });
+        document.getElementById('btnInsightCopilot').addEventListener('click', function () {
+          openOverlay('copilotOverlay');
+          runCopilotQuery('Summarize our 2026 donor retention health, list the unacknowledged gifts approaching the 48-hour SLA, and recommend outreach priorities for our LYBUNT donors Dr. Maya Lin and Arthur Pendelton.');
+        });
+        document.getElementById('btnCloseCopilot').addEventListener('click', function () { closeOverlay('copilotOverlay'); });
+
+        document.querySelectorAll('[data-copilot-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            runCopilotQuery(btn.textContent.trim());
+          });
+        });
+
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('copilotInput');
+          if (!inp.value.trim()) return;
+          runCopilotQuery(inp.value.trim());
+          inp.value = '';
+        });
+
+        // LYBUNT / SYBUNT jump buttons & SLA focus
+        document.getElementById('btnJumpLybunt').addEventListener('click', function () { jumpToDonorsCohort('LYBUNT'); });
+        document.getElementById('btnJumpSybunt').addEventListener('click', function () { jumpToDonorsCohort('SYBUNT'); });
+        document.getElementById('btnFocusSla').addEventListener('click', function () {
+          document.getElementById('slaQueuePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        document.getElementById('btnResetCohortFocus').addEventListener('click', function () {
+          state.selectedCohort = null;
+          renderCohortGrid(computeMetrics());
+          renderRecoverySpotlight(computeMetrics());
+        });
+
+        // Net Assets View Switcher
+        document.querySelectorAll('[data-fund-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.fundViewMode = btn.getAttribute('data-fund-view');
+            document.querySelectorAll('[data-fund-view]').forEach(function (b) {
+              const active = b.getAttribute('data-fund-view') === state.fundViewMode;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.getElementById('fundViewComposition').style.display = state.fundViewMode === 'composition' ? 'grid' : 'none';
+            document.getElementById('fundViewBurn').style.display = state.fundViewMode === 'burn' ? 'grid' : 'none';
+          });
+        });
+
+        // SLA Tabs
+        document.querySelectorAll('[data-sla-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.slaTab = btn.getAttribute('data-sla-tab');
+            renderSlaQueue(computeMetrics());
+          });
+        });
+
+        // Workflow Cohort Sweep button
+        document.getElementById('btnRunCohortSweep').addEventListener('click', function () {
+          const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          document.getElementById('wfSweepTimestamp').textContent = 'Just now ' + ts;
+          showToast('donorRetentionCohortSweepWorkflow recalculated 12 constituent cohorts (77.8% retention).', 'success');
+        });
+
+        // Quick Gift Modal controls
+        document.getElementById('btnCloseGiftModal').addEventListener('click', function () { closeOverlay('giftModalOverlay'); });
+        document.getElementById('btnCancelGiftModal').addEventListener('click', function () { closeOverlay('giftModalOverlay'); });
+        ['gfTender', 'gfAmount', 'gfFmv'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateGiftCompliancePreview);
+          document.getElementById(id).addEventListener('change', updateGiftCompliancePreview);
+        });
+
+        document.getElementById('quickGiftForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const saveBtn = document.getElementById('btnSaveGift');
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving...';
+          try {
+            const donorId = document.getElementById('gfDonor').value;
+            const tender = document.getElementById('gfTender').value;
+            const gross = Math.max(1, Number(document.getElementById('gfAmount').value || 0));
+            const fmv = Math.max(0, Number(document.getElementById('gfFmv').value || 0));
+            const deductible = tender === 'DAF_GRANT' ? 0 : Math.max(0, gross - fmv);
+            const fundId = document.getElementById('gfFund').value;
+            const fund = fundById(fundId);
+            const softId = document.getElementById('gfSoftDonor').value;
+            const softDonor = softId ? donorById(softId) : null;
+            const tribType = document.getElementById('gfTributeType').value;
+            const tribName = document.getElementById('gfTributeName').value.trim();
+
+            const nextSeq = 4191 + state.gifts.length;
+            const newGift = {
+              id: 'gft-2026-0' + nextSeq,
+              giftNumber: 'GFT-2026-0' + nextSeq,
+              receivedAt: new Date().toISOString(),
+              tenderType: tender,
+              grossAmount: gross,
+              fairMarketBenefitAmount: fmv,
+              taxDeductibleAmount: deductible,
+              currencyCode: 'USD',
+              hardCreditDonorId: donorId,
+              fundAllocationsJson: [{ fundId: fundId, fundCode: fund ? fund.fundCode : 'FND-GEN-001', fundName: fund ? fund.name : 'Unrestricted General Operating Fund', amount: gross, percentage: 100 }],
+              softCreditsJson: softDonor ? [{ donorId: softDonor.id, donorName: softDonor.displayName, role: tender === 'DAF_GRANT' ? 'DAF_ADVISOR' : 'SPOUSE', amount: gross }] : [],
+              tributeType: tribType,
+              tributeHonoreeName: tribName,
+              isAnonymous: false,
+              acknowledgmentStatus: 'UNACKNOWLEDGED',
+              glPostingStatus: 'POSTED_TO_GL',
+              status: 'SETTLED',
+              version: 1
+            };
+
+            if (state.liveHost && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const created = await window.rapiderApi.create('IndGiftTransaction', newGift);
+              if (created && created.id) newGift.id = created.id;
+              clearSwrCache();
+            }
+            if (fund) {
+              fund.totalContributedAmt = Number(fund.totalContributedAmt || 0) + gross;
+              fund.availableRestrictedBalance = Number(fund.availableRestrictedBalance || 0) + gross;
+            }
+            state.gifts.unshift(newGift);
+            state.slaTab = 'pending';
+            renderAll();
+            closeOverlay('giftModalOverlay');
+            showToast(newGift.giftNumber + ' (' + fmtMoney(gross, 'USD') + ') recorded & queued in <48h SLA.', 'success');
+          } catch (err) {
+            showToast('Failed to record gift: ' + (err && err.message ? err.message : 'Check inputs'), 'warning');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save & Queue SLA';
+          }
+        });
+
+        // Quick Pledge Modal controls
+        document.getElementById('btnClosePledgeModal').addEventListener('click', function () { closeOverlay('pledgeModalOverlay'); });
+        document.getElementById('btnCancelPledgeModal').addEventListener('click', function () { closeOverlay('pledgeModalOverlay'); });
+        ['pfAmount', 'pfFreq'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updatePledgeSchedulePreview);
+          document.getElementById(id).addEventListener('change', updatePledgeSchedulePreview);
+        });
+
+        document.getElementById('quickPledgeForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const btn = document.getElementById('btnSavePledge');
+          btn.disabled = true;
+          btn.textContent = 'Creating...';
+          try {
+            const total = Math.max(50, Number(document.getElementById('pfAmount').value || 0));
+            const nextNum = 'PLG-2026-0' + String(state.pledges.length + 10);
+            const newPledge = {
+              id: 'plg-2026-' + Date.now(),
+              pledgeNumber: nextNum,
+              commitmentType: document.getElementById('pfType').value,
+              donorId: document.getElementById('pfDonor').value,
+              restrictedFundId: document.getElementById('pfFund').value,
+              totalPledgedAmount: total,
+              paidToDateAmount: 0,
+              writtenOffAmount: 0,
+              remainingBalanceAmount: total,
+              currencyCode: 'USD',
+              installmentFrequency: document.getElementById('pfFreq').value,
+              nextInstallmentDueDate: '2027-01-15',
+              status: 'ACTIVE'
+            };
+            if (state.liveHost && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const created = await window.rapiderApi.create('IndPledgeCommitment', newPledge);
+              if (created && created.id) newPledge.id = created.id;
+              clearSwrCache();
+            }
+            state.pledges.unshift(newPledge);
+            renderAll();
+            closeOverlay('pledgeModalOverlay');
+            showToast(nextNum + ' (' + fmtMoney(total, 'USD') + ') schedule created.', 'success');
+          } catch (err) {
+            showToast('Failed to create pledge: ' + (err && err.message ? err.message : 'Check inputs'), 'warning');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Create Pledge Schedule';
+          }
+        });
+
+        // Close overlays on backdrop click or Escape
+        ['copilotOverlay', 'giftModalOverlay', 'pledgeModalOverlay'].forEach(function (oid) {
+          document.getElementById(oid).addEventListener('click', function (e) {
+            if (e.target.id === oid) closeOverlay(oid);
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeOverlay('copilotOverlay');
+            closeOverlay('giftModalOverlay');
+            closeOverlay('pledgeModalOverlay');
+          }
+        });
+      }
+
+      // Initialize
+      bindEvents();
+      loadDashboardData();
+    })();
+  </script>
+</body>
+</html>
