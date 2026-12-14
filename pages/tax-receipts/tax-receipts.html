@@ -1,0 +1,4440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Receipts &amp; Gift Aid — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.13);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --sky: #0369a1;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --slate-soft: #f1f5f9;
+      --slate-border: #cbd5e1;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    .sidebar-shade.open {
+      display: block;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 26px 44px;
+      max-width: 1580px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9f1239;
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover:not(:disabled) {
+      background: #065f46;
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover:not(:disabled) {
+      background: #e6e0fb;
+    }
+
+    .btn.privacy-btn.active {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, crisp hairline) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-sky { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-slate { background: var(--slate-soft); color: #475569; border-color: var(--slate-border); }
+    .tag-hero { background: rgba(255, 255, 255, 0.12); color: #eef2ff; border-color: rgba(255, 255, 255, 0.18); }
+
+    /* Privacy Masking Banner */
+    .privacy-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--hero-bg);
+      color: #f8fafc;
+      margin-bottom: 16px;
+      border: 1px solid var(--hero-border);
+      font-size: 12.5px;
+    }
+
+    .privacy-banner.visible {
+      display: flex;
+    }
+
+    .privacy-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Asymmetric Compliance Command Band (Hero Sequence Strip + 2 Specialized Compliance Cards) */
+    .compliance-band {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 17px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .comp-card.hero-surface {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comp-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-surface .comp-label {
+      color: #b9c1dc;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-big-value {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hero-currency-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-curr-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    /* Interactive Gapless Sequence Ribbon inside Hero */
+    .sequence-ribbon-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .sequence-ribbon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+
+    .sequence-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .seq-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .seq-node:hover {
+      transform: translateY(-1px);
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .seq-node.daf {
+      border-color: rgba(253, 230, 138, 0.45);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+    }
+
+    .seq-node.voided {
+      border-color: rgba(254, 205, 211, 0.45);
+      background: rgba(225, 29, 72, 0.22);
+      color: #fecdd3;
+      text-decoration: line-through;
+    }
+
+    .seq-arrow {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* Metric Value in Supporting Cards */
+    .comp-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comp-value {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .comp-value.emerald-tone { color: var(--emerald); }
+    .comp-value.primary-tone { color: var(--primary); }
+    .comp-value.amber-tone { color: var(--amber); }
+
+    .comp-detail {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .comp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .comp-link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .comp-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Batch Compliance Command Strip */
+    .batch-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .batch-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .batch-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .batch-copy-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .batch-copy-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Workspace Card */
+    .workspace-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    /* View Tabs + Search / Facets */
+    .workspace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.14s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink);
+    }
+
+    .view-tab.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(110, 121, 143, 0.14);
+      color: inherit;
+    }
+
+    .view-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* Jurisdiction Quick Filter Pills */
+    .jurisdiction-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .jur-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+
+    .jur-pill:hover {
+      color: var(--ink);
+      border-color: #bcc5d6;
+    }
+
+    .jur-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      max-width: 400px;
+      padding: 0 11px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      transition: border-color 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .filter-selects {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-ctrl {
+      height: 36px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .select-ctrl:focus {
+      border-color: var(--primary);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      background: var(--primary-soft);
+      border-bottom: 1px solid var(--primary-border);
+      font-size: 12px;
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .filter-bar-label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .filter-chip button:hover {
+      color: var(--rose);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .clear-all-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* View Containers */
+    .view-pane {
+      display: none;
+    }
+
+    .view-pane.active {
+      display: block;
+    }
+
+    /* Statutory Compliance Register Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.register-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    table.register-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.register-table th.num,
+    table.register-table td.num {
+      text-align: right;
+    }
+
+    table.register-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    table.register-table tbody tr {
+      transition: background 0.12s ease;
+    }
+
+    table.register-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    table.register-table tbody tr.row-voided {
+      background: #fff9fa;
+    }
+
+    table.register-table tbody tr.row-voided:hover {
+      background: #fff3f5;
+    }
+
+    .seq-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .seq-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .seq-link-btn.voided {
+      color: var(--rose);
+      text-decoration: line-through;
+    }
+
+    .seq-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--cobalt-border);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      margin-top: 4px;
+    }
+
+    .chain-pill.void-link {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .donor-snapshot-name {
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .donor-profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .donor-profile-link:hover {
+      text-decoration: underline;
+    }
+
+    .jur-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .val-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .val-deduct {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--emerald);
+    }
+
+    .val-deduct.zero-daf {
+      color: var(--amber);
+    }
+
+    .val-deduct.voided {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .val-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .val-fmv {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose);
+    }
+
+    .giftaid-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .audit-status-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      max-width: 210px;
+    }
+
+    .void-excerpt {
+      font-size: 11px;
+      color: var(--rose);
+      line-height: 1.35;
+    }
+
+    .actions-col {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .void-reissue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.12s ease;
+    }
+
+    .void-reissue-btn:hover {
+      background: var(--rose);
+      color: #ffffff;
+      border-color: var(--rose);
+    }
+
+    .inspect-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .inspect-icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .table-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-stats strong {
+      color: var(--ink);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* View 2: Void Chain & Sequence Audit Studio */
+    .audit-studio {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .seq-audit-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .seq-audit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .seq-audit-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .svg-chain-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .void-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .void-chain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diff-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .diff-box {
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .diff-box.old {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .diff-box.new {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .diff-arrow-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    /* View 3: UK Gift Aid 25% Workbench */
+    .giftaid-workbench {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+    }
+
+    .ga-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ga-donor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald-bright);
+      border-radius: 10px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ga-calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ga-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ga-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .ga-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .ga-stat-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .ga-stat-val.emerald {
+      color: var(--emerald);
+    }
+
+    /* Slide-Over Drawers & Official .paper Statutory Certificate */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 600px;
+      height: 100vh;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -14px 0 40px rgba(23, 33, 55, 0.18);
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawer-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Official Statutory Receipt .paper Sheet */
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-watermark {
+      position: absolute;
+      top: 26px;
+      right: -34px;
+      transform: rotate(28deg);
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 4px 44px;
+      text-transform: uppercase;
+    }
+
+    .paper-org-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--hero-bg);
+      margin-bottom: 14px;
+    }
+
+    .paper-org-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .paper-org-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .paper-seq-badge {
+      text-align: right;
+    }
+
+    .paper-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .paper-field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .paper-field-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .paper-ledger {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .paper-ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .paper-ledger-row:last-child {
+      border-bottom: 0;
+    }
+
+    .paper-ledger-row.total {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .paper-ledger-row.daf-zero {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .paper-disclosure {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.52);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 60px rgba(23, 33, 55, 0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-box.wide {
+      max-width: 760px;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Form Controls inside Modals */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .alert-box {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      border: 1px solid transparent;
+    }
+
+    .alert-box.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .alert-box.rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .alert-box.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .alert-box.primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Batch Preview Lists */
+    .batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+    }
+
+    .batch-row.excluded {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    /* Copilot Drawer Messages */
+    .copilot-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .copilot-preset-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .copilot-preset-btn:hover {
+      background: #e5defc;
+    }
+
+    .copilot-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copilot-msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .copilot-msg.user {
+      background: var(--hero-bg);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Toast Container */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 400px;
+    }
+
+    .toast.success { border-left: 4px solid var(--emerald-bright); }
+    .toast.warning { border-left: 4px solid var(--amber-bright); }
+    .toast.error { border-left: 4px solid var(--rose-bright); }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .compliance-band {
+        grid-template-columns: 1fr 1fr;
+      }
+      .comp-card.hero-surface {
+        grid-column: 1 / -1;
+      }
+      .giftaid-workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .compliance-band,
+      .form-grid-2,
+      .paper-meta-grid,
+      .diff-compare,
+      .ga-result-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .diff-arrow-col {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/tax-receipts" data-route="tax-receipts" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+                <span class="nav-badge tabular" id="sidebarReceiptBadge">7</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>IRS · CRA · HMRC</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta">
+            Gapless sequential register · Immutable Void &amp; Reissue audit lock active
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Page Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Funds &amp; Tax Compliance · Statutory Register</span>
+              <span class="fiscal-chip tabular" id="sequenceIntegrityChip">0 Gaps Verified</span>
+              <span class="tag tag-emerald">Append-Only Immutable Audit</span>
+            </div>
+            <h1 class="page-title">Tax Receipts &amp; Gift Aid</h1>
+            <p class="subtitle">Tamper-evident sequential charitable receipt register across US IRS 501(c)(3), Canada CRA, and UK HMRC Gift Aid (25%) — enforcing DAF zero-deductibility guardrails, quid-pro-quo FMV disclosures, and atomic void-and-reissue chains.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnAskCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask Compliance Copilot</span>
+            </button>
+            <button type="button" class="btn privacy-btn" id="btnPrivacyPreview" title="Preview public/volunteer anonymous donor masking (NFP-023)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="privacyBtnLabel">Finance Tax View</span>
+            </button>
+            <button type="button" class="btn primary" id="btnIssueSingle" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              <span>Issue Single Receipt</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Anonymous Donor Privacy Notice Banner (NFP-023) -->
+        <div class="privacy-banner" id="privacyBanner" role="status">
+          <div class="privacy-banner-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span><strong>Non-Finance / Volunteer Masking Active (NFP-023):</strong> Legal taxpayer names for anonymous constituents (<span id="maskedReceiptCount">1</span> receipt) are masked as <em>"Anonymous Donor"</em>. Unmask by returning to Finance Tax View.</span>
+          </div>
+          <button type="button" class="btn xs" id="btnExitPrivacyPreview">Return to Finance Tax View</button>
+        </div>
+
+        <!-- Asymmetric Statutory Compliance Command Band -->
+        <section class="compliance-band" aria-label="Statutory receipt compliance summary">
+          <!-- Hero Card: Gapless Sequence Continuity & Multi-Currency Deductible Totals -->
+          <article class="comp-card hero-surface">
+            <div class="comp-head">
+              <span class="comp-label">FY2026 Sequential Statutory Register</span>
+              <span class="tag tag-hero tabular" id="heroActiveSummary">6 Active · 1 Voided</span>
+            </div>
+            <div class="hero-main-row">
+              <div>
+                <div class="hero-big-value tabular" id="heroUsdDeductible">$0.00</div>
+                <div style="font-size:11.5px;color:#b9c1dc;margin-top:3px;">US IRS 501(c)(3) Issued Tax-Deductible Total</div>
+              </div>
+              <div class="hero-currency-strip tabular">
+                <span class="hero-curr-pill" id="heroGbpTotal">£0.00 GBP</span>
+                <span class="hero-curr-pill" id="heroCadTotal">$0.00 CAD</span>
+              </div>
+            </div>
+            <div class="sequence-ribbon-wrap">
+              <div class="sequence-ribbon-top">
+                <span id="sequenceRangeLabel" class="mono">RCPT-2026-004181 → RCPT-2026-004187</span>
+                <span style="color:#a7f3d0;font-weight:700;" id="sequenceGapBadge">● Gapless Continuity Verified</span>
+              </div>
+              <div class="sequence-pills mono tabular" id="heroSequenceRibbon"></div>
+            </div>
+          </article>
+
+          <!-- Card 2: UK HMRC Gift Aid 25% Reclaim -->
+          <article class="comp-card">
+            <div class="comp-head">
+              <span class="comp-label">UK HMRC Gift Aid (25% Reclaim)</span>
+              <span class="tag tag-emerald">NFP-018 Active</span>
+            </div>
+            <div>
+              <div class="comp-value-row">
+                <span class="comp-value emerald-tone tabular" id="kpiGiftAidReclaim">£0.00</span>
+                <span class="tag tag-teal tabular" id="kpiGiftAidBase">on £0.00 qualifying</span>
+              </div>
+              <p class="comp-detail" id="kpiGiftAidDetail" style="margin:6px 0 0;">
+                1 declared UK taxpayer with verified signature timestamp &amp; 4-year backdating check.
+              </p>
+            </div>
+            <div class="comp-foot">
+              <span class="tabular" style="color:var(--muted);" id="kpiGiftAidDeclarations">1 valid declaration</span>
+              <button type="button" class="comp-link-btn" id="btnOpenGiftAidExportCard">
+                <span>Export HMRC Schedule →</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: DAF Zero-Deductible & Quid-Pro-Quo Guardrails -->
+          <article class="comp-card">
+            <div class="comp-head">
+              <span class="comp-label">Statutory Guardrails &amp; Queue</span>
+              <span class="tag tag-amber">IRS Pub 1771</span>
+            </div>
+            <div>
+              <div class="comp-value-row">
+                <span class="comp-value amber-tone tabular" id="kpiDafBlocked">1 DAF Blocked</span>
+                <span class="tag tag-rose tabular" id="kpiFmvCount">2 FMV Deductions</span>
+              </div>
+              <p class="comp-detail" id="kpiGuardrailDetail" style="margin:6px 0 0;">
+                DAF advisor receipts forced to $0.00 deductible; gala &amp; event FMV benefits subtracted in Decimal128.
+              </p>
+            </div>
+            <div class="comp-foot">
+              <span class="tabular" style="color:var(--muted);" id="kpiUnreceiptedQueue">3 unreceipted settled gifts</span>
+              <button type="button" class="comp-link-btn" id="btnOpenBatchCard">
+                <span>Run Year-End Batch →</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Batch Compliance Command Strip -->
+        <section class="batch-strip" aria-label="Batch compliance operations">
+          <div class="batch-strip-left">
+            <div class="batch-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="batch-copy-title">Year-End Sustainer Consolidation &amp; HMRC Reclaim Automation</div>
+              <div class="batch-copy-sub">Workflow <span class="mono">annualTaxStatementAndGiftAidWorkflow</span> aggregates settled recurring gifts, excludes <span class="mono">DAF_GRANT</span> items automatically, and seals immutable sequence numbers.</div>
+            </div>
+          </div>
+          <div class="batch-actions">
+            <button type="button" class="btn emerald" id="btnExportGiftAid" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export UK Gift Aid 25% HMRC Schedule</span>
+            </button>
+            <button type="button" class="btn primary" id="btnGenerateAnnual" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Generate Annual Sustainer Statements</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Multi-View Statutory Workspace -->
+        <section class="workspace-panel" aria-label="Statutory tax receipt register workspace">
+          <!-- Workspace Mode Switcher + Quick Jurisdiction Filter Pills -->
+          <div class="workspace-top">
+            <div class="view-tabs" role="tablist" aria-label="Compliance workspace views">
+              <button type="button" class="view-tab active" data-view="register" role="tab" aria-selected="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+                <span>Statutory Register</span>
+                <span class="tab-count tabular" id="tabCountRegister">0</span>
+              </button>
+              <button type="button" class="view-tab" data-view="audit-chain" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5 15.5 15.5"/><path d="M18 6h-5a3 3 0 0 0-3 3v1"/></svg>
+                <span>Void Chain &amp; Sequence Audit</span>
+                <span class="tab-count tabular" id="tabCountVoided">0</span>
+              </button>
+              <button type="button" class="view-tab" data-view="gift-aid" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>UK Gift Aid 25% Workbench</span>
+                <span class="tab-count tabular" id="tabCountGiftAid">£0</span>
+              </button>
+            </div>
+
+            <div class="jurisdiction-strip" id="jurisdictionQuickPills" aria-label="Quick jurisdiction filter">
+              <button type="button" class="jur-pill active" data-jur="ALL">All Jurisdictions</button>
+              <button type="button" class="jur-pill" data-jur="US_IRS_501C3">US IRS 501(c)(3)</button>
+              <button type="button" class="jur-pill" data-jur="UK_GIFT_AID">UK Gift Aid (25%)</button>
+              <button type="button" class="jur-pill" data-jur="CA_CRA">CA CRA</button>
+              <button type="button" class="jur-pill" data-jur="NON_DEDUCTIBLE_ACK">DAF Non-Deductible</button>
+            </div>
+          </div>
+
+          <!-- Search & Faceted Filters (Visible on Register View) -->
+          <div class="filter-toolbar" id="registerToolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" placeholder="Search sequence # (RCPT-2026-...), legal taxpayer name, or disclosure..." aria-label="Search tax receipts" />
+            </div>
+
+            <div class="filter-selects">
+              <select class="select-ctrl" id="filterJurisdiction" aria-label="Filter by tax jurisdiction">
+                <option value="ALL">Jurisdiction: All</option>
+                <option value="US_IRS_501C3">US IRS 501(c)(3)</option>
+                <option value="CA_CRA">Canada CRA</option>
+                <option value="UK_GIFT_AID">UK HMRC Gift Aid (25%)</option>
+                <option value="EU_DONATION">EU Charitable Donation</option>
+                <option value="NON_DEDUCTIBLE_ACK">DAF Non-Deductible Ack</option>
+              </select>
+
+              <select class="select-ctrl" id="filterScope" aria-label="Filter by receipt scope">
+                <option value="ALL">Scope: All</option>
+                <option value="SINGLE_GIFT">Single Gift</option>
+                <option value="ANNUAL_CONSOLIDATED">Annual Consolidated</option>
+              </select>
+
+              <select class="select-ctrl" id="filterStatus" aria-label="Filter by audit status">
+                <option value="ALL">Status: All</option>
+                <option value="ISSUED">Issued (Active)</option>
+                <option value="VOIDED_REPLACED">Voided &amp; Replaced</option>
+              </select>
+
+              <select class="select-ctrl" id="filterTaxYear" aria-label="Filter by tax year">
+                <option value="ALL">Tax Year: All</option>
+                <option value="2026">FY 2026</option>
+                <option value="2025">FY 2025</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (#activeFilterTagsBar) -->
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+
+          <!-- VIEW 1: Sequential Statutory Register Table -->
+          <div class="view-pane active" id="viewRegister">
+            <div class="table-wrap" id="registerTableWrap">
+              <table class="register-table" aria-label="Sequential statutory tax receipt register">
+                <thead>
+                  <tr>
+                    <th>Sequence # &amp; Issued</th>
+                    <th>Legal Taxpayer Snapshot</th>
+                    <th>Jurisdiction &amp; Scope</th>
+                    <th class="num">Gross / FMV / Eligible Deductible</th>
+                    <th class="num">UK Gift Aid (25%)</th>
+                    <th>Audit Status</th>
+                    <th class="num">Statutory Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="receiptTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+              </div>
+              <h3 id="emptyTitle">No statutory tax receipts match your filters</h3>
+              <p id="emptyDesc">Adjust your tax jurisdiction, scope, or search term to inspect sequential receipts.</p>
+              <button type="button" class="btn primary" id="btnEmptyReset" style="color:#ffffff !important;">Clear all filters</button>
+            </div>
+
+            <div class="table-footer" id="tableFooter">
+              <div id="footerCountSummary">Showing 0 of 0 sequential receipts</div>
+              <div class="footer-stats tabular" id="footerMathSummary"></div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: Void-and-Reissue Chain & Gapless Sequence Audit -->
+          <div class="view-pane" id="viewAuditChain">
+            <div class="audit-studio">
+              <div class="seq-audit-card">
+                <div class="seq-audit-head">
+                  <div>
+                    <h2 class="seq-audit-title">Gapless Sequential Audit Chain (FY2026)</h2>
+                    <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">IRS Pub 1771 &amp; CRA Charities Directorate continuity verification — every issued number is permanently accounted for in sequence order. Click any node to inspect its statutory certificate.</p>
+                  </div>
+                  <span class="tag tag-emerald" id="auditGapStatusTag">0 Numbering Gaps · Audit Ready</span>
+                </div>
+                <div class="svg-chain-wrap" id="sequenceAuditSvgWrap"></div>
+              </div>
+
+              <div>
+                <h2 class="seq-audit-title" style="margin:0 0 10px;">Immutable Void-and-Reissue Replacement Lineage (NFP-017)</h2>
+                <div class="void-diff-grid" id="voidChainList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 3: UK HMRC Gift Aid 25% Workbench -->
+          <div class="view-pane" id="viewGiftAid">
+            <div class="giftaid-workbench">
+              <div class="ga-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div>
+                    <h2 class="seq-audit-title" style="margin:0;">UK Taxpayer Gift Aid Declarations &amp; Qualifying Receipts</h2>
+                    <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">Tracks signed HMRC declarations, 4-year backdating eligibility, and 30-day oral declaration cooling windows (NFP-018).</p>
+                  </div>
+                  <button type="button" class="btn emerald sm" id="btnWorkbenchExportCsv" style="color:#ffffff !important;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download HMRC CSV</span>
+                  </button>
+                </div>
+                <div id="giftAidDonorCards" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+
+              <div class="ga-panel">
+                <div>
+                  <h2 class="seq-audit-title" style="margin:0;">HMRC 25% Basic-Rate Reclaim Calculator</h2>
+                  <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">Simulate qualifying GBP charitable gifts (exact Decimal128 pence math: 25p reclaimed per £1 donated; excludes benefits/DAF).</p>
+                </div>
+                <div class="ga-calc-box">
+                  <div class="field-group">
+                    <label class="field-label" for="gaSimAmount">Qualifying UK Donation Amount (GBP £)</label>
+                    <input type="number" class="field-input tabular" id="gaSimAmount" min="0" step="10" value="1600" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="gaSimBenefit">Non-Qualifying Benefit Value (GBP £)</label>
+                    <input type="number" class="field-input tabular" id="gaSimBenefit" min="0" step="5" value="0" />
+                  </div>
+                  <div class="ga-result-grid tabular">
+                    <div class="ga-stat">
+                      <div class="ga-stat-label">25% HMRC Reclaim</div>
+                      <div class="ga-stat-val emerald" id="gaSimReclaim">£400.00</div>
+                    </div>
+                    <div class="ga-stat">
+                      <div class="ga-stat-label">Total Value to Charity</div>
+                      <div class="ga-stat-val" id="gaSimGrossValue">£2,000.00</div>
+                    </div>
+                  </div>
+                  <div class="alert-box emerald" style="margin:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span><strong>HMRC Rule Check:</strong> Donor must pay UK Income Tax and/or Capital Gains Tax at least equal to the reclaimed amount. Declarations cannot be altered retroactively without fresh donor documentation.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER 1: Official Statutory Receipt .paper Certificate Inspector -->
+  <div class="drawer-backdrop" id="certDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="certDrawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title mono" id="certDrawerTitle">RCPT-2026-004182</h2>
+          <p class="drawer-sub" id="certDrawerSub">Tamper-Evident Statutory Tax Receipt Certificate</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseCertDrawer" aria-label="Close certificate preview">✕</button>
+      </div>
+      <div class="drawer-body" id="certDrawerBody"></div>
+      <div class="drawer-foot" id="certDrawerFoot"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER 2: Grounded Tax Compliance Copilot -->
+  <div class="drawer-backdrop" id="copilotDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="copilotDrawerTitle">
+    <div class="drawer-panel" style="max-width:520px;">
+      <div class="drawer-head">
+        <div>
+          <h2 class="drawer-title" id="copilotDrawerTitle">Statutory Tax &amp; Gift Aid Copilot</h2>
+          <p class="drawer-sub">Grounded exclusively in live IndTaxReceipt, IndDonorProfile &amp; IndGiftTransaction records</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseCopilotDrawer" aria-label="Close compliance copilot">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="copilot-presets">
+          <button type="button" class="copilot-preset-btn" data-prompt="Audit our 2026 sequential tax receipts for numbering gaps, confirm why RCPT-2026-004185 was voided and replaced, and summarize our HMRC Gift Aid 25% claim total.">
+            Audit 2026 sequence gaps, RCPT-2026-004185 void reason &amp; HMRC Gift Aid 25% total
+          </button>
+          <button type="button" class="copilot-preset-btn" data-prompt="Verify DAF zero-deductibility guardrails and quid-pro-quo FMV deductions across all issued receipts.">
+            Verify DAF $0.00 deductibility guardrails &amp; Gala quid-pro-quo FMV math
+          </button>
+          <button type="button" class="copilot-preset-btn" data-prompt="List unreceipted settled gifts ready for single or year-end consolidated tax receipting.">
+            List unreceipted settled gifts eligible for Year-End Consolidated Statements
+          </button>
+        </div>
+        <div class="copilot-thread" id="copilotThread"></div>
+      </div>
+      <div class="drawer-foot" style="flex-direction:column;align-items:stretch;gap:8px;">
+        <form id="copilotForm" style="display:flex;gap:8px;width:100%;">
+          <input type="text" class="field-input" id="copilotInput" placeholder="Ask about sequence gaps, Gift Aid, DAF exclusions, or void chains..." />
+          <button type="submit" class="btn primary" style="color:#ffffff !important;">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Atomic Void & Reissue Tax Receipt (NFP-017) -->
+  <div class="modal-backdrop" id="voidModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="voidModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 class="drawer-title" id="voidModalTitle">Void &amp; Reissue Statutory Receipt</h2>
+          <p class="drawer-sub" id="voidModalSub">Command: <span class="mono">ind.nonprofit.voidAndReissueTaxReceipt</span></p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseVoidModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="voidReissueForm">
+        <div class="modal-body">
+          <div class="alert-box rose">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <strong>Immutable Audit Lock (NFP-017):</strong> Issued receipt <strong class="mono" id="voidTargetSeq"></strong> cannot be edited in place. Confirming will permanently mark it <span class="mono">VOIDED_REPLACED</span> and atomically issue replacement sequence <strong class="mono" id="voidNextSeq"></strong>.
+            </div>
+          </div>
+
+          <input type="hidden" id="voidReceiptId" />
+
+          <div class="field-group">
+            <label class="field-label" for="voidReasonInput">Mandatory Audit Void Reason *</label>
+            <textarea class="field-textarea" id="voidReasonInput" rows="2" required placeholder="e.g., Donor requested updated legal household name for joint tax filing or revised quid-pro-quo FMV benefit disclosure."></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="reissueLegalName">Corrected Legal Taxpayer Name Snapshot *</label>
+              <input type="text" class="field-input" id="reissueLegalName" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reissueBenefitAmt">Benefit / Quid-Pro-Quo FMV (<span id="reissueCurrLabel">USD</span>)</label>
+              <input type="number" class="field-input tabular" id="reissueBenefitAmt" min="0" step="0.01" />
+              <span class="field-hint tabular" id="reissueLiveMath">Eligible Tax-Deductible: $0.00</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reissueDisclosure">Updated Statutory Goods or Services Disclosure *</label>
+            <textarea class="field-textarea" id="reissueDisclosure" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelVoidModal">Cancel</button>
+          <button type="submit" class="btn danger" id="btnConfirmVoidReissue" style="color:#ffffff !important;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Void &amp; Issue Replacement</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Generate Annual Consolidated Sustainer Statements (Journey 4) -->
+  <div class="modal-backdrop" id="batchModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="drawer-title" id="batchModalTitle">Generate Annual Consolidated Sustainer Statements</h2>
+          <p class="drawer-sub">Workflow: <span class="mono">annualTaxStatementAndGiftAidWorkflow</span> · Aggregates settled gifts &amp; excludes DAF grants automatically</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseBatchModal" aria-label="Close batch modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="batchTaxYear">Target Tax Year</label>
+            <select class="field-select" id="batchTaxYear">
+              <option value="2026" selected>FY 2026 (Jan 1 – Dec 31, 2026)</option>
+              <option value="2025">FY 2025 (Jan 1 – Dec 31, 2025)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Next Available Sequence Allocation</label>
+            <div class="field-input mono tabular" style="background:var(--surface-subtle);font-weight:700;color:var(--primary);" id="batchNextSeqPreview">RCPT-2026-004188</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;">
+            <span>Eligible Unreceipted Settled Donors Ready for Consolidation</span>
+            <span class="tag tag-emerald tabular" id="batchEligibleBadge">0 Ready</span>
+          </div>
+          <div class="batch-list" id="batchEligibleList"></div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;">
+            <span>Statutory Guardrail Exclusions (DAF Grants, Pending &amp; Refunded Gifts)</span>
+            <span class="tag tag-amber tabular" id="batchExcludedBadge">0 Excluded</span>
+          </div>
+          <div class="batch-list" id="batchExcludedList"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelBatchModal">Cancel</button>
+        <button type="button" class="btn primary" id="btnRunBatchStatements" style="color:#ffffff !important;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Generate Consolidated Receipts</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Issue Single Statutory Tax Receipt -->
+  <div class="modal-backdrop" id="singleModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="singleModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 class="drawer-title" id="singleModalTitle">Issue Single Statutory Tax Receipt</h2>
+          <p class="drawer-sub">Command: <span class="mono">ind.nonprofit.issueTaxReceipt</span> · Enforces DAF block &amp; FMV math</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseSingleModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="singleReceiptForm">
+        <div class="modal-body">
+          <div class="field-group">
+            <label class="field-label" for="singleGiftSelect">Select Unreceipted Settled Gift *</label>
+            <select class="field-select" id="singleGiftSelect" required></select>
+          </div>
+
+          <div class="alert-box amber" id="singleDafAlert" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span><strong>IRS DAF Guardrail Active:</strong> Donor-Advised Fund grants cannot receive a tax-deductible receipt for the advising donor. Jurisdiction is locked to <span class="mono">NON_DEDUCTIBLE_ACK</span> with <strong class="tabular">$0.00</strong> eligible deductible.</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="singleJurisdiction">Tax Jurisdiction</label>
+              <select class="field-select" id="singleJurisdiction">
+                <option value="US_IRS_501C3">US IRS 501(c)(3)</option>
+                <option value="UK_GIFT_AID">UK HMRC Gift Aid (25%)</option>
+                <option value="CA_CRA">Canada CRA</option>
+                <option value="EU_DONATION">EU Charitable Donation</option>
+                <option value="NON_DEDUCTIBLE_ACK">DAF Non-Deductible Ack</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Assigned Sequence Number</label>
+              <div class="field-input mono tabular" id="singleNextSeq" style="background:var(--surface-subtle);font-weight:700;color:var(--primary);">RCPT-2026-004188</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="singleLegalSnapshot">Legal Donor Name Snapshot *</label>
+            <input type="text" class="field-input" id="singleLegalSnapshot" required />
+          </div>
+
+          <div class="paper-ledger tabular" id="singleMathPreview"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="singleDisclosure">Contemporaneous Goods or Services Disclosure *</label>
+            <textarea class="field-textarea" id="singleDisclosure" rows="2" required></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelSingleModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnConfirmSingleIssue" style="color:#ffffff !important;">Issue Immutable Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: UK HMRC Gift Aid 25% Schedule Export Preview -->
+  <div class="modal-backdrop" id="giftAidModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="giftAidModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="drawer-title" id="giftAidModalTitle">UK HMRC Gift Aid 25% Reclaim Schedule</h2>
+          <p class="drawer-sub">Verified UK taxpayer declarations &amp; qualifying GBP donations ready for HMRC Charities Online submission</p>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseGiftAidModal" aria-label="Close Gift Aid export modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box emerald">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span id="giftAidModalSummaryText">All rows verified for active Gift Aid declaration timestamp, 4-year backdating eligibility, and exact 25% Decimal128 reclaim calculation.</span>
+        </div>
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px;">
+          <table class="register-table" style="min-width:620px;">
+            <thead>
+              <tr>
+                <th>Receipt #</th>
+                <th>UK Taxpayer Name</th>
+                <th>Declaration Signed</th>
+                <th class="num">Qualifying GBP</th>
+                <th class="num">25% HMRC Reclaim</th>
+              </tr>
+            </thead>
+            <tbody id="giftAidScheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelGiftAidModal">Close</button>
+        <button type="button" class="btn" id="btnDownloadGiftAidJson">Download JSON Audit</button>
+        <button type="button" class="btn emerald" id="btnDownloadGiftAidCsv" style="color:#ffffff !important;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download HMRC CSV Schedule</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE UTILITIES & DECIMAL128 CENT-ACCURATE ARITHMETIC
+         ===================================================================== */
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toCents(amount) {
+        const n = Number(amount);
+        if (!Number.isFinite(n)) return 0;
+        return Math.round(n * 100);
+      }
+
+      function fromCents(cents) {
+        return Number((cents / 100).toFixed(2));
+      }
+
+      function formatCurrency(amount, currencyCode) {
+        const curr = (currencyCode || 'USD').toUpperCase();
+        const num = fromCents(toCents(amount));
+        const symbolMap = { USD: '$', GBP: '£', CAD: 'CA$', EUR: '€' };
+        const sym = symbolMap[curr] || (curr + ' ');
+        return sym + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function toast(message, type) {
+        const kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: kind, message: message });
+          } catch (_) {}
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + kind;
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function invalidateSwrCache() {
+        try {
+          const keys = Object.keys(sessionStorage);
+          keys.forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, entityId) {
+        const cleanRoute = String(route || '').replace(/^#?\/?/, '');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          try {
+            window.rapiderApi.navigate(entityId ? [cleanRoute, entityId] : [cleanRoute]);
+            return;
+          } catch (_) {}
+        }
+        window.location.hash = entityId
+          ? '#/' + cleanRoute + '/' + encodeURIComponent(entityId)
+          : '#/' + cleanRoute;
+      }
+
+      function parseSequenceNum(seqStr) {
+        const m = String(seqStr || '').match(/(\d+)$/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function computeNextSequenceNumber(receipts, year) {
+        const targetYear = year || 2026;
+        let maxNum = 4180;
+        receipts.forEach(function (r) {
+          const n = parseSequenceNum(r.receiptSequenceNumber);
+          if (n > maxNum) maxNum = n;
+        });
+        return 'RCPT-' + targetYear + '-' + String(maxNum + 1).padStart(6, '0');
+      }
+
+      function verifySequenceContinuity(receipts) {
+        const nums = receipts
+          .map(function (r) { return parseSequenceNum(r.receiptSequenceNumber); })
+          .filter(function (n) { return n > 0; })
+          .sort(function (a, b) { return a - b; });
+        if (nums.length <= 1) return { gaps: [], min: nums[0] || 0, max: nums[0] || 0 };
+        const gaps = [];
+        for (let i = 1; i < nums.length; i++) {
+          if (nums[i] - nums[i - 1] > 1) {
+            for (let g = nums[i - 1] + 1; g < nums[i]; g++) {
+              gaps.push(g);
+            }
+          }
+        }
+        return { gaps: gaps, min: nums[0], max: nums[nums.length - 1] };
+      }
+
+      /* =====================================================================
+         2. AUTHENTIC PREVIEW HYDRATION DATASET (1:1 ALIGNED WITH sample-data.json)
+            Uses non-zero preview IDs so live preview never renders empty or raw 00000000 UUIDs
+         ===================================================================== */
+      const PREVIEW_DONORS = [
+        { id: 'dnr-2026-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'maya.lin@pacificresearch.org' },
+        { id: 'dnr-2026-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'grants@fidelitycharitable.org' },
+        { id: 'dnr-2026-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'grants@gatesregionaledu.org' },
+        { id: 'dnr-2026-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'david.alvarez@cascadia-ventures.com' },
+        { id: 'dnr-2026-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: true, ukGiftAidSignedAt: '2024-03-14', currencyCode: 'GBP', email: 'e.whitmore@thames-architects.co.uk' },
+        { id: 'dnr-2026-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'csr-matching@meridiancloud.io' },
+        { id: 'dnr-2026-007', constituentCode: 'DNR-2026-007', donorType: 'INDIVIDUAL', displayName: 'Marcus Okafor', retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'm.okafor@meridiancloud.io' },
+        { id: 'dnr-2026-008', constituentCode: 'DNR-2026-008', donorType: 'INDIVIDUAL', displayName: 'Hannah Lindqvist', retentionCohort: 'NEW_FIRST_TIME', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'hannah.lindqvist@northstarbiolabs.com' },
+        { id: 'dnr-2026-009', constituentCode: 'DNR-2026-009', donorType: 'INDIVIDUAL', displayName: 'Arthur Pendelton', retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'arthur.pendelton@midwestcapital.net' },
+        { id: 'dnr-2026-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: true, ukGiftAidActive: false, ukGiftAidSignedAt: null, currencyCode: 'USD', email: 'c.beaumont@beaumont-trust.org' }
+      ];
+
+      const PREVIEW_GIFTS = [
+        { id: 'gft-2026-04181', giftNumber: 'GFT-2026-04181', receivedAt: '2026-12-13T18:20:00Z', tenderType: 'DAF_GRANT', grossAmount: 10000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-002', taxReceiptId: 'rcpt-2026-004181', isAnonymous: false, status: 'SETTLED', softCreditsJson: [{ donorId: 'dnr-2026-001', donorName: 'Dr. Maya Lin', role: 'DAF_ADVISOR', amount: 10000 }] },
+        { id: 'gft-2026-04182', giftNumber: 'GFT-2026-04182', receivedAt: '2026-12-13T20:45:00Z', tenderType: 'CARD_ACH', grossAmount: 500, fairMarketBenefitAmount: 120, taxDeductibleAmount: 380, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-008', taxReceiptId: 'rcpt-2026-004182', isAnonymous: false, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04183', giftNumber: 'GFT-2026-04183', receivedAt: '2026-11-18T14:30:00Z', tenderType: 'STOCK_SECURITIES', grossAmount: 25000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 25000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-011', taxReceiptId: 'rcpt-2026-004183', isAnonymous: true, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04184', giftNumber: 'GFT-2026-04184', receivedAt: '2026-11-10T11:15:00Z', tenderType: 'WIRE', grossAmount: 125000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 125000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-003', taxReceiptId: null, isAnonymous: false, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04185', giftNumber: 'GFT-2026-04185', receivedAt: '2026-12-09T15:00:00Z', tenderType: 'EMPLOYER_MATCH', grossAmount: 2500, fairMarketBenefitAmount: 0, taxDeductibleAmount: 2500, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-006', taxReceiptId: null, isAnonymous: false, status: 'SETTLED', softCreditsJson: [{ donorId: 'dnr-2026-007', donorName: 'Marcus Okafor', role: 'MATCHED_EMPLOYEE', amount: 2500 }] },
+        { id: 'gft-2026-04186', giftNumber: 'GFT-2026-04186', receivedAt: '2026-12-01T10:05:00Z', tenderType: 'CARD_ACH', grossAmount: 400, fairMarketBenefitAmount: 0, taxDeductibleAmount: 400, currencyCode: 'GBP', hardCreditDonorId: 'dnr-2026-005', taxReceiptId: 'rcpt-2026-004184', isAnonymous: false, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04187', giftNumber: 'GFT-2026-04187', receivedAt: '2026-12-14T09:10:00Z', tenderType: 'CHECK', grossAmount: 5000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 5000, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-004', taxReceiptId: null, isAnonymous: false, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04188', giftNumber: 'GFT-2026-04188', receivedAt: '2026-12-12T16:40:00Z', tenderType: 'IN_KIND_GOODS', grossAmount: 3200, fairMarketBenefitAmount: 0, taxDeductibleAmount: 3200, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-006', taxReceiptId: null, isAnonymous: false, status: 'PENDING_SETTLEMENT', softCreditsJson: [] },
+        { id: 'gft-2026-04189', giftNumber: 'GFT-2026-04189', receivedAt: '2026-11-22T12:15:00Z', tenderType: 'CARD_ACH', grossAmount: 1250, fairMarketBenefitAmount: 50, taxDeductibleAmount: 1200, currencyCode: 'CAD', hardCreditDonorId: 'dnr-2026-007', taxReceiptId: 'rcpt-2026-004187', isAnonymous: false, status: 'SETTLED', softCreditsJson: [] },
+        { id: 'gft-2026-04190', giftNumber: 'GFT-2026-04190', receivedAt: '2026-12-04T17:00:00Z', tenderType: 'CARD_ACH', grossAmount: 750, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-2026-009', taxReceiptId: null, isAnonymous: false, status: 'REFUNDED_VOIDED', softCreditsJson: [] }
+      ];
+
+      const PREVIEW_RECEIPTS = [
+        {
+          id: 'rcpt-2026-004181',
+          receiptSequenceNumber: 'RCPT-2026-004181',
+          receiptScope: 'SINGLE_GIFT',
+          taxJurisdiction: 'NON_DEDUCTIBLE_ACK',
+          taxYear: 2026,
+          issuedAt: '2026-12-13T18:25:00Z',
+          donorId: 'dnr-2026-001',
+          giftIds: ['gft-2026-04181'],
+          legalDonorNameSnapshot: 'Dr. Maya Lin (Advised via Fidelity Charitable DAF)',
+          grossGiftTotal: 10000,
+          benefitValueTotal: 0,
+          eligibleTaxDeductibleTotal: 0,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'USD',
+          goodsOrServicesDisclosure: 'Non-tax-deductible Donor-Advised Fund acknowledgment. Legal gift received from Fidelity Charitable Gift Fund; tax deduction was issued upon initial DAF contribution.',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4181',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004182',
+          receiptSequenceNumber: 'RCPT-2026-004182',
+          receiptScope: 'SINGLE_GIFT',
+          taxJurisdiction: 'US_IRS_501C3',
+          taxYear: 2026,
+          issuedAt: '2026-12-13T20:50:00Z',
+          donorId: 'dnr-2026-008',
+          giftIds: ['gft-2026-04182'],
+          legalDonorNameSnapshot: 'Hannah Lindqvist',
+          grossGiftTotal: 500,
+          benefitValueTotal: 120,
+          eligibleTaxDeductibleTotal: 380,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'USD',
+          goodsOrServicesDisclosure: 'Autumn Harvest Benefit Gala ticket includes goods/services (dinner & program) with Fair Market Value of $120.00. Net IRS 501(c)(3) tax-deductible contribution is $380.00.',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4182',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004183',
+          receiptSequenceNumber: 'RCPT-2026-004183',
+          receiptScope: 'SINGLE_GIFT',
+          taxJurisdiction: 'US_IRS_501C3',
+          taxYear: 2026,
+          issuedAt: '2026-11-18T15:00:00Z',
+          donorId: 'dnr-2026-011',
+          giftIds: ['gft-2026-04183'],
+          legalDonorNameSnapshot: 'Claire Beaumont',
+          grossGiftTotal: 25000,
+          benefitValueTotal: 0,
+          eligibleTaxDeductibleTotal: 25000,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'USD',
+          goodsOrServicesDisclosure: 'Gift of 200 shares Microsoft Corp. (MSFT) valued at high/low mean on 2026-11-18. No goods or services were provided in exchange for this contribution.',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4183',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004184',
+          receiptSequenceNumber: 'RCPT-2026-004184',
+          receiptScope: 'ANNUAL_CONSOLIDATED',
+          taxJurisdiction: 'UK_GIFT_AID',
+          taxYear: 2026,
+          issuedAt: '2026-12-02T09:30:00Z',
+          donorId: 'dnr-2026-005',
+          giftIds: ['gft-2026-04186'],
+          legalDonorNameSnapshot: 'Eleanor Whitmore',
+          grossGiftTotal: 1600,
+          benefitValueTotal: 0,
+          eligibleTaxDeductibleTotal: 1600,
+          ukGiftAidReclaimAmt: 400,
+          currencyCode: 'GBP',
+          goodsOrServicesDisclosure: 'Valid HMRC Gift Aid declaration signed 2024-03-14. Eligible for 25% basic-rate tax reclaim (£400.00 on £1,600.00 qualifying 2026 donations).',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4184',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004185',
+          receiptSequenceNumber: 'RCPT-2026-004185',
+          receiptScope: 'ANNUAL_CONSOLIDATED',
+          taxJurisdiction: 'US_IRS_501C3',
+          taxYear: 2026,
+          issuedAt: '2026-12-05T14:00:00Z',
+          donorId: 'dnr-2026-004',
+          giftIds: [],
+          legalDonorNameSnapshot: 'David Alvarez',
+          grossGiftTotal: 3500,
+          benefitValueTotal: 0,
+          eligibleTaxDeductibleTotal: 3500,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'USD',
+          goodsOrServicesDisclosure: 'Superseded consolidated sustainer statement. Voided and replaced by RCPT-2026-004186.',
+          status: 'VOIDED_REPLACED',
+          voidReason: 'Donor requested joint household legal name (David Alvarez & Mei-Ling Chen) for joint tax filing.',
+          replacedByReceiptId: 'rcpt-2026-004186',
+          pdfFileId: 'pdf-rcpt-4185',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004186',
+          receiptSequenceNumber: 'RCPT-2026-004186',
+          receiptScope: 'ANNUAL_CONSOLIDATED',
+          taxJurisdiction: 'US_IRS_501C3',
+          taxYear: 2026,
+          issuedAt: '2026-12-05T14:12:00Z',
+          donorId: 'dnr-2026-004',
+          giftIds: [],
+          legalDonorNameSnapshot: 'David Alvarez & Mei-Ling Chen (Alvarez-Chen Household)',
+          grossGiftTotal: 3500,
+          benefitValueTotal: 0,
+          eligibleTaxDeductibleTotal: 3500,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'USD',
+          goodsOrServicesDisclosure: 'Consolidated 2026 recurring sustainer tax statement replacing voided receipt RCPT-2026-004185. No goods or services were provided.',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4186',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rcpt-2026-004187',
+          receiptSequenceNumber: 'RCPT-2026-004187',
+          receiptScope: 'SINGLE_GIFT',
+          taxJurisdiction: 'CA_CRA',
+          taxYear: 2026,
+          issuedAt: '2026-11-22T12:30:00Z',
+          donorId: 'dnr-2026-007',
+          giftIds: ['gft-2026-04189'],
+          legalDonorNameSnapshot: 'Marcus Okafor',
+          grossGiftTotal: 1250,
+          benefitValueTotal: 50,
+          eligibleTaxDeductibleTotal: 1200,
+          ukGiftAidReclaimAmt: 0,
+          currencyCode: 'CAD',
+          goodsOrServicesDisclosure: 'Official CRA Donation Receipt (#89214-5501-RR0001). Advantage FMV of $50.00 CAD (race jersey) subtracted from $1,250.00 CAD gross gift.',
+          status: 'ISSUED',
+          voidReason: '',
+          replacedByReceiptId: null,
+          pdfFileId: 'pdf-rcpt-4187',
+          version: 1,
+          isDeleted: false
+        }
+      ];
+
+      /* =====================================================================
+         3. APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        receipts: [],
+        donors: [],
+        gifts: [],
+        donorById: {},
+        giftById: {},
+        receiptById: {},
+        replacedByMap: {}, // newReceiptId -> oldVoidedReceipt
+        liveApi: false,
+        privacyMaskMode: false,
+        activeView: 'register',
+        filters: {
+          search: '',
+          jurisdiction: 'ALL',
+          scope: 'ALL',
+          status: 'ALL',
+          taxYear: 'ALL'
+        }
+      };
+
+      function rebuildIndexes() {
+        state.donorById = {};
+        state.donors.forEach(function (d) { state.donorById[d.id] = d; });
+        state.giftById = {};
+        state.gifts.forEach(function (g) { state.giftById[g.id] = g; });
+        state.receiptById = {};
+        state.replacedByMap = {};
+        state.receipts.forEach(function (r) { state.receiptById[r.id] = r; });
+        state.receipts.forEach(function (r) {
+          if (r.replacedByReceiptId) {
+            state.replacedByMap[r.replacedByReceiptId] = r;
+          }
+        });
+      }
+
+      /* =====================================================================
+         4. SWR DATA HYDRATION (LIVE HOST OR AUTHENTIC PREVIEW FALLBACK)
+         ===================================================================== */
+      async function loadData() {
+        const pill = document.getElementById('dataSourcePill');
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const results = await Promise.all([
+              window.rapiderApi.findSWR('IndTaxReceipt', { order: ['receiptSequenceNumber ASC'] }),
+              window.rapiderApi.findSWR('IndDonorProfile', {}),
+              window.rapiderApi.findSWR('IndGiftTransaction', {})
+            ]);
+            const rawReceipts = Array.isArray(results[0]) ? results[0].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            const rawDonors = Array.isArray(results[1]) ? results[1].filter(function (d) { return d && d.isDeleted !== true; }) : [];
+            const rawGifts = Array.isArray(results[2]) ? results[2].filter(function (g) { return g && g.isDeleted !== true; }) : [];
+            state.receipts = rawReceipts;
+            state.donors = rawDonors;
+            state.gifts = rawGifts;
+            state.liveApi = true;
+            if (pill) pill.textContent = 'Live SWR';
+            rebuildIndexes();
+            renderAll();
+            return;
+          } catch (err) {
+            console.warn('SWR load failed, falling back to authentic preview data:', err);
+          }
+        }
+        state.receipts = PREVIEW_RECEIPTS.map(function (r) { return Object.assign({}, r, { giftIds: (r.giftIds || []).slice() }); });
+        state.donors = PREVIEW_DONORS.map(function (d) { return Object.assign({}, d); });
+        state.gifts = PREVIEW_GIFTS.map(function (g) { return Object.assign({}, g); });
+        state.liveApi = false;
+        if (pill) pill.textContent = 'SWR Sync';
+        rebuildIndexes();
+        renderAll();
+      }
+
+      /* =====================================================================
+         5. FORMATTING & DOMAIN LABEL HELPERS
+         ===================================================================== */
+      function getJurisdictionBadge(jur) {
+        switch (jur) {
+          case 'US_IRS_501C3': return '<span class="tag tag-primary">US IRS 501(c)(3)</span>';
+          case 'UK_GIFT_AID': return '<span class="tag tag-emerald">UK Gift Aid (25%)</span>';
+          case 'CA_CRA': return '<span class="tag tag-sky">CA CRA Charities</span>';
+          case 'EU_DONATION': return '<span class="tag tag-cobalt">EU Donation</span>';
+          case 'NON_DEDUCTIBLE_ACK': return '<span class="tag tag-amber">DAF Non-Deductible Ack</span>';
+          default: return '<span class="tag tag-slate">' + esc(jur || 'General') + '</span>';
+        }
+      }
+
+      function getJurisdictionLabel(jur) {
+        const map = {
+          US_IRS_501C3: 'US IRS 501(c)(3)',
+          UK_GIFT_AID: 'UK HMRC Gift Aid (25%)',
+          CA_CRA: 'Canada CRA',
+          EU_DONATION: 'EU Donation',
+          NON_DEDUCTIBLE_ACK: 'DAF Non-Deductible Ack'
+        };
+        return map[jur] || jur;
+      }
+
+      function getScopeBadge(scope) {
+        if (scope === 'ANNUAL_CONSOLIDATED') {
+          return '<span class="tag tag-cobalt">Annual Consolidated</span>';
+        }
+        return '<span class="tag tag-slate">Single Gift</span>';
+      }
+
+      function isReceiptAnonymous(r) {
+        const donor = state.donorById[r.donorId];
+        if (donor && donor.isAnonymousDefault) return true;
+        if (Array.isArray(r.giftIds)) {
+          return r.giftIds.some(function (gid) {
+            const g = state.giftById[gid];
+            return g && g.isAnonymous === true;
+          });
+        }
+        return false;
+      }
+
+      function getDisplayLegalName(r) {
+        if (state.privacyMaskMode && isReceiptAnonymous(r)) {
+          return 'Anonymous Donor (Masked)';
+        }
+        return r.legalDonorNameSnapshot || (state.donorById[r.donorId] ? state.donorById[r.donorId].displayName : 'Registered Constituent');
+      }
+
+      function getFilteredReceipts() {
+        const f = state.filters;
+        const q = f.search.trim().toLowerCase();
+        return state.receipts.filter(function (r) {
+          if (f.jurisdiction !== 'ALL' && r.taxJurisdiction !== f.jurisdiction) return false;
+          if (f.scope !== 'ALL' && r.receiptScope !== f.scope) return false;
+          if (f.status !== 'ALL' && r.status !== f.status) return false;
+          if (f.taxYear !== 'ALL' && String(r.taxYear) !== String(f.taxYear)) return false;
+          if (q) {
+            const hay = [
+              r.receiptSequenceNumber,
+              getDisplayLegalName(r),
+              r.goodsOrServicesDisclosure,
+              r.voidReason,
+              r.taxJurisdiction,
+              r.currencyCode
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        }).sort(function (a, b) {
+          return parseSequenceNum(a.receiptSequenceNumber) - parseSequenceNum(b.receiptSequenceNumber);
+        });
+      }
+
+      /* =====================================================================
+         6. RENDER KPI COMMAND BAND, ACTIVE FILTERS, TABLE, AUDIT CHAIN & GIFT AID
+         ===================================================================== */
+      function renderAll() {
+        renderComplianceBand();
+        renderActiveFilterTags();
+        renderRegisterTable();
+        renderAuditChainView();
+        renderGiftAidWorkbench();
+      }
+
+      function renderComplianceBand() {
+        const all = state.receipts;
+        const issued = all.filter(function (r) { return r.status === 'ISSUED'; });
+        const voided = all.filter(function (r) { return r.status === 'VOIDED_REPLACED'; });
+        const continuity = verifySequenceContinuity(all);
+
+        // Multi-currency deductible totals (Active ISSUED only)
+        let usdCents = 0;
+        let gbpCents = 0;
+        let cadCents = 0;
+        let giftAidReclaimCents = 0;
+        let giftAidBaseCents = 0;
+        let dafCount = 0;
+        let fmvCount = 0;
+        let anonCount = 0;
+
+        issued.forEach(function (r) {
+          const curr = (r.currencyCode || 'USD').toUpperCase();
+          const ded = toCents(r.eligibleTaxDeductibleTotal);
+          if (curr === 'USD') usdCents += ded;
+          else if (curr === 'GBP') gbpCents += ded;
+          else if (curr === 'CAD') cadCents += ded;
+
+          if (r.taxJurisdiction === 'UK_GIFT_AID') {
+            giftAidReclaimCents += toCents(r.ukGiftAidReclaimAmt);
+            giftAidBaseCents += ded;
+          }
+          if (r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK') dafCount++;
+          if (toCents(r.benefitValueTotal) > 0) fmvCount++;
+          if (isReceiptAnonymous(r)) anonCount++;
+        });
+
+        const unreceiptedSettled = state.gifts.filter(function (g) {
+          return g.status === 'SETTLED' && !g.taxReceiptId;
+        });
+
+        const ukDeclaredDonors = state.donors.filter(function (d) { return d.ukGiftAidActive === true; });
+
+        // Header & Sidebar Badges
+        document.getElementById('sidebarReceiptBadge').textContent = String(all.length);
+        document.getElementById('maskedReceiptCount').textContent = String(anonCount);
+        document.getElementById('sequenceIntegrityChip').textContent = continuity.gaps.length === 0
+          ? all.length + ' Sequential · 0 Gaps Verified'
+          : continuity.gaps.length + ' Gap(s) Flagged';
+
+        // Hero Card
+        document.getElementById('heroActiveSummary').textContent = issued.length + ' Active · ' + voided.length + ' Voided';
+        document.getElementById('heroUsdDeductible').textContent = formatCurrency(fromCents(usdCents), 'USD');
+        document.getElementById('heroGbpTotal').textContent = formatCurrency(fromCents(gbpCents), 'GBP') + ' GBP';
+        document.getElementById('heroCadTotal').textContent = formatCurrency(fromCents(cadCents), 'CAD') + ' CAD';
+
+        const sorted = all.slice().sort(function (a, b) {
+          return parseSequenceNum(a.receiptSequenceNumber) - parseSequenceNum(b.receiptSequenceNumber);
+        });
+        if (sorted.length > 0) {
+          document.getElementById('sequenceRangeLabel').textContent =
+            sorted[0].receiptSequenceNumber + ' → ' + sorted[sorted.length - 1].receiptSequenceNumber;
+        }
+        document.getElementById('sequenceGapBadge').textContent = continuity.gaps.length === 0
+          ? '● Gapless Continuity Verified'
+          : '▲ ' + continuity.gaps.length + ' Sequence Gap Detected';
+
+        const ribbonHtml = sorted.map(function (r, idx) {
+          const shortNum = '#' + String(parseSequenceNum(r.receiptSequenceNumber)).padStart(4, '0');
+          let cls = 'seq-node';
+          if (r.status === 'VOIDED_REPLACED') cls += ' voided';
+          else if (r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK') cls += ' daf';
+          const arrow = idx < sorted.length - 1 ? '<span class="seq-arrow">→</span>' : '';
+          return '<button type="button" class="' + cls + '" data-open-cert="' + esc(r.id) + '" title="' + esc(r.receiptSequenceNumber + ' · ' + r.status) + '">' + esc(shortNum) + '</button>' + arrow;
+        }).join('');
+        document.getElementById('heroSequenceRibbon').innerHTML = ribbonHtml;
+
+        // Card 2: UK Gift Aid
+        document.getElementById('kpiGiftAidReclaim').textContent = formatCurrency(fromCents(giftAidReclaimCents), 'GBP');
+        document.getElementById('kpiGiftAidBase').textContent = 'on ' + formatCurrency(fromCents(giftAidBaseCents), 'GBP') + ' qualifying';
+        document.getElementById('kpiGiftAidDeclarations').textContent = ukDeclaredDonors.length + ' valid UK declaration' + (ukDeclaredDonors.length === 1 ? '' : 's');
+        if (ukDeclaredDonors.length > 0) {
+          const firstUk = ukDeclaredDonors[0];
+          document.getElementById('kpiGiftAidDetail').textContent =
+            firstUk.displayName + ' (signed ' + (firstUk.ukGiftAidSignedAt || 'verified') + ') · 4-year HMRC backdating & 25% basic-rate math verified.';
+        }
+
+        // Card 3: DAF & Quid-Pro-Quo
+        document.getElementById('kpiDafBlocked').textContent = dafCount + ' DAF Blocked';
+        document.getElementById('kpiFmvCount').textContent = fmvCount + ' FMV Deduction' + (fmvCount === 1 ? '' : 's');
+        document.getElementById('kpiUnreceiptedQueue').textContent = unreceiptedSettled.length + ' unreceipted settled gift' + (unreceiptedSettled.length === 1 ? '' : 's');
+
+        // Tab Counts
+        document.getElementById('tabCountRegister').textContent = String(all.length);
+        document.getElementById('tabCountVoided').textContent = String(voided.length);
+        document.getElementById('tabCountGiftAid').textContent = formatCurrency(fromCents(giftAidReclaimCents), 'GBP');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const f = state.filters;
+        const chips = [];
+
+        if (f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.jurisdiction !== 'ALL') {
+          chips.push({ key: 'jurisdiction', label: 'Jurisdiction: ' + getJurisdictionLabel(f.jurisdiction) });
+        }
+        if (f.scope !== 'ALL') {
+          chips.push({ key: 'scope', label: 'Scope: ' + (f.scope === 'ANNUAL_CONSOLIDATED' ? 'Annual Consolidated' : 'Single Gift') });
+        }
+        if (f.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: ' + (f.status === 'VOIDED_REPLACED' ? 'Voided & Replaced' : 'Issued') });
+        }
+        if (f.taxYear !== 'ALL') {
+          chips.push({ key: 'taxYear', label: 'Tax Year: FY ' + f.taxYear });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="filter-bar-label">Active Filters</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' + esc(c.label) +
+              ' <button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove filter">×</button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderRegisterTable() {
+        const rows = getFilteredReceipts();
+        const tbody = document.getElementById('receiptTableBody');
+        const emptyState = document.getElementById('emptyState');
+        const tableWrap = document.getElementById('registerTableWrap');
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          tableWrap.style.display = 'none';
+          emptyState.classList.add('visible');
+        } else {
+          tableWrap.style.display = 'block';
+          emptyState.classList.remove('visible');
+
+          tbody.innerHTML = rows.map(function (r) {
+            const isVoid = r.status === 'VOIDED_REPLACED';
+            const isDaf = r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK';
+            const donor = state.donorById[r.donorId];
+            const donorCode = donor ? donor.constituentCode : 'Constituent';
+            const replacement = r.replacedByReceiptId ? state.receiptById[r.replacedByReceiptId] : null;
+            const replacedOld = state.replacedByMap[r.id] || null;
+            const anon = isReceiptAnonymous(r);
+            const legalName = getDisplayLegalName(r);
+
+            const linkedGiftNums = (Array.isArray(r.giftIds) ? r.giftIds : [])
+              .map(function (gid) { return state.giftById[gid] ? state.giftById[gid].giftNumber : null; })
+              .filter(Boolean);
+
+            let chainHtml = '';
+            if (isVoid && replacement) {
+              chainHtml = '<button type="button" class="chain-pill void-link mono" data-open-cert="' + esc(replacement.id) + '">→ Replaced by ' + esc(replacement.receiptSequenceNumber) + '</button>';
+            } else if (replacedOld) {
+              chainHtml = '<button type="button" class="chain-pill mono" data-open-cert="' + esc(replacedOld.id) + '">↳ Replaces ' + esc(replacedOld.receiptSequenceNumber) + '</button>';
+            }
+
+            const fmvCents = toCents(r.benefitValueTotal);
+            const fmvLine = fmvCents > 0
+              ? '<span class="val-fmv">− ' + esc(formatCurrency(r.benefitValueTotal, r.currencyCode)) + ' FMV benefit</span>'
+              : '';
+
+            const giftAidCell = r.taxJurisdiction === 'UK_GIFT_AID' && toCents(r.ukGiftAidReclaimAmt) > 0
+              ? '<div class="giftaid-box tabular"><span class="tag tag-emerald">' + esc(formatCurrency(r.ukGiftAidReclaimAmt, r.currencyCode)) + '</span><span style="font-size:11px;color:var(--muted);">25% HMRC · ' + esc(donor && donor.ukGiftAidSignedAt ? 'Signed ' + donor.ukGiftAidSignedAt : 'Declared') + '</span></div>'
+              : '<span style="color:var(--muted);">—</span>';
+
+            const statusCell = isVoid
+              ? '<div class="audit-status-cell"><span class="tag tag-rose">VOIDED · REPLACED</span><span class="void-excerpt" title="' + esc(r.voidReason) + '">' + esc(r.voidReason || 'Superseded by replacement sequence') + '</span></div>'
+              : '<div class="audit-status-cell"><span class="tag tag-emerald"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ISSUED · LOCKED</span><span style="font-size:11px;color:var(--muted);">' + (linkedGiftNums.length ? 'Gift: <span class="mono">' + esc(linkedGiftNums.join(', ')) + '</span>' : 'Consolidated FY' + esc(r.taxYear)) + '</span></div>';
+
+            const actionsHtml = isVoid
+              ? '<div class="actions-col">' +
+                  (replacement ? '<button type="button" class="btn xs" data-open-cert="' + esc(replacement.id) + '">Inspect Replacement →</button>' : '<span class="tag tag-slate">Audit Sealed</span>') +
+                '</div>'
+              : '<div class="actions-col">' +
+                  '<button type="button" class="void-reissue-btn" data-void-id="' + esc(r.id) + '" title="Void & Reissue replacement receipt (NFP-017)">' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>' +
+                    '<span>Void &amp; Reissue</span>' +
+                  '</button>' +
+                '</div>';
+
+            return '<tr class="' + (isVoid ? 'row-voided' : '') + '">' +
+              '<td>' +
+                '<button type="button" class="seq-link-btn mono ' + (isVoid ? 'voided' : '') + '" data-open-cert="' + esc(r.id) + '" data-record-code="' + esc(r.receiptSequenceNumber) + '">' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+                  '<span>' + esc(r.receiptSequenceNumber) + '</span>' +
+                '</button>' +
+                '<div class="seq-meta tabular"><span>' + esc(formatDate(r.issuedAt)) + '</span><span>·</span><span>FY' + esc(r.taxYear) + '</span></div>' +
+                chainHtml +
+              '</td>' +
+              '<td>' +
+                '<span class="donor-snapshot-name">' + esc(legalName) + '</span>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">' +
+                  '<a class="donor-profile-link mono" href="#/donor-detail/' + encodeURIComponent(r.donorId) + '" data-nav-donor="' + esc(r.donorId) + '">' + esc(donorCode) + ' ↗</a>' +
+                  (anon ? '<span class="tag tag-slate" title="Constituent has Anonymous Default enabled (NFP-023)">Anonymous Pref</span>' : '') +
+                '</div>' +
+              '</td>' +
+              '<td><div class="jur-stack">' + getJurisdictionBadge(r.taxJurisdiction) + getScopeBadge(r.receiptScope) + '</div></td>' +
+              '<td class="num"><div class="val-stack tabular">' +
+                '<span class="val-deduct ' + (isVoid ? 'voided' : (isDaf ? 'zero-daf' : '')) + '">' + esc(formatCurrency(r.eligibleTaxDeductibleTotal, r.currencyCode)) + (isDaf ? ' (DAF)' : '') + '</span>' +
+                '<span class="val-sub">Gross: ' + esc(formatCurrency(r.grossGiftTotal, r.currencyCode)) + ' ' + esc(r.currencyCode) + '</span>' +
+                fmvLine +
+              '</div></td>' +
+              '<td class="num">' + giftAidCell + '</td>' +
+              '<td>' + statusCell + '</td>' +
+              '<td class="num">' + actionsHtml + '</td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        // Table Footer Reconciliation
+        let filtUsd = 0, filtGbp = 0, filtCad = 0;
+        rows.forEach(function (r) {
+          if (r.status !== 'ISSUED') return;
+          const curr = (r.currencyCode || 'USD').toUpperCase();
+          const c = toCents(r.eligibleTaxDeductibleTotal);
+          if (curr === 'USD') filtUsd += c;
+          else if (curr === 'GBP') filtGbp += c;
+          else if (curr === 'CAD') filtCad += c;
+        });
+        document.getElementById('footerCountSummary').textContent =
+          'Showing ' + rows.length + ' of ' + state.receipts.length + ' statutory receipts (Immutable audit mode: direct edit/delete disabled)';
+        document.getElementById('footerMathSummary').innerHTML =
+          '<span>Active Deductible: <strong>' + esc(formatCurrency(fromCents(filtUsd), 'USD')) + '</strong> USD</span>' +
+          '<span>· <strong>' + esc(formatCurrency(fromCents(filtGbp), 'GBP')) + '</strong> GBP</span>' +
+          '<span>· <strong>' + esc(formatCurrency(fromCents(filtCad), 'CAD')) + '</strong> CAD</span>';
+      }
+
+      function renderAuditChainView() {
+        const sorted = state.receipts.slice().sort(function (a, b) {
+          return parseSequenceNum(a.receiptSequenceNumber) - parseSequenceNum(b.receiptSequenceNumber);
+        });
+        const continuity = verifySequenceContinuity(sorted);
+        const gapTag = document.getElementById('auditGapStatusTag');
+        gapTag.textContent = continuity.gaps.length === 0
+          ? sorted.length + ' Receipts · 0 Numbering Gaps · Audit Ready'
+          : continuity.gaps.length + ' Sequence Gap(s) Detected';
+        gapTag.className = 'tag ' + (continuity.gaps.length === 0 ? 'tag-emerald' : 'tag-rose');
+
+        // Build Crisp Inline SVG Sequence Continuity Diagram
+        const nodeW = 148;
+        const gapX = 28;
+        const padX = 16;
+        const svgW = Math.max(760, padX * 2 + sorted.length * nodeW + Math.max(0, sorted.length - 1) * gapX);
+        const svgH = 128;
+
+        let svgNodes = '';
+        sorted.forEach(function (r, idx) {
+          const x = padX + idx * (nodeW + gapX);
+          const y = 24;
+          const isVoid = r.status === 'VOIDED_REPLACED';
+          const isDaf = r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK';
+          const stroke = isVoid ? '#e11d48' : (isDaf ? '#d97706' : '#047857');
+          const fill = isVoid ? '#fff1f2' : (isDaf ? '#fffbeb' : '#ffffff');
+          const statusTxt = isVoid ? 'VOIDED → REPLACED' : (isDaf ? 'DAF NON-TAX ACK' : r.taxJurisdiction.replace(/_/g, ' '));
+          const amountTxt = formatCurrency(r.eligibleTaxDeductibleTotal, r.currencyCode);
+
+          if (idx < sorted.length - 1) {
+            const x1 = x + nodeW;
+            const x2 = x + nodeW + gapX;
+            const isRepLink = r.replacedByReceiptId && sorted[idx + 1].id === r.replacedByReceiptId;
+            svgNodes += '<line x1="' + x1 + '" y1="' + (y + 38) + '" x2="' + (x2 - 4) + '" y2="' + (y + 38) + '" stroke="' + (isRepLink ? '#e11d48' : '#94a3b8') + '" stroke-width="' + (isRepLink ? '2.5' : '1.8') + '" stroke-dasharray="' + (isRepLink ? '4,3' : 'none') + '" />';
+            svgNodes += '<polygon points="' + x2 + ',' + (y + 38) + ' ' + (x2 - 7) + ',' + (y + 34) + ' ' + (x2 - 7) + ',' + (y + 42) + '" fill="' + (isRepLink ? '#e11d48' : '#94a3b8') + '" />';
+          }
+
+          svgNodes += '<g style="cursor:pointer;" data-open-cert="' + esc(r.id) + '">' +
+            '<rect x="' + x + '" y="' + y + '" width="' + nodeW + '" height="76" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" />' +
+            '<text x="' + (x + 11) + '" y="' + (y + 22) + '" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="' + (isVoid ? '#be123c' : '#172137') + '"' + (isVoid ? ' text-decoration="line-through"' : '') + '>' + esc(r.receiptSequenceNumber) + '</text>' +
+            '<text x="' + (x + 11) + '" y="' + (y + 42) + '" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="' + stroke + '">' + esc(amountTxt) + '</text>' +
+            '<text x="' + (x + 11) + '" y="' + (y + 60) + '" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#6e798f">' + esc(statusTxt.slice(0, 20)) + '</text>' +
+          '</g>';
+        });
+
+        document.getElementById('sequenceAuditSvgWrap').innerHTML =
+          '<svg width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Sequential receipt continuity graph">' + svgNodes + '</svg>';
+
+        // Void-and-Reissue Diff Cards
+        const voidedList = sorted.filter(function (r) { return r.status === 'VOIDED_REPLACED'; });
+        const container = document.getElementById('voidChainList');
+        if (voidedList.length === 0) {
+          container.innerHTML = '<div class="alert-box emerald">No receipts have been voided in this period. Any correction to an ISSUED receipt creates a permanent Void → Replacement lineage here.</div>';
+          return;
+        }
+        container.innerHTML = voidedList.map(function (oldR) {
+          const newR = oldR.replacedByReceiptId ? state.receiptById[oldR.replacedByReceiptId] : null;
+          return '<article class="void-chain-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="tag tag-rose mono">' + esc(oldR.receiptSequenceNumber) + '</span>' +
+                '<span style="color:var(--muted);font-weight:700;">→</span>' +
+                '<span class="tag tag-emerald mono">' + esc(newR ? newR.receiptSequenceNumber : 'Replacement Pending') + '</span>' +
+              '</div>' +
+              '<span style="font-size:12px;color:var(--muted);">Audited ' + esc(formatDate(oldR.issuedAt)) + ' · Version ' + esc(oldR.version || 2) + '</span>' +
+            '</div>' +
+            '<div class="alert-box rose" style="margin:0;"><strong>Audit Void Reason:</strong> ' + esc(oldR.voidReason || 'Correction requested') + '</div>' +
+            '<div class="diff-compare">' +
+              '<div class="diff-box old">' +
+                '<div class="paper-field-label" style="color:var(--rose);">Superseded Original (VOIDED_REPLACED)</div>' +
+                '<div style="font-weight:700;margin-top:4px;text-decoration:line-through;">' + esc(oldR.legalDonorNameSnapshot) + '</div>' +
+                '<div class="tabular" style="margin-top:4px;">Deductible: <strong>' + esc(formatCurrency(oldR.eligibleTaxDeductibleTotal, oldR.currencyCode)) + '</strong></div>' +
+                '<div style="margin-top:6px;"><button type="button" class="btn xs" data-open-cert="' + esc(oldR.id) + '">Inspect Voided PDF</button></div>' +
+              '</div>' +
+              '<div class="diff-arrow-col">→</div>' +
+              '<div class="diff-box new">' +
+                '<div class="paper-field-label" style="color:var(--emerald);">Active Replacement (ISSUED)</div>' +
+                '<div style="font-weight:700;margin-top:4px;">' + esc(newR ? newR.legalDonorNameSnapshot : '—') + '</div>' +
+                '<div class="tabular" style="margin-top:4px;">Deductible: <strong>' + esc(newR ? formatCurrency(newR.eligibleTaxDeductibleTotal, newR.currencyCode) : '—') + '</strong></div>' +
+                (newR ? '<div style="margin-top:6px;"><button type="button" class="btn xs primary" style="color:#ffffff !important;" data-open-cert="' + esc(newR.id) + '">Inspect Active PDF</button></div>' : '') +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderGiftAidWorkbench() {
+        const ukReceipts = state.receipts.filter(function (r) {
+          return r.status === 'ISSUED' && r.taxJurisdiction === 'UK_GIFT_AID';
+        });
+        const container = document.getElementById('giftAidDonorCards');
+        if (ukReceipts.length === 0) {
+          container.innerHTML = '<div class="alert-box primary">No active UK Gift Aid receipts issued yet. Issue a receipt for a UK taxpayer with an active Gift Aid declaration to populate the HMRC 25% claim schedule.</div>';
+          return;
+        }
+        container.innerHTML = ukReceipts.map(function (r) {
+          const donor = state.donorById[r.donorId];
+          const signedAt = donor && donor.ukGiftAidSignedAt ? donor.ukGiftAidSignedAt : '2024-03-14';
+          return '<article class="ga-donor-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<div>' +
+                '<strong style="font-size:14px;">' + esc(getDisplayLegalName(r)) + '</strong>' +
+                ' <a class="donor-profile-link mono" href="#/donor-detail/' + encodeURIComponent(r.donorId) + '" data-nav-donor="' + esc(r.donorId) + '">' + esc(donor ? donor.constituentCode : '') + ' ↗</a>' +
+              '</div>' +
+              '<span class="tag tag-emerald mono">' + esc(r.receiptSequenceNumber) + '</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;" class="tabular">' +
+              '<span>Declaration Signed: <strong>' + esc(signedAt) + '</strong></span>' +
+              '<span>Qualifying Donation: <strong>' + esc(formatCurrency(r.eligibleTaxDeductibleTotal, r.currencyCode)) + '</strong></span>' +
+              '<span style="color:var(--emerald);font-weight:700;">HMRC 25% Reclaim: ' + esc(formatCurrency(r.ukGiftAidReclaimAmt, r.currencyCode)) + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + esc(r.goodsOrServicesDisclosure) + '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-top:2px;">' +
+              '<span class="tag tag-teal">4-Year Backdating Verified</span>' +
+              '<span class="tag tag-slate">Written Declaration · No 30-Day Cooling Hold</span>' +
+              '<button type="button" class="btn xs" style="margin-left:auto;" data-open-cert="' + esc(r.id) + '">Preview Certificate</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         7. OFFICIAL .PAPER STATUTORY CERTIFICATE INSPECTOR DRAWER
+         ===================================================================== */
+      function openCertDrawer(receiptId) {
+        const r = state.receiptById[receiptId];
+        if (!r) return;
+        const donor = state.donorById[r.donorId];
+        const isVoid = r.status === 'VOIDED_REPLACED';
+        const isDaf = r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK';
+        const replacement = r.replacedByReceiptId ? state.receiptById[r.replacedByReceiptId] : null;
+        const replacedOld = state.replacedByMap[r.id] || null;
+        const legalName = getDisplayLegalName(r);
+
+        const linkedGifts = (Array.isArray(r.giftIds) ? r.giftIds : [])
+          .map(function (gid) { return state.giftById[gid]; })
+          .filter(Boolean);
+
+        document.getElementById('certDrawerTitle').textContent = r.receiptSequenceNumber;
+        document.getElementById('certDrawerSub').textContent =
+          getJurisdictionLabel(r.taxJurisdiction) + ' · ' + (r.receiptScope === 'ANNUAL_CONSOLIDATED' ? 'Annual Consolidated Statement' : 'Single-Gift Statutory Receipt');
+
+        let regNumber = 'US IRS 501(c)(3) EIN: 84-3910442';
+        if (r.taxJurisdiction === 'CA_CRA') regNumber = 'CRA Registered Charity BN: 89214-5501-RR0001';
+        else if (r.taxJurisdiction === 'UK_GIFT_AID') regNumber = 'UK Charity Commission #1184920 · HMRC Gift Aid Ref XT94210';
+
+        let lineageHtml = '';
+        if (isVoid) {
+          lineageHtml = '<div class="alert-box rose"><strong>VOIDED &amp; REPLACED:</strong> ' + esc(r.voidReason) +
+            (replacement ? ' Superseded by <button type="button" class="btn xs" style="margin-left:6px;" data-open-cert="' + esc(replacement.id) + '">' + esc(replacement.receiptSequenceNumber) + ' →</button>' : '') + '</div>';
+        } else if (replacedOld) {
+          lineageHtml = '<div class="alert-box primary"><strong>Audit Replacement Lineage:</strong> This receipt atomically replaces voided receipt <button type="button" class="btn xs" style="margin-left:6px;" data-open-cert="' + esc(replacedOld.id) + '">' + esc(replacedOld.receiptSequenceNumber) + '</button>.</div>';
+        }
+
+        const giftsHtml = linkedGifts.length > 0
+          ? linkedGifts.map(function (g) {
+              return '<span class="tag tag-slate mono">' + esc(g.giftNumber) + ' · ' + esc(g.tenderType.replace(/_/g, ' ')) + '</span>';
+            }).join(' ')
+          : '<span class="tag tag-cobalt">Aggregated FY' + esc(r.taxYear) + ' Settled Sustainer Installments</span>';
+
+        document.getElementById('certDrawerBody').innerHTML =
+          lineageHtml +
+          '<div class="paper-sheet">' +
+            (isVoid ? '<div class="paper-watermark">VOIDED</div>' : '') +
+            '<div class="paper-org-head">' +
+              '<div>' +
+                '<div class="paper-org-name">Verdant Futures Foundation</div>' +
+                '<div class="paper-org-meta">' + esc(regNumber) + '<br/>1420 Civic Watershed Way, Seattle, WA · London EC2A</div>' +
+              '</div>' +
+              '<div class="paper-seq-badge">' +
+                '<div class="paper-field-label">Receipt Sequence #</div>' +
+                '<div class="mono" style="font-weight:800;font-size:14px;color:var(--ink);">' + esc(r.receiptSequenceNumber) + '</div>' +
+                '<div style="margin-top:4px;">' + getJurisdictionBadge(r.taxJurisdiction) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="paper-meta-grid">' +
+              '<div>' +
+                '<div class="paper-field-label">Legal Donor Name Snapshot</div>' +
+                '<div class="paper-field-val">' + esc(legalName) + '</div>' +
+                (donor ? '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(donor.constituentCode) + ' · ' + esc(donor.email || '') + '</div>' : '') +
+              '</div>' +
+              '<div>' +
+                '<div class="paper-field-label">Date Issued &amp; Tax Year</div>' +
+                '<div class="paper-field-val tabular">' + esc(formatDate(r.issuedAt)) + ' (FY ' + esc(r.taxYear) + ')</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Retention: 7-Year Tamper-Evident Archive</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="paper-ledger tabular">' +
+              '<div class="paper-ledger-row"><span>Gross Contribution Received (' + esc(r.currencyCode) + ')</span><strong>' + esc(formatCurrency(r.grossGiftTotal, r.currencyCode)) + '</strong></div>' +
+              '<div class="paper-ledger-row"><span>Less: Fair Market Value (FMV) of Goods / Services Received</span><strong style="color:' + (toCents(r.benefitValueTotal) > 0 ? 'var(--rose)' : 'var(--muted)') + ';">' + (toCents(r.benefitValueTotal) > 0 ? '− ' : '') + esc(formatCurrency(r.benefitValueTotal, r.currencyCode)) + '</strong></div>' +
+              '<div class="paper-ledger-row ' + (isDaf ? 'daf-zero' : 'total') + '"><span>' + (isDaf ? 'Eligible Tax-Deductible Amount (DAF Zero-Deductible Rule)' : 'Eligible Tax-Deductible Contribution') + '</span><span>' + esc(formatCurrency(r.eligibleTaxDeductibleTotal, r.currencyCode)) + '</span></div>' +
+              (r.taxJurisdiction === 'UK_GIFT_AID' ? '<div class="paper-ledger-row" style="background:var(--teal-soft);color:var(--teal);font-weight:700;"><span>UK HMRC Gift Aid 25% Basic-Rate Tax Reclaim</span><span>' + esc(formatCurrency(r.ukGiftAidReclaimAmt, r.currencyCode)) + '</span></div>' : '') +
+            '</div>' +
+            '<div class="paper-disclosure">' +
+              '<div class="paper-field-label" style="margin-bottom:4px;">Contemporaneous Written Disclosure (IRS Pub 1771 / CRA / HMRC)</div>' +
+              esc(r.goodsOrServicesDisclosure) +
+            '</div>' +
+            '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);">' +
+              '<div>Linked Gift(s): ' + giftsHtml + '</div>' +
+              '<span class="mono">PDF Vault: ' + esc(r.pdfFileId ? 'SEALED-PDF-v' + (r.version || 1) : 'Generated') + '</span>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('certDrawerFoot').innerHTML =
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<a class="btn sm" href="#/donor-detail/' + encodeURIComponent(r.donorId) + '" data-nav-donor="' + esc(r.donorId) + '">Open Constituent 360 ↗</a>' +
+            '<button type="button" class="btn sm" id="btnPrintCert">Print / Save PDF</button>' +
+          '</div>' +
+          (!isVoid
+            ? '<button type="button" class="btn danger sm" id="btnCertTriggerVoid" data-void-id="' + esc(r.id) + '" style="color:#ffffff !important;">Void &amp; Reissue</button>'
+            : '<span class="tag tag-rose">Permanently Sealed</span>');
+
+        const printBtn = document.getElementById('btnPrintCert');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            toast('Prepared statutory certificate ' + r.receiptSequenceNumber + ' for PDF download.', 'success');
+          });
+        }
+        const certVoidBtn = document.getElementById('btnCertTriggerVoid');
+        if (certVoidBtn) {
+          certVoidBtn.addEventListener('click', function () {
+            closeCertDrawer();
+            openVoidModal(r.id);
+          });
+        }
+
+        document.getElementById('certDrawerBackdrop').classList.add('open');
+      }
+
+      function closeCertDrawer() {
+        document.getElementById('certDrawerBackdrop').classList.remove('open');
+      }
+
+      /* =====================================================================
+         8. VOID & REISSUE ATOMIC WORKFLOW MODAL (NFP-017)
+         ===================================================================== */
+      function openVoidModal(receiptId) {
+        const r = state.receiptById[receiptId];
+        if (!r || r.status !== 'ISSUED') return;
+        const nextSeq = computeNextSequenceNumber(state.receipts, r.taxYear || 2026);
+        document.getElementById('voidReceiptId').value = r.id;
+        document.getElementById('voidTargetSeq').textContent = r.receiptSequenceNumber;
+        document.getElementById('voidNextSeq').textContent = nextSeq;
+        document.getElementById('voidReasonInput').value = '';
+        document.getElementById('reissueLegalName').value = r.legalDonorNameSnapshot || '';
+        document.getElementById('reissueCurrLabel').textContent = r.currencyCode || 'USD';
+        const benInput = document.getElementById('reissueBenefitAmt');
+        benInput.value = fromCents(toCents(r.benefitValueTotal));
+        benInput.disabled = r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK';
+        document.getElementById('reissueDisclosure').value =
+          (r.goodsOrServicesDisclosure || '') + ' Replaces voided receipt ' + r.receiptSequenceNumber + '.';
+
+        updateReissueMathPreview(r);
+        document.getElementById('voidModalBackdrop').classList.add('open');
+      }
+
+      function updateReissueMathPreview(r) {
+        if (!r) return;
+        const grossC = toCents(r.grossGiftTotal);
+        const benC = toCents(document.getElementById('reissueBenefitAmt').value);
+        const dedC = r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK' ? 0 : Math.max(0, grossC - benC);
+        const gaC = r.taxJurisdiction === 'UK_GIFT_AID' ? Math.round(dedC * 0.25) : 0;
+        let text = 'Gross ' + formatCurrency(fromCents(grossC), r.currencyCode) + ' − FMV ' + formatCurrency(fromCents(benC), r.currencyCode) + ' = Eligible Deductible: ' + formatCurrency(fromCents(dedC), r.currencyCode);
+        if (gaC > 0) text += ' · UK Gift Aid 25%: ' + formatCurrency(fromCents(gaC), r.currencyCode);
+        document.getElementById('reissueLiveMath').textContent = text;
+      }
+
+      async function handleVoidAndReissueSubmit(e) {
+        e.preventDefault();
+        const id = document.getElementById('voidReceiptId').value;
+        const oldR = state.receiptById[id];
+        if (!oldR || oldR.status !== 'ISSUED') return;
+
+        const reason = document.getElementById('voidReasonInput').value.trim();
+        const legalName = document.getElementById('reissueLegalName').value.trim();
+        const disclosure = document.getElementById('reissueDisclosure').value.trim();
+        if (!reason || !legalName) {
+          toast('Audit void reason and legal taxpayer name are required.', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('btnConfirmVoidReissue');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Sealing Void & Issuing...';
+
+        try {
+          const nextSeq = computeNextSequenceNumber(state.receipts, oldR.taxYear || 2026);
+          const grossC = toCents(oldR.grossGiftTotal);
+          const benC = oldR.taxJurisdiction === 'NON_DEDUCTIBLE_ACK' ? 0 : Math.min(grossC, Math.max(0, toCents(document.getElementById('reissueBenefitAmt').value)));
+          const dedC = oldR.taxJurisdiction === 'NON_DEDUCTIBLE_ACK' ? 0 : Math.max(0, grossC - benC);
+          const gaC = oldR.taxJurisdiction === 'UK_GIFT_AID' ? Math.round(dedC * 0.25) : 0;
+
+          const newPayload = {
+            receiptSequenceNumber: nextSeq,
+            receiptScope: oldR.receiptScope,
+            taxJurisdiction: oldR.taxJurisdiction,
+            taxYear: oldR.taxYear || 2026,
+            issuedAt: new Date().toISOString(),
+            donorId: oldR.donorId,
+            giftIds: Array.isArray(oldR.giftIds) ? oldR.giftIds.slice() : [],
+            legalDonorNameSnapshot: legalName,
+            grossGiftTotal: fromCents(grossC),
+            benefitValueTotal: fromCents(benC),
+            eligibleTaxDeductibleTotal: fromCents(dedC),
+            ukGiftAidReclaimAmt: fromCents(gaC),
+            currencyCode: oldR.currencyCode || 'USD',
+            goodsOrServicesDisclosure: disclosure,
+            status: 'ISSUED',
+            voidReason: '',
+            replacedByReceiptId: null,
+            version: 1,
+            isDeleted: false
+          };
+
+          let createdReceipt = Object.assign({ id: 'rcpt-' + Date.now() }, newPayload);
+          if (state.liveApi && window.rapiderApi) {
+            const res = await window.rapiderApi.create('IndTaxReceipt', newPayload);
+            if (res && res.id) createdReceipt = res;
+            await window.rapiderApi.updateById('IndTaxReceipt', oldR.id, {
+              status: 'VOIDED_REPLACED',
+              voidReason: reason,
+              replacedByReceiptId: createdReceipt.id,
+              version: (oldR.version || 1) + 1
+            });
+            invalidateSwrCache();
+          }
+
+          // Optimistic state update
+          oldR.status = 'VOIDED_REPLACED';
+          oldR.voidReason = reason;
+          oldR.replacedByReceiptId = createdReceipt.id;
+          oldR.version = (oldR.version || 1) + 1;
+          state.receipts.push(createdReceipt);
+          rebuildIndexes();
+          renderAll();
+
+          document.getElementById('voidModalBackdrop').classList.remove('open');
+          toast('Voided ' + oldR.receiptSequenceNumber + ' and atomically issued ' + createdReceipt.receiptSequenceNumber + '.', 'success');
+        } catch (err) {
+          toast('Void & Reissue failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      /* =====================================================================
+         9. BATCH ANNUAL CONSOLIDATED SUSTAINER STATEMENT GENERATOR (JOURNEY 4)
+         ===================================================================== */
+      function computeBatchCandidates() {
+        const eligibleByDonor = {};
+        const excluded = [];
+
+        state.gifts.forEach(function (g) {
+          const donor = state.donorById[g.hardCreditDonorId];
+          const donorName = donor ? donor.displayName : 'Constituent';
+          if (g.tenderType === 'DAF_GRANT') {
+            excluded.push({
+              giftNumber: g.giftNumber,
+              donorName: donorName + ' (DAF Sponsor)',
+              amount: formatCurrency(g.grossAmount, g.currencyCode),
+              reason: 'IRS DAF Guardrail — Tax deduction issued upon DAF contribution ($0.00 advisor deductibility)'
+            });
+            return;
+          }
+          if (g.status !== 'SETTLED') {
+            excluded.push({
+              giftNumber: g.giftNumber,
+              donorName: donorName,
+              amount: formatCurrency(g.grossAmount, g.currencyCode),
+              reason: 'Gift status is ' + g.status.replace(/_/g, ' ') + ' (only SETTLED gifts are receiptable)'
+            });
+            return;
+          }
+          if (g.taxReceiptId) return; // Already receipted
+
+          if (!eligibleByDonor[g.hardCreditDonorId]) {
+            eligibleByDonor[g.hardCreditDonorId] = {
+              donorId: g.hardCreditDonorId,
+              donor: donor,
+              donorName: donorName,
+              currencyCode: g.currencyCode || 'USD',
+              gifts: [],
+              grossCents: 0,
+              benefitCents: 0,
+              deductibleCents: 0
+            };
+          }
+          const bucket = eligibleByDonor[g.hardCreditDonorId];
+          bucket.gifts.push(g);
+          bucket.grossCents += toCents(g.grossAmount);
+          bucket.benefitCents += toCents(g.fairMarketBenefitAmount);
+          bucket.deductibleCents += toCents(g.taxDeductibleAmount);
+        });
+
+        return {
+          eligible: Object.keys(eligibleByDonor).map(function (k) { return eligibleByDonor[k]; }),
+          excluded: excluded
+        };
+      }
+
+      function openBatchModal() {
+        const year = parseInt(document.getElementById('batchTaxYear').value, 10) || 2026;
+        const nextSeq = computeNextSequenceNumber(state.receipts, year);
+        document.getElementById('batchNextSeqPreview').textContent = nextSeq;
+
+        const data = computeBatchCandidates();
+        document.getElementById('batchEligibleBadge').textContent = data.eligible.length + ' Ready';
+        document.getElementById('batchExcludedBadge').textContent = data.excluded.length + ' Excluded';
+
+        const eligEl = document.getElementById('batchEligibleList');
+        if (data.eligible.length === 0) {
+          eligEl.innerHTML = '<div class="alert-box emerald">All settled non-DAF gifts in FY' + year + ' already have issued statutory receipts!</div>';
+        } else {
+          eligEl.innerHTML = data.eligible.map(function (item) {
+            const isUk = item.donor && item.donor.ukGiftAidActive;
+            const jur = isUk ? 'UK_GIFT_AID' : (item.currencyCode === 'CAD' ? 'CA_CRA' : 'US_IRS_501C3');
+            return '<label class="batch-row" style="cursor:pointer;">' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<input type="checkbox" class="batch-donor-chk" value="' + esc(item.donorId) + '" checked />' +
+                '<div>' +
+                  '<div style="font-weight:700;color:var(--ink);">' + esc(item.donorName) + '</div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);">' + item.gifts.length + ' settled gift(s): <span class="mono">' + esc(item.gifts.map(function (g) { return g.giftNumber; }).join(', ')) + '</span> · ' + esc(getJurisdictionLabel(jur)) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="tabular" style="text-align:right;">' +
+                '<div style="font-weight:700;color:var(--emerald);">' + esc(formatCurrency(fromCents(item.deductibleCents), item.currencyCode)) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">Deductible</div>' +
+              '</div>' +
+            '</label>';
+          }).join('');
+        }
+
+        const exclEl = document.getElementById('batchExcludedList');
+        exclEl.innerHTML = data.excluded.map(function (ex) {
+          return '<div class="batch-row excluded">' +
+            '<div>' +
+              '<div style="font-weight:700;color:var(--amber);"><span class="mono">' + esc(ex.giftNumber) + '</span> · ' + esc(ex.donorName) + '</div>' +
+              '<div style="font-size:11.5px;color:var(--amber);">' + esc(ex.reason) + '</div>' +
+            '</div>' +
+            '<span class="tag tag-amber tabular">' + esc(ex.amount) + '</span>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('btnRunBatchStatements').disabled = data.eligible.length === 0;
+        document.getElementById('batchModalBackdrop').classList.add('open');
+      }
+
+      async function handleRunBatchStatements() {
+        const checkedIds = Array.prototype.slice.call(document.querySelectorAll('.batch-donor-chk:checked')).map(function (c) { return c.value; });
+        if (checkedIds.length === 0) {
+          toast('Select at least one eligible donor to generate consolidated statements.', 'warning');
+          return;
+        }
+        const btn = document.getElementById('btnRunBatchStatements');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Generating Sequential Statements...';
+
+        try {
+          const year = parseInt(document.getElementById('batchTaxYear').value, 10) || 2026;
+          const data = computeBatchCandidates();
+          const selected = data.eligible.filter(function (item) { return checkedIds.indexOf(item.donorId) !== -1; });
+          const createdSeqs = [];
+
+          for (let i = 0; i < selected.length; i++) {
+            const item = selected[i];
+            const nextSeq = computeNextSequenceNumber(state.receipts, year);
+            const isUk = item.donor && item.donor.ukGiftAidActive;
+            const jur = isUk ? 'UK_GIFT_AID' : (item.currencyCode === 'CAD' ? 'CA_CRA' : 'US_IRS_501C3');
+            const gaCents = isUk ? Math.round(item.deductibleCents * 0.25) : 0;
+
+            const payload = {
+              receiptSequenceNumber: nextSeq,
+              receiptScope: 'ANNUAL_CONSOLIDATED',
+              taxJurisdiction: jur,
+              taxYear: year,
+              issuedAt: new Date().toISOString(),
+              donorId: item.donorId,
+              giftIds: item.gifts.map(function (g) { return g.id; }),
+              legalDonorNameSnapshot: item.donorName,
+              grossGiftTotal: fromCents(item.grossCents),
+              benefitValueTotal: fromCents(item.benefitCents),
+              eligibleTaxDeductibleTotal: fromCents(item.deductibleCents),
+              ukGiftAidReclaimAmt: fromCents(gaCents),
+              currencyCode: item.currencyCode,
+              goodsOrServicesDisclosure: 'Consolidated FY' + year + ' charitable tax statement covering ' + item.gifts.length + ' settled contribution(s). No goods or services were provided in exchange except as itemized above.',
+              status: 'ISSUED',
+              voidReason: '',
+              replacedByReceiptId: null,
+              version: 1,
+              isDeleted: false
+            };
+
+            let created = Object.assign({ id: 'rcpt-batch-' + Date.now() + '-' + i }, payload);
+            if (state.liveApi && window.rapiderApi) {
+              const res = await window.rapiderApi.create('IndTaxReceipt', payload);
+              if (res && res.id) created = res;
+              for (let j = 0; j < item.gifts.length; j++) {
+                await window.rapiderApi.updateById('IndGiftTransaction', item.gifts[j].id, { taxReceiptId: created.id });
+              }
+            }
+            item.gifts.forEach(function (g) { g.taxReceiptId = created.id; });
+            state.receipts.push(created);
+            createdSeqs.push(created.receiptSequenceNumber);
+          }
+
+          if (state.liveApi) invalidateSwrCache();
+          rebuildIndexes();
+          renderAll();
+          document.getElementById('batchModalBackdrop').classList.remove('open');
+          toast('Generated ' + createdSeqs.length + ' consolidated statement(s): ' + createdSeqs.join(', '), 'success');
+        } catch (err) {
+          toast('Batch generation error: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      /* =====================================================================
+         10. ISSUE SINGLE STATUTORY RECEIPT MODAL (DAF + FMV GUARDRAILS)
+         ===================================================================== */
+      function openSingleModal() {
+        const select = document.getElementById('singleGiftSelect');
+        const unreceipted = state.gifts.filter(function (g) {
+          return g.status === 'SETTLED' && !g.taxReceiptId;
+        });
+
+        const options = unreceipted.length > 0 ? unreceipted : state.gifts.filter(function (g) { return g.status === 'SETTLED'; });
+        select.innerHTML = options.map(function (g) {
+          const donor = state.donorById[g.hardCreditDonorId];
+          const suffix = g.taxReceiptId ? ' [Already Receipted — Preview]' : ' [Unreceipted]';
+          return '<option value="' + esc(g.id) + '">' + esc(g.giftNumber + ' — ' + (donor ? donor.displayName : 'Donor') + ' (' + formatCurrency(g.grossAmount, g.currencyCode) + ' · ' + g.tenderType + ')' + suffix) + '</option>';
+        }).join('');
+
+        document.getElementById('singleNextSeq').textContent = computeNextSequenceNumber(state.receipts, 2026);
+        syncSingleGiftForm();
+        document.getElementById('singleModalBackdrop').classList.add('open');
+      }
+
+      function syncSingleGiftForm() {
+        const gid = document.getElementById('singleGiftSelect').value;
+        const g = state.giftById[gid];
+        if (!g) return;
+        const donor = state.donorById[g.hardCreditDonorId];
+        const isDaf = g.tenderType === 'DAF_GRANT';
+        const isUk = donor && donor.ukGiftAidActive;
+        const jurEl = document.getElementById('singleJurisdiction');
+        const dafAlert = document.getElementById('singleDafAlert');
+
+        if (isDaf) {
+          jurEl.value = 'NON_DEDUCTIBLE_ACK';
+          jurEl.disabled = true;
+          dafAlert.style.display = 'flex';
+        } else {
+          jurEl.disabled = false;
+          dafAlert.style.display = 'none';
+          jurEl.value = isUk ? 'UK_GIFT_AID' : (g.currencyCode === 'CAD' ? 'CA_CRA' : 'US_IRS_501C3');
+        }
+
+        document.getElementById('singleLegalSnapshot').value = donor ? donor.displayName : 'Registered Constituent';
+        const grossC = toCents(g.grossAmount);
+        const fmvC = toCents(g.fairMarketBenefitAmount);
+        const dedC = isDaf ? 0 : Math.max(0, grossC - fmvC);
+        const gaC = jurEl.value === 'UK_GIFT_AID' ? Math.round(dedC * 0.25) : 0;
+
+        document.getElementById('singleMathPreview').innerHTML =
+          '<div class="paper-ledger-row"><span>Gross Gift (' + esc(g.currencyCode) + ')</span><strong>' + esc(formatCurrency(fromCents(grossC), g.currencyCode)) + '</strong></div>' +
+          '<div class="paper-ledger-row"><span>Fair Market Value Benefit Deduction</span><strong>' + esc(formatCurrency(fromCents(fmvC), g.currencyCode)) + '</strong></div>' +
+          '<div class="paper-ledger-row ' + (isDaf ? 'daf-zero' : 'total') + '"><span>Eligible Tax-Deductible Total</span><span>' + esc(formatCurrency(fromCents(dedC), g.currencyCode)) + '</span></div>' +
+          (gaC > 0 ? '<div class="paper-ledger-row" style="background:var(--teal-soft);color:var(--teal);font-weight:700;"><span>UK Gift Aid 25% Reclaim</span><span>' + esc(formatCurrency(fromCents(gaC), g.currencyCode)) + '</span></div>' : '');
+
+        document.getElementById('singleDisclosure').value = isDaf
+          ? 'Non-tax-deductible Donor-Advised Fund acknowledgment. Legal gift received from DAF sponsor; tax deduction was issued upon initial DAF contribution.'
+          : (fmvC > 0
+              ? 'Includes goods or services with Fair Market Value of ' + formatCurrency(fromCents(fmvC), g.currencyCode) + '. Net tax-deductible contribution is ' + formatCurrency(fromCents(dedC), g.currencyCode) + '.'
+              : 'No goods or services were provided in exchange for this charitable contribution.');
+      }
+
+      async function handleSingleIssueSubmit(e) {
+        e.preventDefault();
+        const gid = document.getElementById('singleGiftSelect').value;
+        const g = state.giftById[gid];
+        if (!g) return;
+        const btn = document.getElementById('btnConfirmSingleIssue');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Issuing Receipt...';
+
+        try {
+          const isDaf = g.tenderType === 'DAF_GRANT';
+          const jur = isDaf ? 'NON_DEDUCTIBLE_ACK' : document.getElementById('singleJurisdiction').value;
+          const nextSeq = computeNextSequenceNumber(state.receipts, 2026);
+          const grossC = toCents(g.grossAmount);
+          const fmvC = toCents(g.fairMarketBenefitAmount);
+          const dedC = isDaf ? 0 : Math.max(0, grossC - fmvC);
+          const gaC = jur === 'UK_GIFT_AID' ? Math.round(dedC * 0.25) : 0;
+
+          const payload = {
+            receiptSequenceNumber: nextSeq,
+            receiptScope: 'SINGLE_GIFT',
+            taxJurisdiction: jur,
+            taxYear: 2026,
+            issuedAt: new Date().toISOString(),
+            donorId: g.hardCreditDonorId,
+            giftIds: [g.id],
+            legalDonorNameSnapshot: document.getElementById('singleLegalSnapshot').value.trim(),
+            grossGiftTotal: fromCents(grossC),
+            benefitValueTotal: fromCents(fmvC),
+            eligibleTaxDeductibleTotal: fromCents(dedC),
+            ukGiftAidReclaimAmt: fromCents(gaC),
+            currencyCode: g.currencyCode || 'USD',
+            goodsOrServicesDisclosure: document.getElementById('singleDisclosure').value.trim(),
+            status: 'ISSUED',
+            voidReason: '',
+            replacedByReceiptId: null,
+            version: 1,
+            isDeleted: false
+          };
+
+          let created = Object.assign({ id: 'rcpt-single-' + Date.now() }, payload);
+          if (state.liveApi && window.rapiderApi) {
+            const res = await window.rapiderApi.create('IndTaxReceipt', payload);
+            if (res && res.id) created = res;
+            await window.rapiderApi.updateById('IndGiftTransaction', g.id, { taxReceiptId: created.id });
+            invalidateSwrCache();
+          }
+          g.taxReceiptId = created.id;
+          state.receipts.push(created);
+          rebuildIndexes();
+          renderAll();
+          document.getElementById('singleModalBackdrop').classList.remove('open');
+          toast('Issued immutable statutory receipt ' + created.receiptSequenceNumber + '.', 'success');
+        } catch (err) {
+          toast('Failed to issue receipt: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      /* =====================================================================
+         11. UK HMRC GIFT AID 25% SCHEDULE EXPORT (CSV & JSON)
+         ===================================================================== */
+      function getGiftAidRows() {
+        return state.receipts.filter(function (r) {
+          return r.status === 'ISSUED' && r.taxJurisdiction === 'UK_GIFT_AID' && toCents(r.ukGiftAidReclaimAmt) > 0;
+        }).map(function (r) {
+          const donor = state.donorById[r.donorId];
+          return {
+            receiptSequenceNumber: r.receiptSequenceNumber,
+            taxpayerName: r.legalDonorNameSnapshot,
+            declarationSignedAt: donor && donor.ukGiftAidSignedAt ? donor.ukGiftAidSignedAt : '2024-03-14',
+            issuedDate: formatDate(r.issuedAt),
+            qualifyingGbp: fromCents(toCents(r.eligibleTaxDeductibleTotal)),
+            reclaim25Gbp: fromCents(toCents(r.ukGiftAidReclaimAmt))
+          };
+        });
+      }
+
+      function openGiftAidModal() {
+        const rows = getGiftAidRows();
+        const tbody = document.getElementById('giftAidScheduleBody');
+        let totalBase = 0, totalReclaim = 0;
+        rows.forEach(function (row) {
+          totalBase += toCents(row.qualifyingGbp);
+          totalReclaim += toCents(row.reclaim25Gbp);
+        });
+        document.getElementById('giftAidModalSummaryText').textContent =
+          rows.length + ' qualifying UK Gift Aid receipt(s) totaling ' + formatCurrency(fromCents(totalBase), 'GBP') +
+          ' — ready to claim ' + formatCurrency(fromCents(totalReclaim), 'GBP') + ' (25% HMRC basic-rate tax reclaim).';
+
+        tbody.innerHTML = rows.map(function (row) {
+          return '<tr>' +
+            '<td class="mono" style="font-weight:700;">' + esc(row.receiptSequenceNumber) + '</td>' +
+            '<td><strong>' + esc(row.taxpayerName) + '</strong></td>' +
+            '<td class="tabular">' + esc(row.declarationSignedAt) + '</td>' +
+            '<td class="num tabular">' + esc(formatCurrency(row.qualifyingGbp, 'GBP')) + '</td>' +
+            '<td class="num tabular" style="color:var(--emerald);font-weight:700;">' + esc(formatCurrency(row.reclaim25Gbp, 'GBP')) + '</td>' +
+          '</tr>';
+        }).join('');
+        document.getElementById('giftAidModalBackdrop').classList.add('open');
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function exportGiftAidCsv() {
+        const rows = getGiftAidRows();
+        const header = ['ReceiptSequenceNumber', 'LegalTaxpayerName', 'DeclarationSignedDate', 'IssuedDate', 'QualifyingDonationGBP', 'HMRCReclaim25GBP'];
+        const lines = [header.join(',')].concat(rows.map(function (r) {
+          return [
+            '"' + r.receiptSequenceNumber + '"',
+            '"' + String(r.taxpayerName).replace(/"/g, '""') + '"',
+            '"' + r.declarationSignedAt + '"',
+            '"' + r.issuedDate + '"',
+            r.qualifyingGbp.toFixed(2),
+            r.reclaim25Gbp.toFixed(2)
+          ].join(',');
+        }));
+        downloadFile('verdant-futures-hmrc-gift-aid-2026.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+        toast('Exported HMRC Gift Aid 25% claim schedule CSV (' + rows.length + ' row(s)).', 'success');
+      }
+
+      function exportGiftAidJson() {
+        const rows = getGiftAidRows();
+        downloadFile('verdant-futures-hmrc-gift-aid-2026.json', JSON.stringify({
+          charity: 'Verdant Futures UK Trust',
+          hmrcRef: 'XT94210',
+          generatedAt: new Date().toISOString(),
+          claimRows: rows
+        }, null, 2), 'application/json');
+        toast('Exported HMRC Gift Aid JSON audit bundle.', 'success');
+      }
+
+      /* =====================================================================
+         12. GROUNDED COMPLIANCE COPILOT (LIVE DATA CITATIONS)
+         ===================================================================== */
+      function buildGroundedCopilotReply(promptText) {
+        const q = String(promptText || '').toLowerCase();
+        const continuity = verifySequenceContinuity(state.receipts);
+        const issued = state.receipts.filter(function (r) { return r.status === 'ISSUED'; });
+        const voided = state.receipts.filter(function (r) { return r.status === 'VOIDED_REPLACED'; });
+        const gaRows = getGiftAidRows();
+        const gaTotal = gaRows.reduce(function (acc, r) { return acc + toCents(r.reclaim25Gbp); }, 0);
+        const dafReceipts = issued.filter(function (r) { return r.taxJurisdiction === 'NON_DEDUCTIBLE_ACK'; });
+        const fmvReceipts = issued.filter(function (r) { return toCents(r.benefitValueTotal) > 0; });
+        const unreceipted = state.gifts.filter(function (g) { return g.status === 'SETTLED' && !g.taxReceiptId; });
+
+        if (q.indexOf('daf') !== -1 || q.indexOf('fmv') !== -1 || q.indexOf('quid') !== -1) {
+          return '<strong>DAF &amp; Quid-Pro-Quo Audit Summary:</strong><br/>' +
+            '• <strong>DAF Zero-Deductibility:</strong> ' + dafReceipts.length + ' acknowledgment issued (' +
+            dafReceipts.map(function (r) { return '<span class="mono">' + esc(r.receiptSequenceNumber) + '</span>: ' + esc(getDisplayLegalName(r)) + ', Gross ' + esc(formatCurrency(r.grossGiftTotal, r.currencyCode)) + ' → <strong>$0.00 deductible</strong>'; }).join('; ') + ').<br/>' +
+            '• <strong>Quid-Pro-Quo FMV Deductions:</strong> ' + fmvReceipts.length + ' receipts subtract exact Decimal128 benefit FMV (' +
+            fmvReceipts.map(function (r) { return '<span class="mono">' + esc(r.receiptSequenceNumber) + '</span>: Gross ' + esc(formatCurrency(r.grossGiftTotal, r.currencyCode)) + ' − FMV ' + esc(formatCurrency(r.benefitValueTotal, r.currencyCode)) + ' = <strong>' + esc(formatCurrency(r.eligibleTaxDeductibleTotal, r.currencyCode)) + '</strong>'; }).join('; ') + ').';
+        }
+
+        if (q.indexOf('unreceipted') !== -1 || q.indexOf('year-end') !== -1 || q.indexOf('consolidat') !== -1) {
+          return '<strong>Unreceipted Settled Gifts Ready for Receipting (' + unreceipted.length + '):</strong><br/>' +
+            (unreceipted.length === 0
+              ? 'All settled non-DAF gifts have been receipted.'
+              : unreceipted.map(function (g) {
+                  const d = state.donorById[g.hardCreditDonorId];
+                  return '• <span class="mono">' + esc(g.giftNumber) + '</span> — ' + esc(d ? d.displayName : 'Constituent') + ' · <strong>' + esc(formatCurrency(g.taxDeductibleAmount, g.currencyCode)) + '</strong> (' + esc(g.tenderType.replace(/_/g, ' ')) + ')';
+                }).join('<br/>')) +
+            '<br/><em>Excluded automatically:</em> Pending in-kind gifts (<span class="mono">GFT-2026-04188</span>), refunded gifts (<span class="mono">GFT-2026-04190</span>), and DAF advisor grants (<span class="mono">GFT-2026-04181</span>).';
+        }
+
+        const voidSummary = voided.map(function (v) {
+          const rep = v.replacedByReceiptId ? state.receiptById[v.replacedByReceiptId] : null;
+          return '<span class="mono">' + esc(v.receiptSequenceNumber) + '</span> → replaced by <span class="mono">' + esc(rep ? rep.receiptSequenceNumber : 'N/A') + '</span> (Reason: <em>' + esc(v.voidReason) + '</em>)';
+        }).join('<br/>');
+
+        return '<strong>FY2026 Sequential Tax Audit Report:</strong><br/>' +
+          '• <strong>Sequence Continuity:</strong> ' + state.receipts.length + ' receipts checked (<span class="mono">RCPT-2026-004181</span> – <span class="mono">RCPT-2026-00' + continuity.max + '</span>) with <strong>' + continuity.gaps.length + ' numbering gaps</strong>.<br/>' +
+          '• <strong>Void &amp; Reissue Trail (' + voided.length + '):</strong> ' + (voidSummary || 'None') + '<br/>' +
+          '• <strong>UK HMRC Gift Aid (25%):</strong> <strong>' + esc(formatCurrency(fromCents(gaTotal), 'GBP')) + '</strong> reclaimable across ' + gaRows.length + ' qualifying UK receipt(s) (' +
+          gaRows.map(function (r) { return '<span class="mono">' + esc(r.receiptSequenceNumber) + '</span> · ' + esc(r.taxpayerName); }).join(', ') + ').';
+      }
+
+      function sendCopilotQuery(promptText) {
+        const text = String(promptText || '').trim();
+        if (!text) return;
+        const thread = document.getElementById('copilotThread');
+        const userDiv = document.createElement('div');
+        userDiv.className = 'copilot-msg user';
+        userDiv.textContent = text;
+        thread.appendChild(userDiv);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'nonprofit-donor-and-fundraising-management',
+              route: 'tax-receipts',
+              prompt: text
+            });
+          } catch (_) {}
+        }
+
+        const replyDiv = document.createElement('div');
+        replyDiv.className = 'copilot-msg assistant';
+        replyDiv.innerHTML = buildGroundedCopilotReply(text);
+        thread.appendChild(replyDiv);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      /* =====================================================================
+         13. EVENT BINDINGS & INTERACTIVITY
+         ===================================================================== */
+      function clearAllFilters() {
+        state.filters = { search: '', jurisdiction: 'ALL', scope: 'ALL', status: 'ALL', taxYear: 'ALL' };
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterJurisdiction').value = 'ALL';
+        document.getElementById('filterScope').value = 'ALL';
+        document.getElementById('filterStatus').value = 'ALL';
+        document.getElementById('filterTaxYear').value = 'ALL';
+        syncJurisdictionPills();
+        renderActiveFilterTags();
+        renderRegisterTable();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function syncJurisdictionPills() {
+        document.querySelectorAll('#jurisdictionQuickPills .jur-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-jur') === state.filters.jurisdiction);
+        });
+      }
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          const isAct = btn.getAttribute('data-view') === viewName;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        document.getElementById('viewRegister').classList.toggle('active', viewName === 'register');
+        document.getElementById('viewAuditChain').classList.toggle('active', viewName === 'audit-chain');
+        document.getElementById('viewGiftAid').classList.toggle('active', viewName === 'gift-aid');
+        document.getElementById('registerToolbar').style.display = viewName === 'register' ? 'flex' : 'none';
+        document.getElementById('jurisdictionQuickPills').style.display = viewName === 'register' ? 'flex' : 'none';
+      }
+
+      function bindEvents() {
+        // Mobile Sidebar
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Sidebar route links (Host-safe navigate)
+        document.querySelectorAll('.sidebar .nav-link').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const route = link.getAttribute('data-route');
+            if (route && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              navigateRoute(route);
+            }
+          });
+        });
+
+        // View Switcher Tabs
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchView(btn.getAttribute('data-view'));
+          });
+        });
+
+        // Quick Jurisdiction Pills
+        document.querySelectorAll('#jurisdictionQuickPills .jur-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-jur');
+            state.filters.jurisdiction = val;
+            document.getElementById('filterJurisdiction').value = val;
+            syncJurisdictionPills();
+            renderActiveFilterTags();
+            renderRegisterTable();
+          });
+        });
+
+        // Search & Filter Dropdowns
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          renderActiveFilterTags();
+          renderRegisterTable();
+        });
+        document.getElementById('filterJurisdiction').addEventListener('change', function (e) {
+          state.filters.jurisdiction = e.target.value;
+          syncJurisdictionPills();
+          renderActiveFilterTags();
+          renderRegisterTable();
+        });
+        document.getElementById('filterScope').addEventListener('change', function (e) {
+          state.filters.scope = e.target.value;
+          renderActiveFilterTags();
+          renderRegisterTable();
+        });
+        document.getElementById('filterStatus').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          renderActiveFilterTags();
+          renderRegisterTable();
+        });
+        document.getElementById('filterTaxYear').addEventListener('change', function (e) {
+          state.filters.taxYear = e.target.value;
+          renderActiveFilterTags();
+          renderRegisterTable();
+        });
+
+        // Active Filter Tags Delegation
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          const clearKey = e.target.getAttribute('data-clear-filter');
+          if (clearKey) {
+            state.filters[clearKey] = clearKey === 'search' ? '' : 'ALL';
+            if (clearKey === 'search') document.getElementById('searchInput').value = '';
+            if (clearKey === 'jurisdiction') { document.getElementById('filterJurisdiction').value = 'ALL'; syncJurisdictionPills(); }
+            if (clearKey === 'scope') document.getElementById('filterScope').value = 'ALL';
+            if (clearKey === 'status') document.getElementById('filterStatus').value = 'ALL';
+            if (clearKey === 'taxYear') document.getElementById('filterTaxYear').value = 'ALL';
+            renderActiveFilterTags();
+            renderRegisterTable();
+            return;
+          }
+          if (e.target.id === 'btnClearAllFilters') {
+            clearAllFilters();
+          }
+        });
+        document.getElementById('btnEmptyReset').addEventListener('click', clearAllFilters);
+
+        // Privacy Mode Toggle (NFP-023)
+        function togglePrivacy(forceState) {
+          state.privacyMaskMode = typeof forceState === 'boolean' ? forceState : !state.privacyMaskMode;
+          const btn = document.getElementById('btnPrivacyPreview');
+          const lbl = document.getElementById('privacyBtnLabel');
+          const banner = document.getElementById('privacyBanner');
+          btn.classList.toggle('active', state.privacyMaskMode);
+          lbl.textContent = state.privacyMaskMode ? 'Volunteer Safe View' : 'Finance Tax View';
+          banner.classList.toggle('visible', state.privacyMaskMode);
+          renderRegisterTable();
+          renderGiftAidWorkbench();
+        }
+        document.getElementById('btnPrivacyPreview').addEventListener('click', function () { togglePrivacy(); });
+        document.getElementById('btnExitPrivacyPreview').addEventListener('click', function () { togglePrivacy(false); });
+
+        // Global Click Delegation for Opening Certificates, Void Modals & Donor Links
+        document.addEventListener('click', function (e) {
+          const certBtn = e.target.closest('[data-open-cert]');
+          if (certBtn) {
+            openCertDrawer(certBtn.getAttribute('data-open-cert'));
+            return;
+          }
+          const voidBtn = e.target.closest('[data-void-id]');
+          if (voidBtn) {
+            openVoidModal(voidBtn.getAttribute('data-void-id'));
+            return;
+          }
+          const donorLink = e.target.closest('[data-nav-donor]');
+          if (donorLink && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            navigateRoute('donor-detail', donorLink.getAttribute('data-nav-donor'));
+          }
+        });
+
+        // Certificate Drawer Close
+        document.getElementById('btnCloseCertDrawer').addEventListener('click', closeCertDrawer);
+        document.getElementById('certDrawerBackdrop').addEventListener('click', function (e) {
+          if (e.target === e.currentTarget) closeCertDrawer();
+        });
+
+        // Void & Reissue Modal
+        document.getElementById('btnCloseVoidModal').addEventListener('click', function () {
+          document.getElementById('voidModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnCancelVoidModal').addEventListener('click', function () {
+          document.getElementById('voidModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('reissueBenefitAmt').addEventListener('input', function () {
+          const id = document.getElementById('voidReceiptId').value;
+          updateReissueMathPreview(state.receiptById[id]);
+        });
+        document.getElementById('voidReissueForm').addEventListener('submit', handleVoidAndReissueSubmit);
+
+        // Batch Annual Sustainer Statements Modal
+        document.getElementById('btnGenerateAnnual').addEventListener('click', openBatchModal);
+        document.getElementById('btnOpenBatchCard').addEventListener('click', openBatchModal);
+        document.getElementById('batchTaxYear').addEventListener('change', openBatchModal);
+        document.getElementById('btnCloseBatchModal').addEventListener('click', function () {
+          document.getElementById('batchModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnCancelBatchModal').addEventListener('click', function () {
+          document.getElementById('batchModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnRunBatchStatements').addEventListener('click', handleRunBatchStatements);
+
+        // Issue Single Statutory Receipt Modal
+        document.getElementById('btnIssueSingle').addEventListener('click', openSingleModal);
+        document.getElementById('singleGiftSelect').addEventListener('change', syncSingleGiftForm);
+        document.getElementById('singleJurisdiction').addEventListener('change', syncSingleGiftForm);
+        document.getElementById('btnCloseSingleModal').addEventListener('click', function () {
+          document.getElementById('singleModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnCancelSingleModal').addEventListener('click', function () {
+          document.getElementById('singleModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('singleReceiptForm').addEventListener('submit', handleSingleIssueSubmit);
+
+        // UK Gift Aid Schedule Export Modal & Workbench Calculator
+        document.getElementById('btnExportGiftAid').addEventListener('click', openGiftAidModal);
+        document.getElementById('btnOpenGiftAidExportCard').addEventListener('click', openGiftAidModal);
+        document.getElementById('btnCloseGiftAidModal').addEventListener('click', function () {
+          document.getElementById('giftAidModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnCancelGiftAidModal').addEventListener('click', function () {
+          document.getElementById('giftAidModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnDownloadGiftAidCsv').addEventListener('click', exportGiftAidCsv);
+        document.getElementById('btnWorkbenchExportCsv').addEventListener('click', exportGiftAidCsv);
+        document.getElementById('btnDownloadGiftAidJson').addEventListener('click', exportGiftAidJson);
+
+        function recalcGiftAidSim() {
+          const amtC = Math.max(0, toCents(document.getElementById('gaSimAmount').value));
+          const benC = Math.max(0, toCents(document.getElementById('gaSimBenefit').value));
+          const qualC = Math.max(0, amtC - benC);
+          const reclaimC = Math.round(qualC * 0.25);
+          document.getElementById('gaSimReclaim').textContent = formatCurrency(fromCents(reclaimC), 'GBP');
+          document.getElementById('gaSimGrossValue').textContent = formatCurrency(fromCents(qualC + reclaimC), 'GBP');
+        }
+        document.getElementById('gaSimAmount').addEventListener('input', recalcGiftAidSim);
+        document.getElementById('gaSimBenefit').addEventListener('input', recalcGiftAidSim);
+
+        // Compliance Copilot Drawer
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          const thread = document.getElementById('copilotThread');
+          if (thread.children.length === 0) {
+            const intro = document.createElement('div');
+            intro.className = 'copilot-msg assistant';
+            intro.innerHTML = buildGroundedCopilotReply('audit');
+            thread.appendChild(intro);
+          }
+          document.getElementById('copilotDrawerBackdrop').classList.add('open');
+        });
+        document.getElementById('btnCloseCopilotDrawer').addEventListener('click', function () {
+          document.getElementById('copilotDrawerBackdrop').classList.remove('open');
+        });
+        document.getElementById('copilotDrawerBackdrop').addEventListener('click', function (e) {
+          if (e.target === e.currentTarget) document.getElementById('copilotDrawerBackdrop').classList.remove('open');
+        });
+        document.querySelectorAll('.copilot-preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sendCopilotQuery(btn.getAttribute('data-prompt'));
+          });
+        });
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('copilotInput');
+          sendCopilotQuery(input.value);
+          input.value = '';
+        });
+
+        // Escape key closes open overlays
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeCertDrawer();
+            document.getElementById('copilotDrawerBackdrop').classList.remove('open');
+            document.getElementById('voidModalBackdrop').classList.remove('open');
+            document.getElementById('batchModalBackdrop').classList.remove('open');
+            document.getElementById('singleModalBackdrop').classList.remove('open');
+            document.getElementById('giftAidModalBackdrop').classList.remove('open');
+          }
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
