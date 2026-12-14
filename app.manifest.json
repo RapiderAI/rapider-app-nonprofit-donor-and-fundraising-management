@@ -4292,7 +4292,8 @@
       "icon": "fas fa-home",
       "displayInMenu": true,
       "order": 1,
-      "developmentDetails": "KPI cards (countSWR), live Donor Retention % gauge, LYBUNT/SYBUNT recovery counters, <48h unacknowledged gift SLA queue, restricted vs. unrestricted chart."
+      "developmentDetails": "KPI cards (countSWR), live Donor Retention % gauge, LYBUNT/SYBUNT recovery counters, <48h unacknowledged gift SLA queue, restricted vs. unrestricted chart.",
+      "enabled": true
     },
     {
       "name": "Constituent Donors",
@@ -4303,7 +4304,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 2,
-      "developmentDetails": "Searchable IndDonorProfile directory (findSWR), #activeFilterTagsBar with Clear all, generosity score, <rapider-phone-input> stewardship mobile, LYBUNT filter pills."
+      "developmentDetails": "Searchable IndDonorProfile directory (findSWR), #activeFilterTagsBar with Clear all, generosity score, <rapider-phone-input> stewardship mobile, LYBUNT filter pills.",
+      "enabled": true
     },
     {
       "name": "Major Gifts & Grants",
@@ -4314,7 +4316,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 3,
-      "developmentDetails": "<rapider-kanban> board across IDENTIFICATION, QUALIFICATION, CULTIVATION, SOLICITATION_SUBMITTED, AWARDED_COMMITTED, STEWARDSHIP_REPORTING, DECLINED (IndGrantProposal)."
+      "developmentDetails": "<rapider-kanban> board across IDENTIFICATION, QUALIFICATION, CULTIVATION, SOLICITATION_SUBMITTED, AWARDED_COMMITTED, STEWARDSHIP_REPORTING, DECLINED (IndGrantProposal).",
+      "enabled": true
     },
     {
       "name": "Gift & DAF Ledger",
@@ -4325,7 +4328,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 4,
-      "developmentDetails": "IndGiftTransaction ledger, tender badges (CARD_ACH, DAF_GRANT, STOCK, IN_KIND), hard/soft credit summary, acknowledgment & receipt status chips."
+      "developmentDetails": "IndGiftTransaction ledger, tender badges (CARD_ACH, DAF_GRANT, STOCK, IN_KIND), hard/soft credit summary, acknowledgment & receipt status chips.",
+      "enabled": true
     },
     {
       "name": "Pledges & Sustainers",
@@ -4336,7 +4340,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 5,
-      "developmentDetails": "IndPledgeCommitment multi-year installment & FinSubscription sustainer monitor, past-due installment alerts, matching-gift claim tracker."
+      "developmentDetails": "IndPledgeCommitment multi-year installment & FinSubscription sustainer monitor, past-due installment alerts, matching-gift claim tracker.",
+      "enabled": true
     },
     {
       "name": "Peer-to-Peer & Appeals",
@@ -4347,7 +4352,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 6,
-      "developmentDetails": "IndPeerFundraiser captain/team leaderboards linked to MktCampaign/MktEvent, goal progress bars (Decimal128), anonymous-safe recognition preview."
+      "developmentDetails": "IndPeerFundraiser captain/team leaderboards linked to MktCampaign/MktEvent, goal progress bars (Decimal128), anonymous-safe recognition preview.",
+      "enabled": true
     },
     {
       "name": "Restricted Funds & GL",
@@ -4358,7 +4364,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 7,
-      "developmentDetails": "IndRestrictedFund balances (UNRESTRICTED, PURPOSE_RESTRICTED, ENDOWMENT), mapped FinAccount, subledger-to-FinJournalEntry posting & release log."
+      "developmentDetails": "IndRestrictedFund balances (UNRESTRICTED, PURPOSE_RESTRICTED, ENDOWMENT), mapped FinAccount, subledger-to-FinJournalEntry posting & release log.",
+      "enabled": true
     },
     {
       "name": "Tax Receipts & Gift Aid",
@@ -4369,7 +4376,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 8,
-      "developmentDetails": "Sequential IndTaxReceipt register, batch year-end consolidated statement generator, void-and-reissue action, UK Gift Aid 25% claim export."
+      "developmentDetails": "Sequential IndTaxReceipt register, batch year-end consolidated statement generator, void-and-reissue action, UK Gift Aid 25% claim export.",
+      "enabled": true
     },
     {
       "name": "Retention & Appeal ROI",
@@ -4380,7 +4388,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": true,
       "order": 9,
-      "developmentDetails": "First-time vs. repeat retention cohorts, campaign cost-to-raise-a-dollar (MktCampaign), grant compliance report calendar, light/dark theme charts."
+      "developmentDetails": "First-time vs. repeat retention cohorts, campaign cost-to-raise-a-dollar (MktCampaign), grant compliance report calendar, light/dark theme charts.",
+      "enabled": true
     },
     {
       "name": "Constituent 360 Timeline",
@@ -4391,7 +4400,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 10,
-      "developmentDetails": "Full IndDonorProfile view (?id=...), hard vs. soft credit totals, pledges, tax receipts, grounded AI stewardship draft (projectChannelMessage), Back to list."
+      "developmentDetails": "Full IndDonorProfile view (?id=...), hard vs. soft credit totals, pledges, tax receipts, grounded AI stewardship draft (projectChannelMessage), Back to list.",
+      "enabled": true
     },
     {
       "name": "Grant & Major Gift Dossier",
@@ -4402,7 +4412,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 11,
-      "developmentDetails": "IndGrantProposal award stipulations, linked IndRestrictedFund burn rate, milestone deliverables, signed agreement files, Back to list."
+      "developmentDetails": "IndGrantProposal award stipulations, linked IndRestrictedFund burn rate, milestone deliverables, signed agreement files, Back to list.",
+      "enabled": true
     },
     {
       "name": "Record Gift / DAF / Stock",
@@ -4413,7 +4424,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 12,
-      "developmentDetails": "Sliding drawer capturing payer, tender, multi-fund Decimal128 splits, quid-pro-quo benefit deduction, soft-credit advisor, finally reset & closePageDrawer()."
+      "developmentDetails": "Sliding drawer capturing payer, tender, multi-fund Decimal128 splits, quid-pro-quo benefit deduction, soft-credit advisor, finally reset & closePageDrawer().",
+      "enabled": true
     },
     {
       "name": "Create Pledge Schedule",
@@ -4424,7 +4436,8 @@
       "icon": "fas fa-briefcase",
       "displayInMenu": false,
       "order": 13,
-      "developmentDetails": "Sliding drawer configuring multi-year IndPledgeCommitment, installment frequency, IndRestrictedFund designation, donor <rapider-phone-input>, and instant parent refresh."
+      "developmentDetails": "Sliding drawer configuring multi-year IndPledgeCommitment, installment frequency, IndRestrictedFund designation, donor <rapider-phone-input>, and instant parent refresh.",
+      "enabled": true
     }
   ],
   "workflows": [],
@@ -4574,5 +4587,236 @@
       "order": 13,
       "developmentDetails": "Sliding drawer configuring multi-year IndPledgeCommitment, installment frequency, IndRestrictedFund designation, donor <rapider-phone-input>, and instant parent refresh."
     }
-  ]
+  ],
+  "isPaid": false,
+  "price": "Free",
+  "developerName": "Tansel Ozkusaksiz",
+  "createdById": "e995822b-f88d-40ef-86df-0f07cb1149d8",
+  "createdBy": "Tansel Ozkusaksiz",
+  "appIdeaCreatedById": "e995822b-f88d-40ef-86df-0f07cb1149d8",
+  "appIdeaId": "1111af06-1e31-4843-9bd7-191d2088d843",
+  "appIdea": {
+    "id": "1111af06-1e31-4843-9bd7-191d2088d843",
+    "body": "# #188 Nonprofit Donor & Fundraising Management (`nonprofit-donor-and-fundraising-management`) — Scope of Work (SOW)\n\n- **App Number & Name:** `#188` — Nonprofit Donor & Fundraising Management\n- **Proposed App Key:** `nonprofit-donor-and-fundraising-management`\n- **Suite / Domain Key & Model Prefix:** `IND` (`Ind*`)\n- **Industry Benchmark Standard:** Benchmarked against leading global enterprise platforms in this category\n- **Target Release Posture:** Constituent Retention, Multi-Tender Gift & Sustainer Ledger, Major Gifts & Grants Kanban, Restricted Fund Subledger & Statutory Tax Receipting Microapplication\n\n---\n\n## 1. Executive Outcome & Target Audience\n\n### 1.1 Business Problem Solved\nCharities, foundations, NGOs, educational institutions, and cultural nonprofits lose over 55% of first-time donors annually while risking IRS/CRA/Charity Commission audit penalties when fundraising spreadsheets fail to distinguish legal hard credits from DAF/spouse soft credits, miscalculate quid-pro-quo gala deductibility, commingle donor-restricted funds with unrestricted operating cash, or edit issued tax receipts in place. **Rapider Nonprofit Donor & Fundraising Management (`nonprofit-donor-and-fundraising-management`)** unifies donor retention analytics, multi-tender gift & recurring sustainer processing, multi-year pledges, major-gift & institutional grant pipelines, FASB ASC 958 restricted fund subledger handoffs, and tamper-evident tax receipting directly atop canonical Rapider `crm`, `payments`, `subscriptions`, `acc`, `campaigns`, and `events` suites.\n\n### 1.2 Target Personas & Progressive Disclosure\n- **SME Fast-Path Defaults (Community Nonprofits, Food Banks, Arts Organizations, 1–15 Staff):** Start immediately with an `Unrestricted General Fund` and clean constituent views linked to `crm`, log card/check/DAF donations, monitor live Donor Retention % and LYBUNT lists, send 48-hour thank-you acknowledgments, and generate compliant single or year-end consolidated tax receipts in one click.\n- **Enterprise Progressive Disclosure (National Charities, University/Hospital Foundations, Global NGOs):** Activate FASB ASC 958 / Charities SORP restricted & endowment fund hierarchies (`IndRestrictedFund`), multi-fund split gifts, appreciated stock & in-kind valuations, corporate matching-gift claim pipelines, multi-year enforceable pledge installment schedules with write-off governance, institutional grant compliance deliverables, UK Gift Aid 25% reclaim schedules, and automated GL restriction-release journal handoffs to `acc`.\n\n### 1.3 Measurable Business Outcomes\n- **+10–18 Percentage-Point Lift in First-Time Donor Retention:** Sub-48-hour unacknowledged gift queues, generosity scoring, and LYBUNT/SYBUNT stewardship lists convert one-time givers into recurring sustainers.\n- **Zero DAF or Quid-Pro-Quo Tax Receipt Violations:** Deterministic receipt rules automatically block tax-deductible receipts on DAF grants (issuing non-tax acknowledgments to the advising donor) and subtract `fairMarketBenefitAmount` on event/gala gifts.\n- **100% Restricted Fund & GL Reconciliation:** Balanced `Decimal128` subledger postings to `FinJournalEntry` keep development totals and finance Statement of Activities reconciled to the cent.\n\n### Industry Benchmark Alignment\nArchitected and benchmarked against leading global enterprise platforms in this category to unify rapid SME onboarding with enterprise-grade governance, compliance, and cross-suite automation on Rapider.\n\n---\n\n## 2. In-Scope, Out-of-Scope & Suite Ownership Boundaries\n\n### 2.1 In-Scope Capabilities\n1. Constituent donor stewardship profiles (`IndDonorProfile`), retention/LYBUNT/SYBUNT segmentation, anonymity masking, and UK Gift Aid declaration tracking.\n2. Multi-tender gift ledger (`IndGiftTransaction` — card/ACH, check, DAF, stock, in-kind), multi-fund splits, quid-pro-quo fair-market-value benefit deduction, tribute/memorial tracking, and hard-vs-soft credit attribution.\n3. Multi-year enforceable pledges, installment schedules, recurring sustainer links, and governed write-offs (`IndPledgeCommitment`).\n4. Major-gift moves management and institutional grant proposal/award compliance `<rapider-kanban>` (`IndGrantProposal`) plus peer-to-peer fundraiser rollups (`IndPeerFundraiser`).\n5. Restricted/unrestricted fund registry (`IndRestrictedFund`) with subledger-to-`acc` (`FinJournalEntry`) gift & restriction-release handoffs.\n6. Sequential, immutable void-and-reissue statutory tax receipting (`IndTaxReceipt`).\n\n### 2.2 Out-of-Scope Capabilities (Delegated to Adjacent Rapider Apps)\n- **Payment gateway tokenization, ACH clearing, and card dunning execution:** Owned by `payments` (`FinPaymentIntent`) and `subscriptions` (`FinSubscription`).\n- **Core General Ledger trial balance, accounts payable disbursements, and audited GAAP balance-sheet generation:** Owned by `acc` (`FinAccount`, `FinJournalEntry`) and `accpayable` (`FinSupplierBill`).\n- **Congregational child check-in security badges, worship service orders, and sacramental/pastoral counseling logs:** Owned by `#189 Church & Religious Organization Management`.\n- **Broadcast email delivery engines and gala ticket seating check-in:** Owned by `campaigns`/`email` (`MktCampaign`, `MktEmailMessage`) and `events` (`MktEvent`).\n- **Standalone custom approval inbox:** Delegated strictly to Rapider Platform Home `WorkItem`s.\n\n### 2.3 Cross-Suite Ownership & Integration Contract\n\n| Domain / App | Owns (Canonical Models) | Integration Contract with `nonprofit-donor-and-fundraising-management` |\n| :--- | :--- | :--- |\n| **`nonprofit-donor-and-fundraising-management` (`#188` — This App)** | `IndDonorProfile`, `IndRestrictedFund`, `IndGiftTransaction`, `IndPledgeCommitment`, `IndGrantProposal`, `IndPeerFundraiser`, `IndTaxReceipt` | Owns donor retention intelligence, hard/soft gift attribution, pledges, grants, restricted-fund subledger rules, and statutory tax receipts. |\n| **Core `crm` App (`CRM` Suite)** | `CrmAccount`, `CrmContact` | Every `IndDonorProfile` binds `crmContactId` or `crmAccountId`; DAF sponsors, foundations, and matching employers are canonical `CrmAccount`s. |\n| **`payments` & `subscriptions` (`FIN`)** | `FinPaymentIntent`, `FinSubscription` | Online gifts settle via `FinPaymentIntent`; monthly sustainers link `subscriptionId -> FinSubscription.id`. |\n| **`acc` (`FIN` Suite)** | `FinAccount`, `FinJournalEntry` | `IndRestrictedFund` maps to `FinAccount`; settled gifts, pledge receivables, and restriction releases post balanced `FinJournalEntry` batches. |\n| **`campaigns` & `events` (`MKT` Suite)** | `MktCampaign`, `MktEvent` | Gifts and P2P pages attribute `appealCampaignId -> MktCampaign.id` and gala/quid-pro-quo events `eventId -> MktEvent.id`. |\n| **Rapider Platform Services** | Identity/RBAC, Home `WorkItem`, `projectChannelMessage`, Files | Pledge write-offs and restricted-fund transfers route via Home `WorkItem`s; signed grant agreements & PDF tax receipts reside in Platform Files. |\n\n---\n\n## 3. Primary Web Pages & Sidebar Navigation Architecture\n\nTo comply strictly with the **Rapider Minimum 3 Items Sidebar Rule**, all visible pages are organized into **3 sidebar sections (`Overview`, `Giving & Campaigns`, `Funds & Tax Compliance`) containing 3 visible items each (9 visible menu items total)**, while detail and drawer routes set `displayOnMenu: false`.\n\n| # | Route | Page Title | Sidebar Section | Menu Visible | Key Components & UX |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 1 | `dashboard` | Fundraising Hub | `Overview` | `true` (Order 1) | KPI cards (`countSWR`), live Donor Retention % gauge, LYBUNT/SYBUNT recovery counters, <48h unacknowledged gift SLA queue, restricted vs. unrestricted chart. |\n| 2 | `donors` | Constituent Donors | `Overview` | `true` (Order 2) | Searchable `IndDonorProfile` directory (`findSWR`), `#activeFilterTagsBar` with `Clear all`, generosity score, `<rapider-phone-input>` stewardship mobile, LYBUNT filter pills. |\n| 3 | `major-gifts-grants` | Major Gifts & Grants | `Overview` | `true` (Order 3) | `<rapider-kanban>` board across `IDENTIFICATION`, `QUALIFICATION`, `CULTIVATION`, `SOLICITATION_SUBMITTED`, `AWARDED_COMMITTED`, `STEWARDSHIP_REPORTING`, `DECLINED` (`IndGrantProposal`). |\n| 4 | `gifts` | Gift & DAF Ledger | `Giving & Campaigns` | `true` (Order 4) | `IndGiftTransaction` ledger, tender badges (`CARD_ACH`, `DAF_GRANT`, `STOCK`, `IN_KIND`), hard/soft credit summary, acknowledgment & receipt status chips. |\n| 5 | `pledges-sustainers` | Pledges & Sustainers | `Giving & Campaigns` | `true` (Order 5) | `IndPledgeCommitment` multi-year installment & `FinSubscription` sustainer monitor, past-due installment alerts, matching-gift claim tracker. |\n| 6 | `peer-fundraisers` | Peer-to-Peer & Appeals | `Giving & Campaigns` | `true` (Order 6) | `IndPeerFundraiser` captain/team leaderboards linked to `MktCampaign`/`MktEvent`, goal progress bars (`Decimal128`), anonymous-safe recognition preview. |\n| 7 | `restricted-funds` | Restricted Funds & GL | `Funds & Tax Compliance` | `true` (Order 7) | `IndRestrictedFund` balances (`UNRESTRICTED`, `PURPOSE_RESTRICTED`, `ENDOWMENT`), mapped `FinAccount`, subledger-to-`FinJournalEntry` posting & release log. |\n| 8 | `tax-receipts` | Tax Receipts & Gift Aid | `Funds & Tax Compliance` | `true` (Order 8) | Sequential `IndTaxReceipt` register, batch year-end consolidated statement generator, void-and-reissue action, UK Gift Aid 25% claim export. |\n| 9 | `stewardship-analytics` | Retention & Appeal ROI | `Funds & Tax Compliance` | `true` (Order 9) | First-time vs. repeat retention cohorts, campaign cost-to-raise-a-dollar (`MktCampaign`), grant compliance report calendar, light/dark theme charts. |\n| 10 | `donor-detail` | Constituent 360 Timeline | *(Hidden)* | `false` | Full `IndDonorProfile` view (`?id=...`), hard vs. soft credit totals, pledges, tax receipts, grounded AI stewardship draft (`projectChannelMessage`), `Back to list`. |\n| 11 | `grant-detail` | Grant & Major Gift Dossier | *(Hidden)* | `false` | `IndGrantProposal` award stipulations, linked `IndRestrictedFund` burn rate, milestone deliverables, signed agreement files, `Back to list`. |\n| 12 | `gift-drawer` | Record Gift / DAF / Stock | *(Hidden)* | `false` | Sliding drawer capturing payer, tender, multi-fund `Decimal128` splits, quid-pro-quo benefit deduction, soft-credit advisor, `finally` reset & `closePageDrawer()`. |\n| 13 | `pledge-drawer` | Create Pledge Schedule | *(Hidden)* | `false` | Sliding drawer configuring multi-year `IndPledgeCommitment`, installment frequency, `IndRestrictedFund` designation, donor `<rapider-phone-input>`, and instant parent refresh. |\n\n### Mandatory Rapider UI Standards Enforced Across All Pages\n- **SWR-First Clean Reads:** Initial loads invoke `window.rapiderApi.findSWR` / `countSWR` with zero manual `isDeleted` filter clauses in API payloads and filter `item.isDeleted !== true` in memory.\n- **Table Actions & Row Navigation:** Clicking primary identifiers (Constituent Name, Gift Number, Pledge Code, Proposal Title, Receipt Number) navigates to the detail route (`font-semibold text-primary hover:underline cursor-pointer`). **Zero standalone \"View\" buttons** appear in `Actions`; rows render icon+text **Edit** and icon-only **Delete** (`title=\"Delete\" aria-label=\"Delete\"`).\n- **Custom Elements & Contrast:** Stewardship phone inputs use `<rapider-phone-input>`, `#/major-gifts-grants` uses `<rapider-kanban>`, all primary/danger buttons enforce `#ffffff !important` white text, and native browser `alert`/`confirm`/`prompt` are banned.\n\n---\n\n## 4. Canonical Data Models (`Ind*` — 7 Models)\n\nAll models belong to the `IND` domain (`Ind*` prefix), omit `projectId`, assign platform UUIDs (`00000000-xxxx-xxxx-xxxx-xxxxxxxxxxxx` in deterministic seeds), store monetary gifts/pledges/benefits/receipts as `Decimal128`, and track concurrency via `version`.\n\n| Model Name | Key Fields & Types | Relationships & External Refs | Invariants & Lifecycle |\n| :--- | :--- | :--- | :--- |\n| **`IndDonorProfile`** | `id: UUID`, `constituentCode: String`, `donorType: Enum(INDIVIDUAL, HOUSEHOLD, FOUNDATION, CORPORATE, DAF_SPONSOR)`, `displayName: String`, `stewardshipPhone: String (E.164)?`, `lifetimeHardCreditAmt: Decimal128`, `lifetimeSoftCreditAmt: Decimal128`, `firstGiftDate: Date?`, `latestGiftDate: Date?`, `largestGiftAmt: Decimal128`, `currencyCode: String`, `generosityScore: Decimal128 (0..100)`, `retentionCohort: Enum(NEW_FIRST_TIME, REPEAT_ACTIVE, SUSTAINER, LYBUNT, SYBUNT, LAPSED)`, `isAnonymousDefault: Boolean`, `ukGiftAidActive: Boolean`, `ukGiftAidSignedAt: Date?`, `version: Int` | `crmContactId -> CrmContact.id?`, `crmAccountId -> CrmAccount.id?`, `assignedGiftOfficerId -> HrEmployee.id?` | Exactly one of `crmContactId` or `crmAccountId` must be bound as primary legal constituent; `isAnonymousDefault = true` masks `displayName` for non-Finance/non-assigned roles. |\n| **`IndRestrictedFund`** | `id: UUID`, `fundCode: String`, `name: String`, `restrictionClass: Enum(UNRESTRICTED_GENERAL, TEMPORARILY_PURPOSE_RESTRICTED, TIME_RESTRICTED, PERMANENT_ENDOWMENT)`, `purposeDescription: String`, `totalContributedAmt: Decimal128`, `releasedOrSpentAmt: Decimal128`, `availableRestrictedBalance: Decimal128`, `currencyCode: String`, `isActive: Boolean`, `version: Int` | `revenueGlAccountId -> FinAccount.id`, `netAssetGlAccountId -> FinAccount.id` | Unique `fundCode`; `releasedOrSpentAmt` on restricted funds cannot exceed `totalContributedAmt` (`availableRestrictedBalance >= 0.00`). |\n| **`IndGiftTransaction`** | `id: UUID`, `giftNumber: String`, `receivedAt: DateTime`, `tenderType: Enum(CARD_ACH, CHECK, WIRE, DAF_GRANT, STOCK_SECURITIES, IN_KIND_GOODS, EMPLOYER_MATCH)`, `grossAmount: Decimal128`, `fairMarketBenefitAmount: Decimal128`, `taxDeductibleAmount: Decimal128`, `currencyCode: String`, `fundAllocationsJson: JSON`, `softCreditsJson: JSON`, `tributeType: Enum(NONE, IN_HONOR_OF, IN_MEMORY_OF)`, `tributeHonoreeName: String?`, `isAnonymous: Boolean`, `acknowledgmentStatus: Enum(UNACKNOWLEDGED, ACKNOWLEDGED, NOT_REQUIRED)`, `glPostingStatus: Enum(UNPOSTED, POSTED_TO_GL, REVERSED)`, `status: Enum(PENDING_SETTLEMENT, SETTLED, REFUNDED_VOIDED)`, `version: Int` | `hardCreditDonorId -> IndDonorProfile.id`, `pledgeId -> IndPledgeCommitment.id?`, `grantProposalId -> IndGrantProposal.id?`, `peerFundraiserId -> IndPeerFundraiser.id?`, `paymentIntentId -> FinPaymentIntent.id?`, `appealCampaignId -> MktCampaign.id?`, `eventId -> MktEvent.id?`, `journalEntryId -> FinJournalEntry.id?`, `taxReceiptId -> IndTaxReceipt.id?` | Hard invariants: `sum(fundAllocationsJson.amount) == grossAmount` and `taxDeductibleAmount == max(0, grossAmount - fairMarketBenefitAmount)` unless `tenderType == DAF_GRANT` (where `taxDeductibleAmount == 0.00` for receipting because DAF sponsor already issued tax deduction); `POSTED_TO_GL` gifts cannot be edited in place without a Home `WorkItem` reversal. |\n| **`IndPledgeCommitment`** | `id: UUID`, `pledgeNumber: String`, `commitmentType: Enum(FIXED_MULTI_YEAR_PLEDGE, SUSTAINER_RECURRING, MATCHING_CLAIM)`, `pledgedAt: Date`, `totalPledgedAmount: Decimal128`, `paidToDateAmount: Decimal128`, `writtenOffAmount: Decimal128`, `remainingBalanceAmount: Decimal128`, `currencyCode: String`, `installmentFrequency: Enum(MONTHLY, QUARTERLY, SEMI_ANNUAL, ANNUAL, CUSTOM)`, `nextInstallmentDueDate: Date?`, `installmentsJson: JSON`, `status: Enum(ACTIVE, PAST_DUE, FULFILLED, WRITTEN_OFF, CANCELLED)`, `version: Int` | `donorId -> IndDonorProfile.id`, `restrictedFundId -> IndRestrictedFund.id`, `subscriptionId -> FinSubscription.id?`, `writeOffWorkItemId -> WorkItem.id?` | `paidToDateAmount + writtenOffAmount + remainingBalanceAmount == totalPledgedAmount` for fixed pledges; pledge write-offs (`writtenOffAmount > 0`) require Home `WorkItem` approval. |\n| **`IndGrantProposal`** | `id: UUID`, `proposalCode: String`, `opportunityType: Enum(INSTITUTIONAL_GRANT, MAJOR_GIFT_ASK)`, `title: String`, `stage: Enum(IDENTIFICATION, QUALIFICATION, CULTIVATION, SOLICITATION_SUBMITTED, AWARDED_COMMITTED, STEWARDSHIP_REPORTING, DECLINED)`, `askAmount: Decimal128`, `awardedAmount: Decimal128?`, `currencyCode: String`, `submissionDeadline: Date?`, `nextComplianceReportDue: Date?`, `deliverablesJson: JSON`, `agreementFileId: UUID?`, `version: Int` | `funderDonorId -> IndDonorProfile.id`, `restrictedFundId -> IndRestrictedFund.id`, `leadOfficerEmployeeId -> HrEmployee.id` | Transitioning `stage` to `AWARDED_COMMITTED` requires `awardedAmount > 0` and binds a target `IndRestrictedFund`. |\n| **`IndPeerFundraiser`** | `id: UUID`, `pageSlug: String`, `title: String`, `teamName: String?`, `goalAmount: Decimal128`, `raisedAmount: Decimal128`, `donorCount: Int`, `currencyCode: String`, `status: Enum(ACTIVE, COMPLETED, ARCHIVED)`, `version: Int` | `championDonorId -> IndDonorProfile.id`, `appealCampaignId -> MktCampaign.id`, `restrictedFundId -> IndRestrictedFund.id`, `eventId -> MktEvent.id?` | Gifts through a P2P page record `HARD_CREDIT` to the actual giver and `SOFT_CREDIT` to `championDonorId`. |\n| **`IndTaxReceipt`** | `id: UUID`, `receiptSequenceNumber: String`, `receiptScope: Enum(SINGLE_GIFT, ANNUAL_CONSOLIDATED)`, `taxJurisdiction: Enum(US_IRS_501C3, CA_CRA, UK_GIFT_AID, EU_DONATION, NON_DEDUCTIBLE_ACK)`, `taxYear: Int`, `issuedAt: DateTime`, `legalDonorNameSnapshot: String`, `grossGiftTotal: Decimal128`, `benefitValueTotal: Decimal128`, `eligibleTaxDeductibleTotal: Decimal128`, `ukGiftAidReclaimAmt: Decimal128?`, `currencyCode: String`, `goodsOrServicesDisclosure: String`, `status: Enum(ISSUED, VOIDED_REPLACED)`, `voidReason: String?`, `replacedByReceiptId: UUID?`, `pdfFileId: UUID?`, `version: Int` | `donorId -> IndDonorProfile.id`, `giftIds: UUID[]` | Unique sequential `receiptSequenceNumber`; `ISSUED` receipts are strictly immutable — any correction invokes `voidAndReissueTaxReceipt`, marking the original `VOIDED_REPLACED` and creating a new sequential receipt. |\n\n---\n\n## 5. Core End-to-End User Journeys\n\n### Journey 1: DAF Grant vs. Gala Split-Gift Entry & Statutory Receipt Guardrails\n1. Gift Processing Specialist opens `#/gifts`, clicks **Record Gift** (`gift-drawer`), and logs a `\\$10,000.00` `DAF_GRANT` from `Fidelity Charitable` (`hardCreditDonorId`) advised by constituent `Dr. Maya Lin` (`SOFT_CREDIT`), designated `100%` to `Clean Water Restricted Fund`.\n2. `ind.nonprofit.recordGift` credits `\\$10,000.00` hard credit to `Fidelity Charitable` and `\\$10,000.00` soft credit to `Dr. Maya Lin`, blocks issuing an IRS 501(c)(3) tax-deductible receipt to `Dr. Maya Lin` (`NON_DEDUCTIBLE_ACK` thank-you letter queued instead), and posts a restricted revenue `FinJournalEntry` to `acc`.\n3. Next, the specialist logs a `\\$500.00` `CARD_ACH` Gala ticket/donation (`eventId -> MktEvent`) with `fairMarketBenefitAmount = \\$120.00` dinner value; the command computes `taxDeductibleAmount = \\$380.00` (`Decimal128`) and issues sequential receipt `RCPT-2026-004182` disclosing the `\\$120.00` quid-pro-quo benefit.\n\n### Journey 2: Major Gift & Foundation Grant Moves Management (`<rapider-kanban>`)\n1. Major Gifts Officer opens `#/major-gifts-grants`, filters by `Opportunity Type: \"INSTITUTIONAL_GRANT\"`, verifies `#activeFilterTagsBar`, and drags `GRT-2026-019 (Gates Regional Literacy Initiative — \\$250,000.00)` from `SOLICITATION_SUBMITTED` to `AWARDED_COMMITTED`.\n2. The officer links `IndRestrictedFund` (`FND-LIT-2026`), sets `nextComplianceReportDue = 2026-12-15`, and creates a 2-year `IndPledgeCommitment` (`2 x \\$125,000.00` installments).\n3. Inside `#/grant-detail?id=...`, the officer triggers a grounded AI funder stewardship update in `projectChannelMessage` citing actual restricted spend and milestone KPIs.\n\n### Journey 3: Pledge Write-Off & Restricted Fund Reallocation via Home `WorkItem`\n1. Donor requests reallocating a prior `\\$5,000.00` gift from `Youth Scholarship Restricted Fund` to `Emergency Relief Restricted Fund` (with signed donor email attached), while a separate uncollectible `\\$2,500.00` pledge requires write-off.\n2. Both requests are blocked from unilateral CSR execution and generate Rapider Home `WorkItem`s for the Finance Controller & Development Director.\n3. Upon approval, reversing and reclassifying `FinJournalEntry` lines post to `acc`, voiding and reissuing any affected `IndTaxReceipt` if tax-deductible terms changed.\n\n### Journey 4: Year-End Consolidated Sustainer Tax Statements\n1. In January, Development Operations opens `#/tax-receipts` and triggers **Generate Annual Sustainer Statements** for `taxYear = 2026`.\n2. `annualTaxStatementWorkflow` aggregates all unreceipted `SETTLED` monthly `FinSubscription` gifts per `IndDonorProfile`, excludes `DAF_GRANT` items, generates sequential `ANNUAL_CONSOLIDATED` `IndTaxReceipt` PDFs in Platform Files, and updates constituent timelines.\n\n### Journey 5: Record Click-Through Navigation (`Constituent Donors -> Constituent 360 -> Back Restoration`)\n1. From `#/donors` filtered to `Retention Cohort: \"LYBUNT\"` and `Search: \"Lin\"`, the Development Officer clicks `Dr. Maya Lin`.\n2. Router navigates cleanly to `#/donor-detail?id=00000000-0188-0000-0000-000000000210` without `<base href>` 404 diversion, showing both `lifetimeHardCreditAmt` and `lifetimeSoftCreditAmt`, DAF history, and stewardship tasks.\n3. Clicking `Back to list` (`#btnGoBack`) returns to `#/donors` with `Retention Cohort: \"LYBUNT\"` and `Search: \"Lin\"` preserved in `#activeFilterTagsBar`.\n\n---\n\n## 6. Consolidated Feature Priorities & Work Packages\n\n### `P0` Foundation Work Packages (Must-Have for Initial Release)\n- **WP-P0-1 — Constituent Stewardship, Retention & Hard/Soft Attribution (`NFP-001`, `NFP-002`, `NFP-003`):** Deliver `IndDonorProfile` bound to `CrmContact`/`CrmAccount` with `<rapider-phone-input>`, Donor Retention % / LYBUNT / SYBUNT cohorts, and dual hard/soft credit rollups.\n- **WP-P0-2 — Multi-Tender Gifts, Quid-Pro-Quo Math, Pledges & Sustainers (`NFP-005`, `NFP-006`, `NFP-007`, `NFP-008`):** Build `IndGiftTransaction` (`FinPaymentIntent` link, multi-fund `Decimal128` splits, benefit deduction), `IndPledgeCommitment` installment schedules, Home `WorkItem` write-offs, and `FinSubscription` sustainer binding.\n- **WP-P0-3 — Major Gifts / Grants Kanban & Restricted Fund GL Subledger (`NFP-011`, `NFP-014`, `NFP-015`):** Deliver `<rapider-kanban>` `IndGrantProposal` moves management, `IndRestrictedFund` registry, and balanced `FinJournalEntry` postings to `acc`.\n- **WP-P0-4 — Sequential Immutable Tax Receipting (`NFP-016`, `NFP-017`):** Build `IndTaxReceipt` numbering, DAF non-deductible receipt protection, annual sustainer consolidation, and immutable void-and-reissue workflows.\n\n### `P1` Enterprise Scale Work Packages\n- **WP-P1-1 — Tribute Giving, Employer Matching, P2P Pages & 48h Stewardship Queue (`NFP-004`, `NFP-009`, `NFP-010`, `NFP-019`):** Add honor/memorial next-of-kin notices, corporate match claim tracking, `IndPeerFundraiser` rollups (`MktCampaign`/`MktEvent`), and <48h unacknowledged gift SLA queues.\n- **WP-P1-2 — Grant Milestones, UK Gift Aid & Restricted Diversion Gates (`NFP-012`, `NFP-018`, `NFP-020`):** Deliver grant deliverable calendars, HMRC 25% Gift Aid schedules, and Home `WorkItem` approval gates for restricted-fund reallocations.\n\n### `P2` Adjacent & Grounded AI Work Packages\n- **WP-P2-1 — Stewardship AI, Churn Scoring, Appeal ROI & Privacy Masking (`NFP-013`, `NFP-021`, `NFP-022`, `NFP-023`, `NFP-024`):** Deliver grounded AI thank-you/grant briefs in `projectChannelMessage`, sustainer churn alerts, cost-to-raise-a-dollar dashboards, strict anonymous donor masking, and natural-language LYBUNT copilot queries.\n\n---\n\n## 7. Roles, Permissions & Field-Level Governance\n\n| Role | Permitted Actions | Restricted / Field-Level Boundaries |\n| :--- | :--- | :--- |\n| **Development Associate / Gift Clerk** | Enter `IndGiftTransaction`s, issue standard `IndTaxReceipt`s, send acknowledgments, manage `IndPeerFundraiser` pages. | Cannot write off `IndPledgeCommitment` balances, reallocate posted `IndRestrictedFund` gifts, or edit `ISSUED` tax receipts in place. |\n| **Major Gifts / Grants Officer** | Manage assigned `IndDonorProfile` portfolios and `<rapider-kanban>` `IndGrantProposal` pipeline, draft AI stewardship briefs in `projectChannelMessage`. | Cannot modify GL `FinAccount` mappings on `IndRestrictedFund` or unmask `isAnonymous = true` donors outside their assigned portfolio. |\n| **Nonprofit Finance Controller** | Configure `IndRestrictedFund` -> `FinAccount` mappings, trigger subledger-to-`FinJournalEntry` postings & restriction releases, approve write-off/reallocation `WorkItem`s, execute `voidAndReissueTaxReceipt`. | Cannot alter immutable donor Gift Aid signature timestamps without new donor documentation. |\n| **Volunteer / Event Coordinator** | View `MktEvent` gala check-ins and P2P team progress (`IndPeerFundraiser`) with anonymous gifts masked as `\"Anonymous Donor\"`. | Zero access to constituent wealth/generosity scores, tax IDs, bank/payment references, or major-gift cultivation notes. |\n| **Development Director / Admin** | Full configuration of fundraising appeals, stewardship SLAs, receipt templates, retention analytics, and co-approving high-value `WorkItem`s. | Cannot bypass append-only sequential `IndTaxReceipt` audit logs or post unbalanced GL journals. |\n\n---\n\n## 8. Technical APIs, Guarded Commands, Events & `requiredWorkflows`\n\n### 8.1 Guarded Domain Commands\nEvery mutating command enforces `idempotencyKey`, `correlationId`, and `expectedVersion`:\n- `ind.nonprofit.recordGift` — Validates `Decimal128` fund split conservation, quid-pro-quo / DAF tax-deductibility rules, updates hard/soft credits on `IndDonorProfile`, applies installment payments to `IndPledgeCommitment`, and queues GL posting.\n- `ind.nonprofit.issueTaxReceipt` — Generates gapless sequential `IndTaxReceipt` (blocking deductible IRS/CRA receipts on `DAF_GRANT` tenders).\n- `ind.nonprofit.voidAndReissueTaxReceipt` — Marks existing `IndTaxReceipt` as `VOIDED_REPLACED` with `voidReason` and atomically issues a new sequential receipt.\n- `ind.nonprofit.releaseFundRestriction` — Verifies `availableRestrictedBalance >= amount` on `IndRestrictedFund` and posts ASC 958 restriction-release `FinJournalEntry` to `acc`.\n\n### 8.2 Domain Events Published & Consumed (Kafka)\n- **Published:** `ind.nonprofit.giftSettled.v1`, `ind.nonprofit.taxReceiptIssued.v1`, `ind.nonprofit.pledgePastDue.v1`, `ind.nonprofit.grantAwarded.v1`, `ind.nonprofit.fundRestrictionReleased.v1`.\n- **Consumed:** `fin.payment.succeeded.v1` / `fin.subscription.renewed.v1` (auto-creates settled `IndGiftTransaction` for recurring sustainers), `mkt.event.registered.v1` (links gala ticket quid-pro-quo benefits).\n\n### 8.3 `requiredWorkflows` (Declared in `app.manifest.json`)\n1. `giftSettlementSubledgerAndReceiptWorkflow` — Reconciles `FinPaymentIntent` settlements, updates constituent hard/soft totals & retention cohorts, posts `FinJournalEntry` batches, and triggers 48-hour acknowledgment queues.\n2. `pledgeInstallmentAndWriteOffWorkflow` — Dispatches upcoming pledge installment reminders, flags `PAST_DUE` commitments, and routes write-off requests to Home `WorkItem`s.\n3. `annualTaxStatementAndGiftAidWorkflow` — Compiles consolidated year-end donor tax statements and UK HMRC Gift Aid 25% reclaim schedules.\n4. `donorRetentionCohortSweepWorkflow` — Nightly recalculation of `NEW_FIRST_TIME`, `REPEAT_ACTIVE`, `LYBUNT`, `SYBUNT`, and `LAPSED` statuses plus generosity scores.\n\n### 8.4 Grounded Rapider AI Rules\n- AI Stewardship & Grant Briefs (`NFP-013`) and Fundraising Copilot queries (`NFP-024`) MUST ground every figure in `IndDonorProfile`, `IndGiftTransaction`, `IndGrantProposal`, and `IndRestrictedFund` records with clickable citations.\n- AI MUST strictly enforce `isAnonymous` masking for unauthorized callers, MUST NEVER fabricate tax deductibility advice, and MUST require explicit human confirmation before dispatching external donor emails, voiding receipts, or releasing restricted funds.\n\n---\n\n## 9. Security, Privacy, Compliance & Non-Functional Requirements\n\n- **IRS Pub 1771, CRA Charities Directorate, UK HMRC Gift Aid & FASB ASC 958:** Enforces statutory contemporaneous written acknowledgment disclosures (`goodsOrServicesDisclosure`), sequential tamper-evident receipt numbering, 7-year financial/tax receipt retention, and strict separation of donor-restricted vs. unrestricted net assets.\n- **PCI-DSS, GDPR & Donor Bill of Rights Privacy:** Zero raw card/ACH numbers touch `Ind*` tables (handled exclusively via `payments` `FinPaymentIntent` tokens); donor anonymity preferences (`isAnonymousDefault`, `isAnonymous`) are enforced server-side across APIs and exports.\n- **Monetary Precision:** All gift amounts (e.g., `\\$10,000.00`), quid-pro-quo fair market values (`\\$120.00`), Gift Aid 25% reclaims, and grant burn balances use `Decimal128` — zero floating-point errors.\n- **Accessibility & Responsive UX:** Full WCAG 2.2 AA compliance (`#ffffff !important` contrast on primary/danger buttons across light and dark modes, ARIA labels on icon-only Delete buttons) across `390px` gala mobile devices, `768px` major-gift tablets, and `1440px` gift-processing desktops.\n\n---\n\n## 10. Deterministic Acceptance Criteria\n\n1. **Sidebar 3-Item Section Rule:** `app.manifest.json` defines 3 visible sidebar sections (`Overview`, `Giving & Campaigns`, `Funds & Tax Compliance`) with 3 visible items each (`displayOnMenu: true`) and 4 hidden detail/drawer routes (`displayOnMenu: false`).\n2. **SWR & Soft-Delete Cleanliness:** Every page load uses `findSWR` / `countSWR` without manual `isDeleted` API query filters and defensively filters `item.isDeleted !== true` in memory.\n3. **Active Filter Tags & Clear All:** Filtering `#/donors`, `#/gifts`, or `#/major-gifts-grants` renders `#activeFilterTagsBar` with HTML-escaped dismissible chips and `[Clear all]`, synchronously updating both table and `<rapider-kanban>` views.\n4. **Table Action Standard:** Zero standalone \"View\" buttons exist in `Actions`; Constituent Names, Gift Numbers, Pledge Numbers, Proposal Titles, and Receipt Numbers navigate to detail routes, Edit buttons render icon + text, and Delete buttons render icon-only with `title=\"Delete\"` and `aria-label=\"Delete\"`.\n5. **Custom Elements Adoption:** Donor stewardship phone fields use `<rapider-phone-input>`, and `#/major-gifts-grants` uses `<rapider-kanban>`.\n6. **Optimistic Lifecycle & Native Dialog Ban:** Saving `gift-drawer` or `pledge-drawer` resets button state in `finally`, calls `closePageDrawer()`, clears SWR cache, and updates parent views optimistically; deletions use `#rapiderConfirmOkBtn` with zero `window.alert`/`confirm`/`prompt`.\n7. **DAF & Quid-Pro-Quo Receipt Invariants:** Recording a `DAF_GRANT` sets `taxDeductibleAmount = 0.00` for individual advisor receipting and blocks IRS/CRA tax-deductible receipt issuance to the advisor; recording a gala gift with `grossAmount = \\$500.00` and `fairMarketBenefitAmount = \\$120.00` sets `taxDeductibleAmount = \\$380.00` (`Decimal128`).\n8. **Immutable Void-and-Reissue Receipts:** Direct mutation of an `ISSUED` `IndTaxReceipt` fails deterministically; `ind.nonprofit.voidAndReissueTaxReceipt` marks the prior receipt `VOIDED_REPLACED` and creates a new sequential receipt.\n9. **Restricted Fund Over-Release & Reallocation Gate:** Releasing more than `availableRestrictedBalance` on an `IndRestrictedFund` is rejected, and reallocating a posted restricted gift requires Home `WorkItem` approval.\n10. **Anonymous Donor Masking:** Querying `IndGiftTransaction` or `IndPeerFundraiser` as an Event/Volunteer role masks `displayName` whenever `isAnonymous = true`.\n11. **Click-Through Navigation & State Restoration:** Clicking a constituent on `#/donors` transitions to `#/donor-detail?id=...` without `<base href>` 404 diversion, renders hard/soft credits and receipts, and `Back to list` restores prior filter tags.\n12. **Canonical Suite Reuse & Zero `projectId`:** Zero `Ind*` models define `projectId`, and constituent masters, payment rails, subscriptions, campaigns, and GL journals reuse `CrmContact`/`CrmAccount`, `FinPaymentIntent`, `FinSubscription`, `MktCampaign`, and `FinJournalEntry`.\n",
+    "files": [],
+    "createdById": "e995822b-f88d-40ef-86df-0f07cb1149d8",
+    "createdBy": "Tansel Ozkusaksiz"
+  },
+  "githubRepo": {
+    "name": "rapider-app-nonprofit-donor-and-fundraising-management"
+  },
+  "pipeline": {
+    "currentStage": "app-metadata-completed",
+    "statusLabel": "Architecture Manifested",
+    "currentStep": 6,
+    "totalSteps": 14,
+    "progressPercent": 42,
+    "message": "Synchronized from GitHub application manifest",
+    "version": null,
+    "updatedAt": "2026-11-02T09:39:04.036Z",
+    "milestones": [
+      {
+        "key": "submitted",
+        "label": "Idea Submitted",
+        "icon": "fas fa-lightbulb",
+        "status": "completed",
+        "description": "App concept and requirements registered."
+      },
+      {
+        "key": "approved",
+        "label": "Community Approved",
+        "icon": "fas fa-check-circle",
+        "status": "completed",
+        "description": "Idea reviewed, vetted, and approved by community/admins."
+      },
+      {
+        "key": "sow_plan",
+        "label": "SOW & Implementation Plan",
+        "icon": "fas fa-file-contract",
+        "status": "completed",
+        "description": "Requirements analyzed and architecture roadmap generated."
+      },
+      {
+        "key": "sow_approved",
+        "label": "SOW Community Approval",
+        "icon": "fas fa-user-check",
+        "status": "completed",
+        "description": "Human in the loop: Scope of work and architecture roadmap approved by community."
+      },
+      {
+        "key": "queued",
+        "label": "Queued for Build",
+        "icon": "fas fa-layer-group",
+        "status": "completed",
+        "description": "Waiting in line for autonomous agent harness pipeline."
+      },
+      {
+        "key": "manifest",
+        "label": "Architecture Manifested",
+        "icon": "fas fa-cubes",
+        "status": "completed",
+        "description": "GitHub repository and application manifest scaffolded."
+      },
+      {
+        "key": "data_models",
+        "label": "Data Schemas & API Models",
+        "icon": "fas fa-database",
+        "status": "pending",
+        "description": "Data schemas, API definitions, and entity relations generated."
+      },
+      {
+        "key": "backend_api",
+        "label": "Database & API Development",
+        "icon": "fas fa-network-wired",
+        "status": "pending",
+        "description": "Isolated database, OpenAPI endpoints, and mock records implemented."
+      },
+      {
+        "key": "frontend",
+        "label": "Frontend UI Built",
+        "icon": "fas fa-paint-brush",
+        "status": "pending",
+        "description": "Responsive HTML layouts, web components, and pages constructed."
+      },
+      {
+        "key": "workflows",
+        "label": "Workflows & Functions",
+        "icon": "fas fa-diagram-project",
+        "status": "pending",
+        "description": "Rapider workflows, lambda functions, AI step functions, and pub/sub events integrated."
+      },
+      {
+        "key": "testing",
+        "label": "End-to-End Testing",
+        "icon": "fas fa-vial-circle-check",
+        "status": "pending",
+        "description": "Automated test suite, scenario runs, and smoke tests verified."
+      },
+      {
+        "key": "qa_approved",
+        "label": "Release Community Approval",
+        "icon": "fas fa-user-shield",
+        "status": "pending",
+        "description": "Human in the loop: Test results, QA verification, and pre-release build approved by community."
+      },
+      {
+        "key": "versioning",
+        "label": "Version Released",
+        "icon": "fas fa-rocket",
+        "status": "pending",
+        "description": "Immutable release version tagged with locked changelog."
+      },
+      {
+        "key": "deployment",
+        "label": "Live Cloud Deployment",
+        "icon": "fas fa-cloud-upload-alt",
+        "status": "pending",
+        "description": "Application deployed to cloud and available for workspace install."
+      }
+    ]
+  },
+  "developBuild": {
+    "version": "develop",
+    "buildNumber": "1797285240038",
+    "commitSha": "7e4b9d40f61ef79e6e5ff1da45ac8e53e0466786",
+    "commitMessage": "feat(design-preview): publish Stage 1 UI preview pages for live review (pre-Stage 2 QA)",
+    "commitDate": "2026-12-14T21:53:54Z",
+    "manifestSha": "653a5b5eda06cd866813e837fddb6eb7e9b50965",
+    "asyncTemplatesSha": "",
+    "pageShas": {
+      "pages/dashboard/dashboard.html": "68b3959a61acbe743e1b69fa921fe73f0914fcc8",
+      "pages/donor-detail/donor-detail.html": "f3da89b505bfcab7373304c14345e389d305a36a",
+      "pages/donors/donors.html": "a6223bacdfc08b9ead1e25e7bf71df8da4758a03",
+      "pages/gift-drawer/gift-drawer.html": "6556bc9415107cd5d685e662822b18c0565be287",
+      "pages/gifts/gifts.html": "c5077761f0b811f7528897e2b84af64f2dfa566e",
+      "pages/grant-detail/grant-detail.html": "159130d3a3e059145bbfad06ea47079f92581c3c",
+      "pages/major-gifts-grants/major-gifts-grants.html": "77ef6a08e3ea6d5fc3f7c9070b2a59e13d087ac5",
+      "pages/peer-fundraisers/peer-fundraisers.html": "ccca1321ed4703875aad7f846c8517949f4c8d95",
+      "pages/pledge-drawer/pledge-drawer.html": "2916c109adbf59b5e115f1e2b19bcdacfc610a7d",
+      "pages/pledges-sustainers/pledges-sustainers.html": "f893b96eafdb47cd1d7d4915d9ba7b520b3ea02b",
+      "pages/restricted-funds/restricted-funds.html": "3ed2a51bf1499849b8a3f35eafa9f4c43f9b72bb",
+      "pages/stewardship-analytics/stewardship-analytics.html": "8e20260b13309232217009c2bfdcb0e78d2fa155",
+      "pages/tax-receipts/tax-receipts.html": "265fba83d6872f7e00dc8468adf7a2e8f2e63444"
+    },
+    "assetShas": {
+      ".agents/rules/app-data-models.md": "4731dc7d8a4cb908c45a1ebe971a74eb114e3297",
+      ".agents/rules/app-definition.md": "1480d6698ec378dde143554cc934cd1a96ad8c0b",
+      ".agents/rules/app-metadata.md": "d6c0d01a60ad1946daa6431ef932d3c66663f49b",
+      ".agents/rules/app-page-html.md": "f675b409e483595535a4bfb8198ad6361fc0f349",
+      ".agents/rules/app-page.md": "f876707020cc2a2a389b6b5b01e47f8b71926537",
+      ".agents/rules/app-qa-workflow.md": "a57f9576066f2381d70e4da5d9621c6b4121a4fd",
+      ".agents/rules/app-sample-data.md": "085f5ea83197197c728372a60e9d7f4b076b883f",
+      ".agents/rules/qa-passes/pass-01-routing.md": "7eab6906c9304096779528cd4cd3891421d22b45",
+      ".agents/rules/qa-passes/pass-02-swr.md": "0f3523edc2e4dbefdeed771d2b60cc68fa653793",
+      ".agents/rules/qa-passes/pass-03-data-models.md": "29cd7b5858727e442a3a76c75b9130e781550ddc",
+      ".agents/rules/qa-passes/pass-04-modals.md": "d1ddacfb8019f37fc954f7ca3fdfd3b5562abbe2",
+      ".agents/rules/qa-passes/pass-05-drawers.md": "d228c52e6ccc8aafedfd060b9813c37989d6c272",
+      ".agents/rules/qa-passes/pass-06-responsive.md": "b70f1c866bb63b999ac30d3bddec9f48e229180f",
+      ".agents/rules/qa-passes/pass-07-themes.md": "3a251a8a24596ad792d8832117109d44434c662f",
+      ".agents/rules/qa-passes/pass-08-notifications.md": "dba3b8bda7fc51962875df0cd9c4371eb44360b2",
+      ".agents/rules/qa-passes/pass-09-payloads.md": "40cc4b8c4c7d20373c977d77898ab7c5885b157a",
+      ".agents/rules/qa-passes/pass-10-components.md": "69d11aba4824432be812ec20205ec974b2456bff",
+      ".agents/rules/qa-passes/pass-11-e2e-expectations.md": "0440f4464e79438b2185c654c2a40381c1a869fc",
+      ".agents/rules/qa-passes/pass-12-asset-externalization.md": "3d3884916d6332b1e8fc75ed34dfc1c02c7fd820",
+      ".agents/rules/qa-passes/pass-13-manifest-sync.md": "368fdb29dfde4bb65ce94f0db044f3392467c7e9",
+      ".agents/rules/qa-passes/pass-14-ui-states.md": "4ee89a8287806972922acee628b08c7b6fcd2838",
+      ".agents/rules/qa-passes/pass-15-security.md": "55c8ec9444c503e2451ecf3327b496d1a188a769",
+      ".agents/rules/qa-passes/pass-16-accessibility.md": "b6e692cb5787217c84a5b75db7c27595ef31757b",
+      ".agents/rules/qa-passes/pass-17-input-formatting.md": "87102dff8a1b81022229e264827510e3903d59ee",
+      ".agents/rules/qa-passes/pass-18-kanban-list-views.md": "1b6d0ccc18c3f7fb5cf8d163a58df30abb44b010",
+      ".agents/rules/qa-passes/pass-19-ui-best-practices.md": "e1f56c6e8569bac8c2be634e48febb2ae101b9e3",
+      ".agents/rules/qa-passes/pass-20-search-filters.md": "dd9b64cf122ac5b2594bf4847e0a0848e8f3dfc3",
+      ".agents/rules/qa-passes/pass-21-collapsible-suite-sidebar.md": "c1d7bbe00b914763768854db01b1208077070cf9",
+      ".agents/rules/qa-passes/pass-22-domain-fidelity-anti-clone.md": "1b3f04326b6b29dde7bab4e99ff36bb556d107ec",
+      ".agents/rules/suite-sidebar-navigation.md": "b2b03ae4b0927dc68c7b675b0792c8e9fa98e0c8",
+      ".agents/skills/rapider-design-guided-page-evolution/SKILL.md": "ce9a619ad06ad68306ccebc9e2f7605d226eb9f5",
+      ".agents/skills/rapider-design-guided-page-evolution/references/design-token-and-component-mapping.md": "c1a9db7d2e923237aac2200f82f31fa7aa6e8667",
+      ".agents/skills/rapider-modern-saas-page-craft/SKILL.md": "51d2ab20f74fe4c76282b49672b8828bccd841e2",
+      ".cursorrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      ".windsurfrules": "21b52e50933ef5f3ef85802f76bdd971a8b2e25f",
+      "AGENTS.md": "5afedee2ee4b500ec10aa4a07fcefdb242c7383d",
+      "README.md": "a9722d3398c5ea569056383bef828bf587be1279",
+      "agent_prompts.md": "6afa8f92079f0ba2b65b0067b76d20b7e6460275",
+      "app.build.schema.json": "40e00b3bd74cd88076ce9c01f9a297720484f8cc",
+      "app.manifest.json": "653a5b5eda06cd866813e837fddb6eb7e9b50965",
+      "assets/themes/rapider-design-system.css": "15b5659253050a3f26bd8c88d7c6095d98607ce9",
+      "assets/themes/rapider-tailwind-theme.css": "0a8822d897677ae06e6c8721e421d9b51ac05a41",
+      "assets/themes/theme-amber-gold.css": "b0492379a51be217da88eb734536f43a69b6b65b",
+      "assets/themes/theme-crimson-rose.css": "ec0f75893ba42c65e45e06e151560c93581f6adc",
+      "assets/themes/theme-default.css": "7133935dc6d476f2d02b40dee887d4dbe0096a39",
+      "assets/themes/theme-emerald-ledger.css": "116ce78ee1ca47803f5676c4051e07100c54b9df",
+      "assets/themes/theme-graphite-minimal.css": "505813063647fbbf21b9c046d45349e6ee30b99b",
+      "assets/themes/theme-nordic-cyan.css": "5d44b0bb1c69c77d33fc1a98adbf7d494e8b474a",
+      "assets/themes/theme-obsidian-compact.css": "eecb44185e6e651bae600bf248299b01ceca770e",
+      "assets/themes/theme-plum-berry.css": "b636487e05efebb3e68d34e336dbfb3ceffd5543",
+      "assets/themes/theme-sage-botanical.css": "ce8eee178b69c49bdb12e9e2007909d4e49bafc3",
+      "assets/themes/theme-sapphire-trust.css": "7af40925095db3efd0894638006219fc28398a87",
+      "assets/themes/theme-teal-horizon.css": "465ba6a6127f7295bbaaba0645f3e2785654a78f",
+      "assets/themes/theme-terracotta-warm.css": "aa912d34fcd6efa35f16bda47eac3c4ac6d12f86",
+      "assets/themes/themes.json": "bcf114076d3bb3bbdf67ce8ebefde15a00c1e400",
+      "data/sample-data.json": "4aa6235104a0441ad6f5129bb965fe7c2138466e",
+      "pages/dashboard/dashboard.html": "68b3959a61acbe743e1b69fa921fe73f0914fcc8",
+      "pages/donor-detail/donor-detail.html": "f3da89b505bfcab7373304c14345e389d305a36a",
+      "pages/donors/donors.html": "a6223bacdfc08b9ead1e25e7bf71df8da4758a03",
+      "pages/gift-drawer/gift-drawer.html": "6556bc9415107cd5d685e662822b18c0565be287",
+      "pages/gifts/gifts.html": "c5077761f0b811f7528897e2b84af64f2dfa566e",
+      "pages/grant-detail/grant-detail.html": "159130d3a3e059145bbfad06ea47079f92581c3c",
+      "pages/major-gifts-grants/major-gifts-grants.html": "77ef6a08e3ea6d5fc3f7c9070b2a59e13d087ac5",
+      "pages/peer-fundraisers/peer-fundraisers.html": "ccca1321ed4703875aad7f846c8517949f4c8d95",
+      "pages/pledge-drawer/pledge-drawer.html": "2916c109adbf59b5e115f1e2b19bcdacfc610a7d",
+      "pages/pledges-sustainers/pledges-sustainers.html": "f893b96eafdb47cd1d7d4915d9ba7b520b3ea02b",
+      "pages/restricted-funds/restricted-funds.html": "3ed2a51bf1499849b8a3f35eafa9f4c43f9b72bb",
+      "pages/stewardship-analytics/stewardship-analytics.html": "8e20260b13309232217009c2bfdcb0e78d2fa155",
+      "pages/tax-receipts/tax-receipts.html": "265fba83d6872f7e00dc8468adf7a2e8f2e63444",
+      "rapider-idea-request.md": "060a6090c4e0fee86568812466af9134186c18c7",
+      "rapider-sow.md": "060a6090c4e0fee86568812466af9134186c18c7",
+      "sample-data.json": "eb1cb55660944ee3368fa13c871211635f814f45",
+      "update-ai-rules.sh": "1b1f313eb61a7b98e29e44b59d99f00e82a33b4d"
+    },
+    "manifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/dacbd602-1a66-4995-932e-be6f6a044091/develop/manifest.json?b=1797285240038",
+    "rawManifestUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/dacbd602-1a66-4995-932e-be6f6a044091/develop/manifest.json",
+    "schemaBundleUrl": "https://rapider.nyc3.cdn.digitaloceanspaces.com/app/dacbd602-1a66-4995-932e-be6f6a044091/develop/schema-bundle.json?b=1797285240038",
+    "updatedAt": "2026-12-14T21:54:05.590Z",
+    "pagesCount": 13
+  }
 }
