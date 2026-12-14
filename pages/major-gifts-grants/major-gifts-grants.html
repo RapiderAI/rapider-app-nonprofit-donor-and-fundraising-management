@@ -1,0 +1,4408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Major Gifts &amp; Grants — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --slate-soft: #f1f5f9;
+      --slate-border: #cbd5e1;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    .sidebar-shade.open {
+      display: block;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 26px 36px;
+      max-width: 1580px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9f1239;
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover:not(:disabled) {
+      background: #065f46;
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover:not(:disabled) {
+      background: #e6e0fb;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only.danger-subtle {
+      color: var(--muted);
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    .btn.icon-only.danger-subtle:hover {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, crisp hairline) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+
+    /* Pipeline Velocity & Bottleneck Strip (4 compact cards, distinct from dashboard hero) */
+    .velocity-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .vel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .vel-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .vel-card.emerald::before { background: var(--emerald-bright); }
+    .vel-card.amber::before { background: var(--amber-bright); }
+    .vel-card.dark-accent {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff;
+    }
+    .vel-card.dark-accent::before { background: var(--primary); }
+
+    .vel-card.clickable {
+      cursor: pointer;
+    }
+
+    .vel-card.clickable:hover {
+      border-color: var(--primary-border);
+    }
+
+    .vel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vel-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .vel-card.dark-accent .vel-label {
+      color: #b4bdd6;
+    }
+
+    .vel-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vel-icon.primary { background: var(--primary-soft); color: var(--primary); }
+    .vel-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .vel-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .vel-icon.dark { background: var(--hero-bg-elevated); color: #c7befd; }
+
+    .vel-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vel-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .vel-value.primary-tone { color: var(--primary); }
+    .vel-value.emerald-tone { color: var(--emerald); }
+    .vel-value.amber-tone { color: var(--amber); }
+    .vel-card.dark-accent .vel-value { color: #ffffff; }
+
+    .vel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .vel-card.dark-accent .vel-foot {
+      border-top-color: var(--hero-border);
+      color: #aeb7d0;
+    }
+
+    /* Moves-Management Weighted Stage Ribbon */
+    .stage-ribbon-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ribbon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ribbon-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ribbon-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .stage-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stage-step-btn {
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .stage-step-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .stage-step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .stage-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .stage-step-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-step-btn.active .stage-step-name {
+      color: var(--primary);
+    }
+
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stage-step-amt {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .stage-step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Toolbar & Filter Controls */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Pill Group */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .seg-count {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--canvas);
+      color: var(--muted);
+    }
+
+    .seg-btn.active .seg-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Non-Overlapping Flex Search Box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 10px;
+      height: 36px;
+      min-width: 220px;
+      flex: 1;
+      max-width: 310px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-box svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 28px 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    .toggle-chip {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .toggle-chip:hover {
+      color: var(--ink);
+      border-color: #c2cadb;
+    }
+
+    .toggle-chip.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .toggle-chip.privacy-active {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .active-filters-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .filter-chip button:hover {
+      color: var(--ink);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .clear-all-btn:hover {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    /* Full-Bleed <rapider-kanban> 7-Stage Board */
+    rapider-kanban {
+      display: block;
+      width: 100%;
+    }
+
+    .kanban-viewport {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(268px, 1fr));
+      gap: 12px;
+      align-items: start;
+      min-width: 1940px;
+    }
+
+    .kanban-board.focused-stage {
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+    }
+
+    .kanban-col {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .kanban-col.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .kanban-col.stage-awarded {
+      border-top: 3px solid var(--emerald-bright);
+    }
+
+    .kanban-col.stage-stewardship {
+      border-top: 3px solid var(--teal);
+    }
+
+    .kanban-col.stage-solicitation {
+      border-top: 3px solid var(--primary);
+    }
+
+    .kanban-col.stage-declined {
+      border-top: 3px solid var(--border-strong);
+      opacity: 0.92;
+    }
+
+    .kanban-col-head {
+      padding: 12px 13px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 13px 13px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kanban-col-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kanban-col-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .kanban-col-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .kanban-col-totals {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .kanban-col-totals strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .stage-gate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .kanban-col-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .kanban-empty-drop {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 24px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      margin-top: 4px;
+    }
+
+    /* Kanban Proposal Card */
+    .proposal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: grab;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+      position: relative;
+    }
+
+    .proposal-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    .proposal-card.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .proposal-card.urgent-card {
+      border-left: 3px solid var(--amber-bright);
+    }
+
+    .proposal-card.critical-card {
+      border-left: 3px solid var(--rose-bright);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .proposal-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .card-title-link {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .card-title-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-funder-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .funder-link {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .funder-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .card-money-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .money-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .money-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .money-val {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .money-val.awarded {
+      color: var(--emerald);
+    }
+
+    .fund-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .fund-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      max-width: 100%;
+    }
+
+    .fund-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .deliverable-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .deliverable-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .deliverable-track {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .deliverable-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--emerald-bright);
+      transition: width 0.2s ease;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .officer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .officer-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .officer-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Timeline / Compliance Calendar View (Secondary non-table visual workspace) */
+    .timeline-workspace {
+      display: none;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .timeline-workspace.active {
+      display: grid;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .gantt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gantt-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gantt-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gantt-milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .milestone-pill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+
+    .milestone-pill-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    .milestone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .milestone-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .milestone-kpi {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fund-capacity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fund-cap-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Empty State Banner */
+    .empty-banner {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-banner.visible {
+      display: block;
+    }
+
+    .empty-banner h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-banner p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Slide-Over Drawers (Inspector + AI Copilot) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 520px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(23, 33, 55, 0.14);
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-head h2 {
+      margin: 3px 0 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage Stepper inside Quick-Inspect */
+    .inspector-stepper {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .step-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .step-pill:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .step-pill.passed {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .step-pill.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .step-pill.declined-active {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .deliverable-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-subtle);
+    }
+
+    .deliverable-toggle-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .deliverable-toggle-btn.completed {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .deliverable-toggle-btn.in-progress {
+      background: var(--amber-soft);
+      border-color: var(--amber-bright);
+      color: var(--amber);
+    }
+
+    /* Modals (Award Stage-Gate, Create/Edit Proposal, Confirm Delete) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.5);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(23, 33, 55, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-card.sm-modal {
+      max-width: 440px;
+    }
+
+    .modal-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .alert-box {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .alert-box.emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .alert-box.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .alert-box.rose {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: var(--rose);
+    }
+
+    /* Copilot Styles */
+    .copilot-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .copilot-preset-btn {
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .copilot-preset-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .copilot-response {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .citation-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 380px;
+    }
+
+    .toast.success { border-left: 4px solid var(--emerald-bright); }
+    .toast.warning { border-left: 4px solid var(--amber-bright); }
+    .toast.error { border-left: 4px solid var(--rose-bright); }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .velocity-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stage-flow-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .timeline-workspace.active {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .velocity-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/major-gifts-grants" data-route="major-gifts-grants" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+                <span class="nav-badge tabular">3</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>501(c)(3) &amp; UK Trust</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta">
+            FASB ASC 958 · Award Stage-Gate &amp; Deliverable Compliance active
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header & Command Actions -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Moves Management &amp; Institutional Grants</span>
+              <span class="fiscal-chip tabular" id="proposalCountChip">0 Opportunities</span>
+            </div>
+            <h1 class="page-title">Major Gifts &amp; Grants</h1>
+            <p class="subtitle">7-stage cultivation and grant compliance pipeline enforcing ASC 958 restricted-fund bindings, award stage-gates, and multi-year installment pledge handoffs.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnAskCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask Grants Copilot</span>
+            </button>
+            <button type="button" class="btn" id="btnSchedulePledge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+              <span>Create Pledge Schedule</span>
+            </button>
+            <button type="button" class="btn primary" id="btnNewProposal" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Proposal / Ask</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Pipeline Velocity & Bottleneck KPI Strip -->
+        <section class="velocity-strip" aria-label="Major gifts and grants metrics">
+          <article class="vel-card dark-accent">
+            <div class="vel-head">
+              <span class="vel-label">Active Pipeline Ask</span>
+              <span class="vel-icon dark" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="vel-value-row">
+              <span class="vel-value tabular" id="kpiActiveAsk">$0.00</span>
+              <span class="tag tag-primary tabular" id="kpiWeightedChip">Weighted $0</span>
+            </div>
+            <div class="vel-foot tabular">
+              <span id="kpiPreAwardCount">0 pre-award stages</span>
+              <span id="kpiTypeMix">0 Grants · 0 Asks</span>
+            </div>
+          </article>
+
+          <article class="vel-card emerald">
+            <div class="vel-head">
+              <span class="vel-label">Awarded &amp; Committed</span>
+              <span class="vel-icon emerald" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div class="vel-value-row">
+              <span class="vel-value emerald-tone tabular" id="kpiAwardedTotal">$0.00</span>
+              <span class="tag tag-emerald tabular" id="kpiAwardRatio">0% of ask</span>
+            </div>
+            <div class="vel-foot tabular">
+              <span id="kpiAwardedCount">0 committed awards</span>
+              <a href="#/restricted-funds" data-route="restricted-funds" style="color:var(--primary);font-weight:600;">Fund Vaults →</a>
+            </div>
+          </article>
+
+          <article class="vel-card amber clickable" id="kpiUrgentCard" title="Click to filter opportunities due within 30 days">
+            <div class="vel-head">
+              <span class="vel-label">Deadlines Due &lt; 30d</span>
+              <span class="vel-icon amber" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <div class="vel-value-row">
+              <span class="vel-value amber-tone tabular" id="kpiUrgentCount">0</span>
+              <span class="tag tag-amber tabular" id="kpiReportCount">0 Reports Due</span>
+            </div>
+            <div class="vel-foot tabular">
+              <span id="kpiNextDeadlineText">No imminent deadlines</span>
+              <span style="color:var(--amber);font-weight:600;">Filter →</span>
+            </div>
+          </article>
+
+          <article class="vel-card">
+            <div class="vel-head">
+              <span class="vel-label">Decision Win Rate</span>
+              <span class="vel-icon primary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+            </div>
+            <div class="vel-value-row">
+              <span class="vel-value primary-tone tabular" id="kpiWinRate">0.0%</span>
+              <svg id="winRateSpark" width="74" height="22" viewBox="0 0 74 22" aria-label="Award win rate meter"></svg>
+            </div>
+            <div class="vel-foot tabular">
+              <span id="kpiWinDetail">0 awarded / 0 decided</span>
+              <span id="kpiDeliverableHealth">0% milestones done</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Interactive 7-Stage Moves-Management Funnel Scrubber -->
+        <section class="stage-ribbon-panel" aria-label="7-stage moves pipeline overview">
+          <div class="ribbon-top">
+            <div class="ribbon-title-group">
+              <span class="ribbon-title">7-Stage Moves &amp; Grant Velocity</span>
+              <span class="ribbon-sub">Click any stage to isolate or drag cards across columns · Stage-gate enforces awarded amount &amp; restricted fund on Awarded / Committed</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag tag-neutral tabular" id="ribbonWeightedSummary">Forecast Weighted: $0</span>
+              <button type="button" class="btn xs ghost" id="btnResetStageFocus" style="display:none;">Show All 7 Stages</button>
+            </div>
+          </div>
+          <div class="stage-flow-grid" id="stageFlowGrid"></div>
+        </section>
+
+        <!-- Faceted Filter Toolbar & View Switcher -->
+        <section class="controls-panel" aria-label="Pipeline filters and workspace view controls">
+          <div class="toolbar-row">
+            <div class="toolbar-left">
+              <div class="segmented" role="group" aria-label="Opportunity type filter" id="typeSegmented">
+                <button type="button" class="seg-btn active" data-type="ALL">
+                  <span>All</span>
+                  <span class="seg-count tabular" id="countTypeAll">0</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="INSTITUTIONAL_GRANT">
+                  <span>Institutional Grants</span>
+                  <span class="seg-count tabular" id="countTypeGrant">0</span>
+                </button>
+                <button type="button" class="seg-btn" data-type="MAJOR_GIFT_ASK">
+                  <span>Major Gift Asks</span>
+                  <span class="seg-count tabular" id="countTypeMajor">0</span>
+                </button>
+              </div>
+
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="searchInput" placeholder="Search code, title, funder, or fund..." aria-label="Search proposals and asks" />
+              </div>
+
+              <select id="officerFilter" class="filter-select" aria-label="Filter by lead officer">
+                <option value="ALL">All Officers</option>
+              </select>
+
+              <select id="fundFilter" class="filter-select" aria-label="Filter by restricted fund">
+                <option value="ALL">All Restricted Funds</option>
+              </select>
+
+              <button type="button" class="toggle-chip" id="btnUrgentToggle" aria-pressed="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Due &lt; 30d</span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" class="toggle-chip" id="btnPrivacyPreview" aria-pressed="false" title="Mask anonymous-default constituents for board/volunteer screen sharing">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Board-Safe Mask</span>
+              </button>
+
+              <div class="segmented" role="tablist" aria-label="Workspace view mode">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" id="btnViewKanban" data-view="kanban">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                  <span>Moves Board</span>
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" id="btnViewTimeline" data-view="timeline">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>Deliverables &amp; Deadlines</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar -->
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- Filtered Empty State Banner -->
+        <section class="empty-banner" id="emptyFilterBanner">
+          <h3>No major gifts or grant proposals match your active filters</h3>
+          <p>Try broadening the opportunity type, lead officer, or search query, or reset all filters to inspect the full 7-stage moves board.</p>
+          <button type="button" class="btn primary" id="btnEmptyReset" style="color:#ffffff !important;">Clear All Filters</button>
+        </section>
+
+        <!-- Primary View: Interactive 7-Stage <rapider-kanban> Pipeline Board -->
+        <section id="kanbanWorkspace" aria-label="Major gifts and grants 7-stage Kanban board">
+          <rapider-kanban id="grantsKanbanBoard" data-entity="IndGrantProposal" data-stage-field="stage">
+            <div class="kanban-viewport">
+              <div class="kanban-board" id="kanbanBoardColumns"></div>
+            </div>
+          </rapider-kanban>
+        </section>
+
+        <!-- Secondary View: Deliverables & Compliance Milestone Timeline (Non-Table Visual Workspace) -->
+        <section class="timeline-workspace" id="timelineWorkspace" aria-label="Grant compliance deliverables and deadlines">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Grant Compliance &amp; Milestone Roadmap</h2>
+                <p class="panel-sub">Click any deliverable card to toggle milestone progress (`UPCOMING` → `IN_PROGRESS` → `COMPLETED`) or open the full grant dossier.</p>
+              </div>
+              <span class="tag tag-cobalt tabular" id="timelineMilestoneBadge">0 Milestones</span>
+            </div>
+            <div class="gantt-list" id="timelineDeliverableList"></div>
+          </div>
+
+          <aside class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Designated Restricted Funds</h2>
+                <p class="panel-sub">Live ASC 958 balances backing active &amp; awarded proposals.</p>
+              </div>
+            </div>
+            <div class="fund-capacity-list" id="timelineFundList"></div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Quick-Inspect Proposal Drawer -->
+  <div class="drawer-backdrop" id="inspectorBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+      <div class="drawer-head">
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" id="inspectorBadges"></div>
+          <h2 id="inspectorTitle">Proposal Details</h2>
+        </div>
+        <button type="button" class="btn icon-only ghost" id="btnCloseInspector" aria-label="Close inspector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="inspectorBody"></div>
+      <div class="drawer-foot" id="inspectorFoot"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Grounded AI Grants Copilot Drawer -->
+  <div class="drawer-backdrop" id="copilotBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="copilotHeading">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">Grounded Development Intelligence</span>
+          <h2 id="copilotHeading">Major Gifts &amp; Grants Copilot</h2>
+        </div>
+        <button type="button" class="btn icon-only ghost" id="btnCloseCopilot" aria-label="Close AI copilot">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="alert-box emerald">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>All responses are strictly grounded in live <strong>IndGrantProposal</strong>, <strong>IndDonorProfile</strong>, and <strong>IndRestrictedFund</strong> records and honor anonymous donor masking.</div>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:7px;">Quick Pipeline Prompts</div>
+          <div class="copilot-presets">
+            <button type="button" class="copilot-preset-btn" data-prompt="deadlines">Highlight proposals with submission or compliance deadlines within 30 days</button>
+            <button type="button" class="copilot-preset-btn" data-prompt="funds">Summarize awarded commitments and ASC 958 capacity by restricted fund</button>
+            <button type="button" class="copilot-preset-btn" data-prompt="forecast">Calculate weighted pre-award pipeline forecast and officer portfolio load</button>
+          </div>
+        </div>
+
+        <form id="copilotForm" style="display:flex;gap:8px;">
+          <input type="text" id="copilotInput" placeholder="Ask about deadlines, grants, funds, or officers..." style="flex:1;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+          <button type="submit" class="btn primary" style="color:#ffffff !important;">Analyze</button>
+        </form>
+
+        <div class="copilot-response" id="copilotOutput"></div>
+      </div>
+      <div class="drawer-foot">
+        <span style="font-size:11.5px;color:var(--muted);">Cites verified SWR records · Zero fabricated amounts</span>
+        <button type="button" class="btn sm" id="btnCloseCopilotFoot">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Award Stage-Gate Modal (Enforces Journey 2 & SOW AWARDED_COMMITTED Invariant) -->
+  <div class="modal-backdrop" id="awardGateModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="awardGateHeading">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="color:var(--emerald);">AWARDED_COMMITTED Stage-Gate</span>
+          <h2 id="awardGateHeading">Confirm Grant / Major Gift Award</h2>
+        </div>
+        <button type="button" class="btn icon-only ghost" id="btnCloseAwardGate" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="awardGateForm">
+        <div class="modal-body">
+          <div class="alert-box emerald">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div><strong>FASB ASC 958 Award Guardrail:</strong> Advancing <span id="awardGateProposalLabel" style="font-weight:700;"></span> to <code>AWARDED_COMMITTED</code> requires a verified <strong>Awarded Amount &gt; $0.00</strong> and a bound <strong>IndRestrictedFund</strong>.</div>
+          </div>
+
+          <div id="awardGateError" class="alert-box rose" style="display:none;"></div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="awardGateAmount">Committed Award Amount (USD) *</label>
+              <input type="number" id="awardGateAmount" step="0.01" min="0.01" required />
+              <span class="field-hint" id="awardGateAskRef">Original Ask: $0.00</span>
+            </div>
+            <div class="field">
+              <label for="awardGateComplianceDue">Next Compliance Report Due</label>
+              <input type="date" id="awardGateComplianceDue" />
+              <span class="field-hint">Tracked on Deliverables &amp; Stewardship Calendar</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="awardGateFund">Designated Restricted Fund (IndRestrictedFund) *</label>
+            <select id="awardGateFund" required></select>
+            <span class="field-hint" id="awardGateFundPreview">Select target fund to inspect ASC 958 restriction class and balance.</span>
+          </div>
+
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;padding:10px 12px;border:1px solid var(--primary-border);background:var(--primary-soft);border-radius:9px;color:var(--primary);">
+              <input type="checkbox" id="awardGateLaunchPledge" checked style="width:16px;height:16px;margin:0;" />
+              <span>Open Create Pledge Schedule (<code>#/pledge-drawer</code>) right after saving to schedule multi-year grant installments</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelAwardGate">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnSubmitAwardGate" style="color:#ffffff !important;">Confirm Award &amp; Bind Fund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Proposal Modal -->
+  <div class="modal-backdrop" id="proposalFormModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="proposalFormHeading">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">IndGrantProposal Record</span>
+          <h2 id="proposalFormHeading">New Grant Proposal / Major Gift Ask</h2>
+        </div>
+        <button type="button" class="btn icon-only ghost" id="btnCloseProposalForm" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="proposalForm">
+        <div class="modal-body">
+          <div id="proposalFormError" class="alert-box rose" style="display:none;"></div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fldProposalCode">Proposal / Ask Code *</label>
+              <input type="text" id="fldProposalCode" required placeholder="e.g. GRT-2026-022" class="mono" />
+            </div>
+            <div class="field">
+              <label for="fldOpportunityType">Opportunity Type *</label>
+              <select id="fldOpportunityType" required>
+                <option value="INSTITUTIONAL_GRANT">Institutional Grant</option>
+                <option value="MAJOR_GIFT_ASK">Major Gift Ask</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fldTitle">Proposal / Initiative Title *</label>
+            <input type="text" id="fldTitle" required placeholder="e.g. Coastal Watershed Solar Filtration Phase II" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fldFunder">Funder / Major Donor (IndDonorProfile) *</label>
+              <select id="fldFunder" required></select>
+            </div>
+            <div class="field">
+              <label for="fldFund">Target Fund (IndRestrictedFund) *</label>
+              <select id="fldFund" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fldStage">Pipeline Stage *</label>
+              <select id="fldStage" required>
+                <option value="IDENTIFICATION">1. Identification (10%)</option>
+                <option value="QUALIFICATION">2. Qualification (25%)</option>
+                <option value="CULTIVATION">3. Cultivation (45%)</option>
+                <option value="SOLICITATION_SUBMITTED">4. Solicitation Submitted (70%)</option>
+                <option value="AWARDED_COMMITTED">5. Awarded / Committed (100%)</option>
+                <option value="STEWARDSHIP_REPORTING">6. Stewardship &amp; Reporting (100%)</option>
+                <option value="DECLINED">7. Declined (0%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fldOfficer">Assigned Lead Officer *</label>
+              <select id="fldOfficer" required>
+                <option value="Elena Rostova">Elena Rostova</option>
+                <option value="Sophia Laurent">Sophia Laurent</option>
+                <option value="Marcus Vance">Marcus Vance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fldAskAmount">Ask Amount (USD) *</label>
+              <input type="number" id="fldAskAmount" step="0.01" min="1" required placeholder="100000.00" />
+            </div>
+            <div class="field">
+              <label for="fldAwardedAmount">Awarded / Committed Amount (USD)</label>
+              <input type="number" id="fldAwardedAmount" step="0.01" min="0" placeholder="0.00" />
+              <span class="field-hint">Must be &gt; $0.00 for Awarded / Stewardship stages</span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fldSubmissionDeadline">Submission / Ask Target Date</label>
+              <input type="date" id="fldSubmissionDeadline" />
+            </div>
+            <div class="field">
+              <label for="fldComplianceDue">Next Compliance Report Due</label>
+              <input type="date" id="fldComplianceDue" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fldFirstDeliverable">Primary Deliverable / Next Move Milestone</label>
+            <input type="text" id="fldFirstDeliverable" placeholder="e.g. Submit technical budget & board resolution" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelProposalForm">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveProposalForm" style="color:#ffffff !important;">Save Proposal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal (Zero Native confirm/alert) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" aria-hidden="true">
+    <div class="modal-card sm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="color:var(--rose);">Archive Proposal</span>
+          <h2 id="confirmModalTitle">Delete Proposal Record</h2>
+        </div>
+        <button type="button" class="btn icon-only ghost" id="btnCloseConfirmModal" aria-label="Close confirmation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete Proposal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Reference Date aligned with FY2026 Verdant Futures seed timeline */
+      const REFERENCE_DATE_STR = '2026-12-14';
+      const STORAGE_FILTER_KEY = 'rapider_nfp_major_gifts_filters_v1';
+
+      const STAGES = [
+        { key: 'IDENTIFICATION', label: 'Identification', shortLabel: 'Identify', weight: 0.10, dot: '#6e798f', colClass: '' },
+        { key: 'QUALIFICATION', label: 'Qualification', shortLabel: 'Qualify', weight: 0.25, dot: '#4338ca', colClass: '' },
+        { key: 'CULTIVATION', label: 'Cultivation', shortLabel: 'Cultivate', weight: 0.45, dot: '#0f766e', colClass: '' },
+        { key: 'SOLICITATION_SUBMITTED', label: 'Solicitation', shortLabel: 'Solicited', weight: 0.70, dot: '#6854df', colClass: 'stage-solicitation' },
+        { key: 'AWARDED_COMMITTED', label: 'Awarded / Committed', shortLabel: 'Awarded', weight: 1.00, dot: '#10b981', colClass: 'stage-awarded', gated: true },
+        { key: 'STEWARDSHIP_REPORTING', label: 'Stewardship', shortLabel: 'Steward', weight: 1.00, dot: '#0f766e', colClass: 'stage-stewardship' },
+        { key: 'DECLINED', label: 'Declined', shortLabel: 'Declined', weight: 0.00, dot: '#94a3b8', colClass: 'stage-declined' }
+      ];
+
+      const STAGE_MAP = Object.fromEntries(STAGES.map(s => [s.key, s]));
+      const PRE_AWARD_KEYS = new Set(['IDENTIFICATION', 'QUALIFICATION', 'CULTIVATION', 'SOLICITATION_SUBMITTED']);
+      const AWARDED_KEYS = new Set(['AWARDED_COMMITTED', 'STEWARDSHIP_REPORTING']);
+
+      /* Authentic Preview Hydration aligned 1:1 with sample-data.json (non-zero preview keys when outside Rapider host) */
+      const PREVIEW_DONORS = [
+        { id: 'dnr-2026-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+        { id: 'dnr-2026-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', isAnonymousDefault: false, assignedGiftOfficerName: 'Sophia Laurent' },
+        { id: 'dnr-2026-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+        { id: 'dnr-2026-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+        { id: 'dnr-2026-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', isAnonymousDefault: false, assignedGiftOfficerName: 'Sophia Laurent' },
+        { id: 'dnr-2026-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', isAnonymousDefault: false, assignedGiftOfficerName: 'Sophia Laurent' },
+        { id: 'dnr-2026-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', isAnonymousDefault: true, assignedGiftOfficerName: 'Elena Rostova' },
+        { id: 'dnr-2026-012', constituentCode: 'DNR-2026-012', donorType: 'FOUNDATION', displayName: 'Cascadia Environmental Trust', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' }
+      ];
+
+      const PREVIEW_FUNDS = [
+        { id: 'fnd-gen-001', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', totalContributedAmt: 485000, releasedOrSpentAmt: 312450, availableRestrictedBalance: 172550, currencyCode: 'USD' },
+        { id: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 310000, releasedOrSpentAmt: 142500, availableRestrictedBalance: 167500, currencyCode: 'USD' },
+        { id: 'fnd-lit-2026', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 265000, releasedOrSpentAmt: 88000, availableRestrictedBalance: 177000, currencyCode: 'USD' },
+        { id: 'fnd-sch-2026', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', totalContributedAmt: 145000, releasedOrSpentAmt: 40000, availableRestrictedBalance: 105000, currencyCode: 'USD' },
+        { id: 'fnd-emr-2026', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 92000, releasedOrSpentAmt: 54200, availableRestrictedBalance: 37800, currencyCode: 'USD' },
+        { id: 'fnd-end-001', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', totalContributedAmt: 1250000, releasedOrSpentAmt: 62500, availableRestrictedBalance: 1187500, currencyCode: 'USD' }
+      ];
+
+      const PREVIEW_PLEDGES = [
+        { id: 'plg-2026-001', pledgeNumber: 'PLG-2026-001', donorId: 'dnr-2026-003', restrictedFundId: 'fnd-lit-2026', totalPledgedAmount: 250000, paidToDateAmount: 125000, remainingBalanceAmount: 125000, installmentFrequency: 'ANNUAL', nextInstallmentDueDate: '2027-10-20', status: 'ACTIVE' },
+        { id: 'plg-2026-006', pledgeNumber: 'PLG-2026-006', donorId: 'dnr-2026-011', restrictedFundId: 'fnd-end-001', totalPledgedAmount: 50000, paidToDateAmount: 50000, remainingBalanceAmount: 0, installmentFrequency: 'ANNUAL', nextInstallmentDueDate: null, status: 'FULFILLED' }
+      ];
+
+      const PREVIEW_PROPOSALS = [
+        {
+          id: 'grt-2026-019',
+          proposalCode: 'GRT-2026-019',
+          opportunityType: 'INSTITUTIONAL_GRANT',
+          title: 'Gates Regional Literacy Initiative',
+          stage: 'AWARDED_COMMITTED',
+          status: 'AWARDED_COMMITTED',
+          askAmount: 250000,
+          awardedAmount: 250000,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-003',
+          restrictedFundId: 'fnd-lit-2026',
+          leadOfficerName: 'Elena Rostova',
+          submissionDeadline: '2026-09-30',
+          nextComplianceReportDue: '2026-12-30',
+          agreementFileId: 'file-grt-019-signed',
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Baseline Reading Fluency Assessment (18 Districts)', dueDate: '2026-11-15', status: 'COMPLETED', kpiTarget: '2,400 students assessed' },
+            { code: 'DEL-02', title: 'Interim Narrative & ASC 958 Financial Drawdown Report', dueDate: '2026-12-30', status: 'IN_PROGRESS', kpiTarget: '35% restricted spend verified' },
+            { code: 'DEL-03', title: 'Year-1 Bilingual Reading Coach Placement Audit', dueDate: '2027-06-15', status: 'UPCOMING', kpiTarget: '24 certified coaches active' }
+          ],
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'grt-2026-020',
+          proposalCode: 'GRT-2026-020',
+          opportunityType: 'INSTITUTIONAL_GRANT',
+          title: 'Clean Water Solar Pumping Expansion',
+          stage: 'SOLICITATION_SUBMITTED',
+          status: 'SOLICITATION_SUBMITTED',
+          askAmount: 180000,
+          awardedAmount: 0,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-012',
+          restrictedFundId: 'fnd-wtr-2026',
+          leadOfficerName: 'Elena Rostova',
+          submissionDeadline: '2026-12-20',
+          nextComplianceReportDue: null,
+          agreementFileId: null,
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Hydrological Site Feasibility & Carbon Offset Appendix', dueDate: '2026-12-20', status: 'COMPLETED', kpiTarget: '6 rural well sites vetted' },
+            { code: 'DEL-02', title: 'Board Site Visit Briefing', dueDate: '2027-01-18', status: 'UPCOMING', kpiTarget: 'Committee presentation' }
+          ],
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'mga-2026-004',
+          proposalCode: 'MGA-2026-004',
+          opportunityType: 'MAJOR_GIFT_ASK',
+          title: 'Alvarez-Chen Endowment Matching Challenge',
+          stage: 'CULTIVATION',
+          status: 'CULTIVATION',
+          askAmount: 75000,
+          awardedAmount: 0,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-004',
+          restrictedFundId: 'fnd-end-001',
+          leadOfficerName: 'Elena Rostova',
+          submissionDeadline: '2027-02-15',
+          nextComplianceReportDue: null,
+          agreementFileId: null,
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Endowment UPMIFA Spending Policy Briefing', dueDate: '2027-01-10', status: 'IN_PROGRESS', kpiTarget: 'Executive review meeting' }
+          ],
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'mga-2026-005',
+          proposalCode: 'MGA-2026-005',
+          opportunityType: 'MAJOR_GIFT_ASK',
+          title: 'Dr. Maya Lin Coastal Watershed Fellowship',
+          stage: 'QUALIFICATION',
+          status: 'QUALIFICATION',
+          askAmount: 50000,
+          awardedAmount: 0,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-001',
+          restrictedFundId: 'fnd-wtr-2026',
+          leadOfficerName: 'Sophia Laurent',
+          submissionDeadline: '2027-03-01',
+          nextComplianceReportDue: null,
+          agreementFileId: null,
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'DAF Multi-Year Advisory Alignment Memo', dueDate: '2027-01-25', status: 'UPCOMING', kpiTarget: 'Fidelity Charitable schedule' }
+          ],
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'grt-2026-021',
+          proposalCode: 'GRT-2026-021',
+          opportunityType: 'INSTITUTIONAL_GRANT',
+          title: 'STEM Robotics After-School Catalyst Grant',
+          stage: 'IDENTIFICATION',
+          status: 'IDENTIFICATION',
+          askAmount: 120000,
+          awardedAmount: 0,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-006',
+          restrictedFundId: 'fnd-sch-2026',
+          leadOfficerName: 'Sophia Laurent',
+          submissionDeadline: '2027-04-15',
+          nextComplianceReportDue: null,
+          agreementFileId: null,
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Corporate CSR Letter of Inquiry (LOI)', dueDate: '2027-02-01', status: 'UPCOMING', kpiTarget: 'LOI submission' }
+          ],
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'grt-2026-014',
+          proposalCode: 'GRT-2026-014',
+          opportunityType: 'INSTITUTIONAL_GRANT',
+          title: 'Emergency Winter Shelter & Aid Renewal',
+          stage: 'STEWARDSHIP_REPORTING',
+          status: 'STEWARDSHIP_REPORTING',
+          askAmount: 95000,
+          awardedAmount: 90000,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-003',
+          restrictedFundId: 'fnd-emr-2026',
+          leadOfficerName: 'Elena Rostova',
+          submissionDeadline: '2026-06-15',
+          nextComplianceReportDue: '2027-01-15',
+          agreementFileId: 'file-grt-014-signed',
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Q3 Shelter Occupancy & Pantry Utilization Report', dueDate: '2026-10-15', status: 'COMPLETED', kpiTarget: '1,120 families served' },
+            { code: 'DEL-02', title: 'Final Grant Outcome & GL Release Audit', dueDate: '2027-01-15', status: 'IN_PROGRESS', kpiTarget: '100% restricted drawdowns reconciled' }
+          ],
+          version: 5,
+          isDeleted: false
+        },
+        {
+          id: 'mga-2026-006',
+          proposalCode: 'MGA-2026-006',
+          opportunityType: 'MAJOR_GIFT_ASK',
+          title: 'Beaumont Legacy Endowment Tranche II',
+          stage: 'AWARDED_COMMITTED',
+          status: 'AWARDED_COMMITTED',
+          askAmount: 100000,
+          awardedAmount: 100000,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-011',
+          restrictedFundId: 'fnd-end-001',
+          leadOfficerName: 'Elena Rostova',
+          submissionDeadline: '2026-10-01',
+          nextComplianceReportDue: '2027-03-01',
+          agreementFileId: 'file-mga-006-signed',
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Anonymous Recognition Compliance Certificate', dueDate: '2026-11-30', status: 'COMPLETED', kpiTarget: 'Strict anonymity verified' },
+            { code: 'DEL-02', title: 'Annual Endowment Investment Performance Memo', dueDate: '2027-03-01', status: 'UPCOMING', kpiTarget: 'Net return & 5% spend summary' }
+          ],
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'grt-2026-011',
+          proposalCode: 'GRT-2026-011',
+          opportunityType: 'INSTITUTIONAL_GRANT',
+          title: 'Municipal Urban Canopy Micro-Grant',
+          stage: 'DECLINED',
+          status: 'DECLINED',
+          askAmount: 45000,
+          awardedAmount: 0,
+          currencyCode: 'USD',
+          funderDonorId: 'dnr-2026-012',
+          restrictedFundId: 'fnd-gen-001',
+          leadOfficerName: 'Sophia Laurent',
+          submissionDeadline: '2026-05-01',
+          nextComplianceReportDue: null,
+          agreementFileId: null,
+          deliverablesJson: [
+            { code: 'DEL-01', title: 'Funder Feedback Debrief (Re-apply FY2027)', dueDate: '2026-07-10', status: 'COMPLETED', kpiTarget: 'Out of geographic cycle' }
+          ],
+          version: 2,
+          isDeleted: false
+        }
+      ];
+
+      /* Application State */
+      const state = {
+        proposals: [],
+        donors: [],
+        funds: [],
+        pledges: [],
+        isLiveApi: false,
+        viewMode: 'kanban',
+        filters: {
+          opportunityType: 'ALL',
+          officer: 'ALL',
+          fundId: 'ALL',
+          stageFocus: 'ALL',
+          urgentOnly: false,
+          search: '',
+          privacyMask: false
+        },
+        draggedProposalId: null,
+        pendingAwardId: null,
+        editingProposalId: null,
+        inspectingProposalId: null,
+        deletingProposalId: null
+      };
+
+      /* Precision Decimal Helpers (Cents-safe arithmetic) */
+      function toCents(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 0;
+        return Math.round(num * 100);
+      }
+
+      function fromCents(cents) {
+        return cents / 100;
+      }
+
+      function formatMoney(val, currency = 'USD', compact = false) {
+        const num = Number(val) || 0;
+        const symbol = currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : '$';
+        if (compact) {
+          if (Math.abs(num) >= 1000000) return symbol + (num / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
+          if (Math.abs(num) >= 1000) return symbol + (num / 1000).toFixed(num % 1000 === 0 ? 0 : 1) + 'k';
+        }
+        return symbol + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      window.esc = escapeHtml;
+
+      function parseDeliverables(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string' && raw.trim()) {
+          try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const ref = new Date(REFERENCE_DATE_STR + 'T00:00:00Z');
+        const target = new Date(String(dateStr).slice(0, 10) + 'T00:00:00Z');
+        if (Number.isNaN(target.getTime())) return null;
+        return Math.round((target.getTime() - ref.getTime()) / 86400000);
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return '—';
+        const d = new Date(String(dateStr).slice(0, 10) + 'T00:00:00Z');
+        if (Number.isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function getInitials(name) {
+        return String(name || 'VO')
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p[0].toUpperCase())
+          .join('');
+      }
+
+      function clearSwrCache() {
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keys.push(k);
+            }
+          }
+          keys.forEach(k => sessionStorage.removeItem(k));
+        } catch (_) {}
+      }
+
+      function showToast(message, type = 'info') {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type, message });
+          return;
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      window.toast = showToast;
+
+      /* Host-Safe Entity Path Navigation (NEVER ?id=, NEVER *.html) */
+      function navigateToRoute(route, entityId) {
+        if (entityId) {
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            window.rapiderApi.navigate([route, entityId]);
+            return;
+          }
+          window.location.hash = '#/' + route + '/' + encodeURIComponent(entityId);
+          return;
+        }
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate([route]);
+          return;
+        }
+        window.location.hash = '#/' + route;
+      }
+
+      function openPledgeDrawer(contextPayload) {
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'pledge-drawer',
+            title: 'Create Pledge Schedule',
+            placement: 'right',
+            width: 680,
+            payload: contextPayload || {}
+          });
+          return;
+        }
+        showToast('Opening Create Pledge Schedule (#/pledge-drawer)...', 'info');
+        navigateToRoute('pledge-drawer');
+      }
+
+      /* Lookup Helpers */
+      function getDonor(id) {
+        return state.donors.find(d => d.id === id) || null;
+      }
+
+      function getFund(id) {
+        return state.funds.find(f => f.id === id) || null;
+      }
+
+      function getDisplayDonorName(donor) {
+        if (!donor) return 'Unassigned Funder';
+        if (state.filters.privacyMask && donor.isAnonymousDefault) {
+          return 'Anonymous Donor';
+        }
+        return donor.displayName;
+      }
+
+      function getProposalUrgency(proposal) {
+        const subDays = PRE_AWARD_KEYS.has(proposal.stage) ? daysUntil(proposal.submissionDeadline) : null;
+        const repDays = AWARDED_KEYS.has(proposal.stage) ? daysUntil(proposal.nextComplianceReportDue) : null;
+
+        if (subDays !== null && subDays >= 0 && subDays <= 30) {
+          return {
+            isUrgent: true,
+            kind: 'submission',
+            days: subDays,
+            date: proposal.submissionDeadline,
+            label: 'Submit in ' + subDays + 'd',
+            critical: subDays <= 7
+          };
+        }
+        if (repDays !== null && repDays >= 0 && repDays <= 30) {
+          return {
+            isUrgent: true,
+            kind: 'compliance',
+            days: repDays,
+            date: proposal.nextComplianceReportDue,
+            label: 'Report in ' + repDays + 'd',
+            critical: repDays <= 7
+          };
+        }
+        return { isUrgent: false, kind: null, days: null, date: null, label: '', critical: false };
+      }
+
+      /* Filter Persistence */
+      function loadSavedFilters() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_FILTER_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            Object.assign(state.filters, saved);
+          }
+        } catch (_) {}
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(STORAGE_FILTER_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      /* Filtering Logic */
+      function getFilteredProposals() {
+        const q = state.filters.search.trim().toLowerCase();
+        return state.proposals.filter(p => {
+          if (state.filters.opportunityType !== 'ALL' && p.opportunityType !== state.filters.opportunityType) return false;
+          if (state.filters.officer !== 'ALL' && (p.leadOfficerName || '') !== state.filters.officer) return false;
+          if (state.filters.fundId !== 'ALL' && p.restrictedFundId !== state.filters.fundId) return false;
+          if (state.filters.stageFocus !== 'ALL' && p.stage !== state.filters.stageFocus) return false;
+          if (state.filters.urgentOnly && !getProposalUrgency(p).isUrgent) return false;
+          if (q) {
+            const donor = getDonor(p.funderDonorId);
+            const fund = getFund(p.restrictedFundId);
+            const haystack = [
+              p.proposalCode,
+              p.title,
+              p.leadOfficerName,
+              donor ? getDisplayDonorName(donor) : '',
+              fund ? fund.fundCode + ' ' + fund.name : '',
+              ...parseDeliverables(p.deliverablesJson).map(d => d.title + ' ' + (d.kpiTarget || ''))
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* Data Hydration: Live SWR First + Authentic Preview Fallback */
+      async function loadData() {
+        const pill = document.getElementById('dataSourcePill');
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const [proposalsRaw, donorsRaw, fundsRaw, pledgesRaw] = await Promise.all([
+              window.rapiderApi.findSWR('IndGrantProposal', {}),
+              window.rapiderApi.findSWR('IndDonorProfile', {}),
+              window.rapiderApi.findSWR('IndRestrictedFund', {}),
+              window.rapiderApi.findSWR('IndPledgeCommitment', {})
+            ]);
+            state.proposals = (Array.isArray(proposalsRaw) ? proposalsRaw : []).filter(r => r && r.isDeleted !== true);
+            state.donors = (Array.isArray(donorsRaw) ? donorsRaw : []).filter(r => r && r.isDeleted !== true);
+            state.funds = (Array.isArray(fundsRaw) ? fundsRaw : []).filter(r => r && r.isDeleted !== true);
+            state.pledges = (Array.isArray(pledgesRaw) ? pledgesRaw : []).filter(r => r && r.isDeleted !== true);
+            state.isLiveApi = true;
+            if (pill) pill.textContent = 'Live SWR';
+          } catch (err) {
+            hydratePreviewFallback();
+          }
+        } else {
+          hydratePreviewFallback();
+        }
+
+        populateFilterOptions();
+        syncFilterControlsFromState();
+        renderAll();
+      }
+
+      function hydratePreviewFallback() {
+        state.proposals = JSON.parse(JSON.stringify(PREVIEW_PROPOSALS));
+        state.donors = JSON.parse(JSON.stringify(PREVIEW_DONORS));
+        state.funds = JSON.parse(JSON.stringify(PREVIEW_FUNDS));
+        state.pledges = JSON.parse(JSON.stringify(PREVIEW_PLEDGES));
+        state.isLiveApi = false;
+        const pill = document.getElementById('dataSourcePill');
+        if (pill) pill.textContent = 'Preview Sync';
+      }
+
+      function populateFilterOptions() {
+        const officerSelect = document.getElementById('officerFilter');
+        const fundSelect = document.getElementById('fundFilter');
+
+        const officers = Array.from(new Set(state.proposals.map(p => p.leadOfficerName).filter(Boolean))).sort();
+        officerSelect.innerHTML = '<option value="ALL">All Officers</option>' +
+          officers.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+
+        fundSelect.innerHTML = '<option value="ALL">All Restricted Funds</option>' +
+          state.funds.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.fundCode)} · ${escapeHtml(f.name)}</option>`).join('');
+      }
+
+      function syncFilterControlsFromState() {
+        document.querySelectorAll('#typeSegmented .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.type === state.filters.opportunityType);
+        });
+        document.getElementById('searchInput').value = state.filters.search;
+        document.getElementById('officerFilter').value = state.filters.officer;
+        document.getElementById('fundFilter').value = state.filters.fundId;
+
+        const urgentBtn = document.getElementById('btnUrgentToggle');
+        urgentBtn.classList.toggle('active', state.filters.urgentOnly);
+        urgentBtn.setAttribute('aria-pressed', String(state.filters.urgentOnly));
+
+        const privacyBtn = document.getElementById('btnPrivacyPreview');
+        privacyBtn.classList.toggle('privacy-active', state.filters.privacyMask);
+        privacyBtn.setAttribute('aria-pressed', String(state.filters.privacyMask));
+      }
+
+      /* Render Everything Synchronously */
+      function renderAll() {
+        const filtered = getFilteredProposals();
+        renderHeaderAndKpis(filtered);
+        renderStageRibbon(filtered);
+        renderActiveFilterTags();
+        renderKanbanBoard(filtered);
+        renderTimelineView(filtered);
+
+        const emptyBanner = document.getElementById('emptyFilterBanner');
+        emptyBanner.classList.toggle('visible', filtered.length === 0 && state.proposals.length > 0);
+
+        if (state.inspectingProposalId) {
+          const stillExists = state.proposals.find(p => p.id === state.inspectingProposalId);
+          if (stillExists) renderInspector(stillExists);
+          else closeInspector();
+        }
+      }
+
+      function renderHeaderAndKpis(filtered) {
+        const all = state.proposals;
+        const grantsCount = all.filter(p => p.opportunityType === 'INSTITUTIONAL_GRANT').length;
+        const majorCount = all.filter(p => p.opportunityType === 'MAJOR_GIFT_ASK').length;
+
+        document.getElementById('proposalCountChip').textContent = `${all.length} Opportunities · ${filtered.length} Shown`;
+        document.getElementById('countTypeAll').textContent = String(all.length);
+        document.getElementById('countTypeGrant').textContent = String(grantsCount);
+        document.getElementById('countTypeMajor').textContent = String(majorCount);
+
+        /* KPI 1: Active Pre-Award Pipeline Ask + Weighted Forecast */
+        const preAward = filtered.filter(p => PRE_AWARD_KEYS.has(p.stage));
+        let activeAskCents = 0;
+        let weightedCents = 0;
+        preAward.forEach(p => {
+          const c = toCents(p.askAmount);
+          activeAskCents += c;
+          const weight = STAGE_MAP[p.stage]?.weight ?? 0;
+          weightedCents += Math.round(c * weight);
+        });
+        const preGrants = preAward.filter(p => p.opportunityType === 'INSTITUTIONAL_GRANT').length;
+        const preMajor = preAward.filter(p => p.opportunityType === 'MAJOR_GIFT_ASK').length;
+
+        document.getElementById('kpiActiveAsk').textContent = formatMoney(fromCents(activeAskCents));
+        document.getElementById('kpiWeightedChip').textContent = 'Weighted ' + formatMoney(fromCents(weightedCents), 'USD', true);
+        document.getElementById('kpiPreAwardCount').textContent = `${preAward.length} pre-award proposals`;
+        document.getElementById('kpiTypeMix').textContent = `${preGrants} Grants · ${preMajor} Asks`;
+        document.getElementById('ribbonWeightedSummary').textContent = `Weighted Pre-Award Forecast: ${formatMoney(fromCents(weightedCents))}`;
+
+        /* KPI 2: Awarded & Committed */
+        const awarded = filtered.filter(p => AWARDED_KEYS.has(p.stage));
+        let awardedCents = 0;
+        let awardedAskCents = 0;
+        awarded.forEach(p => {
+          awardedCents += toCents(p.awardedAmount);
+          awardedAskCents += toCents(p.askAmount);
+        });
+        const awardPct = awardedAskCents > 0 ? ((awardedCents / awardedAskCents) * 100).toFixed(1) : '0.0';
+        document.getElementById('kpiAwardedTotal').textContent = formatMoney(fromCents(awardedCents));
+        document.getElementById('kpiAwardRatio').textContent = `${awardPct}% of ask`;
+        document.getElementById('kpiAwardedCount').textContent = `${awarded.length} committed & stewardship awards`;
+
+        /* KPI 3: Deadlines & Compliance Reports Due < 30d */
+        const urgentList = filtered
+          .map(p => ({ proposal: p, urgency: getProposalUrgency(p) }))
+          .filter(x => x.urgency.isUrgent)
+          .sort((a, b) => a.urgency.days - b.urgency.days);
+        const reportsDueCount = urgentList.filter(x => x.urgency.kind === 'compliance').length;
+
+        document.getElementById('kpiUrgentCount').textContent = `${urgentList.length} Urgent`;
+        document.getElementById('kpiReportCount').textContent = `${reportsDueCount} Report${reportsDueCount === 1 ? '' : 's'} Due`;
+        document.getElementById('kpiNextDeadlineText').textContent = urgentList.length > 0
+          ? `${urgentList[0].proposal.proposalCode} · ${urgentList[0].urgency.label}`
+          : 'All deadlines > 30 days away';
+
+        /* KPI 4: Decision Win Rate + Deliverables Health */
+        const declinedCount = filtered.filter(p => p.stage === 'DECLINED').length;
+        const decidedCount = awarded.length + declinedCount;
+        const winRate = decidedCount > 0 ? (awarded.length / decidedCount) * 100 : 0;
+
+        let totalDels = 0;
+        let doneDels = 0;
+        filtered.forEach(p => {
+          const dels = parseDeliverables(p.deliverablesJson);
+          totalDels += dels.length;
+          doneDels += dels.filter(d => d.status === 'COMPLETED').length;
+        });
+        const delPct = totalDels > 0 ? Math.round((doneDels / totalDels) * 100) : 0;
+
+        document.getElementById('kpiWinRate').textContent = winRate.toFixed(1) + '%';
+        document.getElementById('kpiWinDetail').textContent = `${awarded.length} awarded / ${decidedCount} decided`;
+        document.getElementById('kpiDeliverableHealth').textContent = `${doneDels}/${totalDels} milestones (${delPct}%)`;
+
+        /* Inline SVG Win Rate Meter */
+        const svg = document.getElementById('winRateSpark');
+        const fillWidth = Math.round((Math.min(100, Math.max(0, winRate)) / 100) * 70);
+        svg.innerHTML = `
+          <rect x="2" y="7" width="70" height="8" rx="4" fill="#e9ecf3" />
+          <rect x="2" y="7" width="${fillWidth}" height="8" rx="4" fill="#6854df" />
+          <circle cx="${Math.max(6, Math.min(68, 2 + fillWidth))}" cy="11" r="4.5" fill="#252840" stroke="#ffffff" stroke-width="1.5" />
+        `;
+      }
+
+      function renderStageRibbon(filtered) {
+        const grid = document.getElementById('stageFlowGrid');
+        const resetBtn = document.getElementById('btnResetStageFocus');
+        resetBtn.style.display = state.filters.stageFocus !== 'ALL' ? 'inline-flex' : 'none';
+
+        grid.innerHTML = STAGES.map(stage => {
+          const items = filtered.filter(p => p.stage === stage.key);
+          const totalCents = items.reduce((sum, p) => {
+            const amt = AWARDED_KEYS.has(stage.key) ? (p.awardedAmount || p.askAmount) : p.askAmount;
+            return sum + toCents(amt);
+          }, 0);
+          const isFocused = state.filters.stageFocus === stage.key;
+          return `
+            <button type="button" class="stage-step-btn ${isFocused ? 'active' : ''}" data-stage-focus="${stage.key}">
+              <div class="stage-step-head">
+                <span class="stage-step-name">${escapeHtml(stage.shortLabel)}</span>
+                <span class="stage-dot" style="background:${stage.dot}"></span>
+              </div>
+              <div class="stage-step-amt tabular">${formatMoney(fromCents(totalCents), 'USD', true)}</div>
+              <div class="stage-step-meta tabular">
+                <span>${items.length} ${items.length === 1 ? 'deal' : 'deals'}</span>
+                <span>${Math.round(stage.weight * 100)}%</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+
+        if (state.filters.opportunityType !== 'ALL') {
+          const label = state.filters.opportunityType === 'INSTITUTIONAL_GRANT' ? 'Institutional Grants' : 'Major Gift Asks';
+          chips.push({ key: 'opportunityType', text: `Opportunity Type: ${label}` });
+        }
+        if (state.filters.officer !== 'ALL') {
+          chips.push({ key: 'officer', text: `Lead Officer: ${state.filters.officer}` });
+        }
+        if (state.filters.fundId !== 'ALL') {
+          const fund = getFund(state.filters.fundId);
+          chips.push({ key: 'fundId', text: `Fund: ${fund ? fund.fundCode : state.filters.fundId}` });
+        }
+        if (state.filters.stageFocus !== 'ALL') {
+          const st = STAGE_MAP[state.filters.stageFocus];
+          chips.push({ key: 'stageFocus', text: `Stage: ${st ? st.label : state.filters.stageFocus}` });
+        }
+        if (state.filters.urgentOnly) {
+          chips.push({ key: 'urgentOnly', text: 'Deadline: Due < 30 Days' });
+        }
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', text: `Search: "${state.filters.search.trim()}"` });
+        }
+        if (state.filters.privacyMask) {
+          chips.push({ key: 'privacyMask', text: 'Board-Safe Anonymous Mask: ON' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = `<span class="active-filters-label">Active Filters</span>` +
+          chips.map(c => `
+            <span class="filter-chip">
+              <span>${escapeHtml(c.text)}</span>
+              <button type="button" data-remove-filter="${escapeHtml(c.key)}" aria-label="Remove ${escapeHtml(c.text)}">×</button>
+            </span>
+          `).join('') +
+          `<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>`;
+      }
+
+      function renderKanbanBoard(filtered) {
+        const boardEl = document.getElementById('kanbanBoardColumns');
+        const visibleStages = state.filters.stageFocus === 'ALL'
+          ? STAGES
+          : STAGES.filter(s => s.key === state.filters.stageFocus);
+
+        boardEl.classList.toggle('focused-stage', visibleStages.length === 1);
+
+        boardEl.innerHTML = visibleStages.map(stage => {
+          const colItems = filtered.filter(p => p.stage === stage.key);
+          const colCents = colItems.reduce((sum, p) => {
+            const amt = AWARDED_KEYS.has(stage.key) ? (p.awardedAmount || p.askAmount) : p.askAmount;
+            return sum + toCents(amt);
+          }, 0);
+          const weightedColCents = Math.round(colCents * stage.weight);
+
+          return `
+            <div class="kanban-col ${stage.colClass}" data-stage-col="${stage.key}">
+              <div class="kanban-col-head">
+                <div class="kanban-col-top">
+                  <div class="kanban-col-title">
+                    <span class="stage-dot" style="background:${stage.dot}"></span>
+                    <span>${escapeHtml(stage.label)}</span>
+                  </div>
+                  <span class="kanban-col-count tabular">${colItems.length}</span>
+                </div>
+                <div class="kanban-col-totals tabular">
+                  <strong>${formatMoney(fromCents(colCents), 'USD', true)}</strong>
+                  ${stage.gated
+                    ? `<span class="stage-gate-pill">Fund &amp; Award Gate</span>`
+                    : `<span>${stage.weight > 0 && stage.weight < 1 ? 'Wtd ' + formatMoney(fromCents(weightedColCents), 'USD', true) : (stage.key === 'DECLINED' ? 'Closed Lost' : '100% Committed')}</span>`
+                  }
+                </div>
+              </div>
+              <div class="kanban-col-body" data-dropzone="${stage.key}">
+                ${colItems.length > 0
+                  ? colItems.map(p => renderProposalCard(p)).join('')
+                  : `<div class="kanban-empty-drop">Drop proposal here to advance to ${escapeHtml(stage.shortLabel)}</div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bindDragAndDrop();
+      }
+
+      function renderProposalCard(p) {
+        const donor = getDonor(p.funderDonorId);
+        const fund = getFund(p.restrictedFundId);
+        const urgency = getProposalUrgency(p);
+        const dels = parseDeliverables(p.deliverablesJson);
+        const doneCount = dels.filter(d => d.status === 'COMPLETED').length;
+        const delPct = dels.length > 0 ? Math.round((doneCount / dels.length) * 100) : 0;
+
+        const isGrant = p.opportunityType === 'INSTITUTIONAL_GRANT';
+        const isAwarded = AWARDED_KEYS.has(p.stage);
+        const isAnonDonor = donor && donor.isAnonymousDefault;
+        const donorLabel = getDisplayDonorName(donor);
+
+        const dateLabel = isAwarded
+          ? (p.nextComplianceReportDue ? `Report: ${formatShortDate(p.nextComplianceReportDue)}` : 'No report scheduled')
+          : (p.submissionDeadline ? `Target: ${formatShortDate(p.submissionDeadline)}` : 'No target date');
+
+        const urgencyClass = urgency.critical ? 'critical-card' : (urgency.isUrgent ? 'urgent-card' : '');
+
+        return `
+          <article class="proposal-card ${urgencyClass}" draggable="true" data-proposal-id="${escapeHtml(p.id)}" data-record-code="${escapeHtml(p.proposalCode)}">
+            <div class="card-top-row">
+              <div class="code-group">
+                <span class="proposal-code">${escapeHtml(p.proposalCode)}</span>
+                <span class="tag ${isGrant ? 'tag-cobalt' : 'tag-teal'}">${isGrant ? 'Grant' : 'Major Gift'}</span>
+              </div>
+              ${urgency.isUrgent
+                ? `<span class="tag ${urgency.critical ? 'tag-rose' : 'tag-amber'} tabular">${escapeHtml(urgency.label)}</span>`
+                : (isAnonDonor ? `<span class="tag tag-neutral" title="Anonymous default constituent">Anon Guard</span>` : '')
+              }
+            </div>
+
+            <div>
+              <a href="#/grant-detail/${encodeURIComponent(p.id)}" class="card-title-link" data-open-grant="${escapeHtml(p.id)}">${escapeHtml(p.title)}</a>
+              <div class="card-funder-row" style="margin-top:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                ${donor
+                  ? `<a href="#/donor-detail/${encodeURIComponent(donor.id)}" class="funder-link" data-open-donor="${escapeHtml(donor.id)}">${escapeHtml(donorLabel)}</a>`
+                  : `<span class="funder-link">${escapeHtml(donorLabel)}</span>`
+                }
+              </div>
+            </div>
+
+            <div class="card-money-box tabular">
+              <div class="money-col">
+                <span class="money-label">${isAwarded ? 'Awarded' : 'Target Ask'}</span>
+                <span class="money-val ${isAwarded ? 'awarded' : ''}">${formatMoney(isAwarded ? p.awardedAmount : p.askAmount, p.currencyCode)}</span>
+              </div>
+              ${isAwarded && p.askAmount && Number(p.askAmount) !== Number(p.awardedAmount)
+                ? `<div class="money-col" style="text-align:right;"><span class="money-label">Asked</span><span style="font-size:12px;font-weight:600;color:var(--muted);">${formatMoney(p.askAmount, p.currencyCode, true)}</span></div>`
+                : (p.agreementFileId ? `<span class="tag tag-emerald">Signed PDF</span>` : '')
+              }
+            </div>
+
+            <div class="fund-pill-row">
+              <span class="fund-chip" title="${fund ? escapeHtml(fund.name) : 'Unassigned fund'}">
+                <span class="mono">${fund ? escapeHtml(fund.fundCode) : 'UNASSIGNED'}</span>
+                <span>· ${fund ? escapeHtml(fund.name.replace(/ Restricted Fund| Fund| Initiative Fund/g, '')) : 'Select Fund'}</span>
+              </span>
+            </div>
+
+            <div class="deliverable-progress">
+              <div class="deliverable-meta tabular">
+                <span>${doneCount}/${dels.length} deliverables</span>
+                <span>${escapeHtml(dateLabel)}</span>
+              </div>
+              <div class="deliverable-track">
+                <div class="deliverable-fill" style="width:${delPct}%"></div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="officer-chip" title="Lead Officer: ${escapeHtml(p.leadOfficerName || 'Unassigned')}">
+                <span class="officer-avatar">${escapeHtml(getInitials(p.leadOfficerName))}</span>
+                <span class="officer-name">${escapeHtml(p.leadOfficerName || 'Unassigned')}</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn icon-only ghost" data-inspect-id="${escapeHtml(p.id)}" title="Quick inspect moves & deliverables" aria-label="Quick inspect ${escapeHtml(p.proposalCode)}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </button>
+                <button type="button" class="btn xs" data-edit-id="${escapeHtml(p.id)}">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="btn icon-only danger-subtle" data-delete-id="${escapeHtml(p.id)}" title="Delete" aria-label="Delete">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      /* Secondary Visual Workspace: Deliverables & Deadlines Roadmap */
+      function renderTimelineView(filtered) {
+        const listEl = document.getElementById('timelineDeliverableList');
+        const fundListEl = document.getElementById('timelineFundList');
+        let totalMilestones = 0;
+
+        const sorted = [...filtered].sort((a, b) => {
+          const da = a.nextComplianceReportDue || a.submissionDeadline || '2099-12-31';
+          const db = b.nextComplianceReportDue || b.submissionDeadline || '2099-12-31';
+          return da.localeCompare(db);
+        });
+
+        listEl.innerHTML = sorted.map(p => {
+          const donor = getDonor(p.funderDonorId);
+          const fund = getFund(p.restrictedFundId);
+          const stage = STAGE_MAP[p.stage] || STAGES[0];
+          const dels = parseDeliverables(p.deliverablesJson);
+          totalMilestones += dels.length;
+          const urgency = getProposalUrgency(p);
+
+          return `
+            <div class="gantt-row">
+              <div class="gantt-row-top">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="proposal-code">${escapeHtml(p.proposalCode)}</span>
+                  <a href="#/grant-detail/${encodeURIComponent(p.id)}" class="card-title-link" style="display:inline;" data-open-grant="${escapeHtml(p.id)}">${escapeHtml(p.title)}</a>
+                  <span class="tag ${AWARDED_KEYS.has(p.stage) ? 'tag-emerald' : 'tag-primary'}">${escapeHtml(stage.label)}</span>
+                  ${urgency.isUrgent ? `<span class="tag tag-amber tabular">${escapeHtml(urgency.label)}</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tabular" style="font-weight:700;font-size:13.5px;">${formatMoney(AWARDED_KEYS.has(p.stage) ? p.awardedAmount : p.askAmount, p.currencyCode)}</span>
+                  <button type="button" class="btn xs" data-inspect-id="${escapeHtml(p.id)}">Inspect</button>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;">
+                <span>Funder: <strong style="color:var(--ink);">${escapeHtml(getDisplayDonorName(donor))}</strong></span>
+                <span>Fund: <strong class="mono" style="color:var(--cobalt);">${fund ? escapeHtml(fund.fundCode) : '—'}</strong></span>
+                <span>Officer: <strong style="color:var(--ink);">${escapeHtml(p.leadOfficerName || '—')}</strong></span>
+                ${p.nextComplianceReportDue ? `<span>Compliance Report Due: <strong style="color:var(--amber);">${escapeHtml(formatShortDate(p.nextComplianceReportDue))}</strong></span>` : ''}
+              </div>
+              <div class="gantt-milestones">
+                ${dels.map((d, idx) => {
+                  const statusClass = d.status === 'COMPLETED' ? 'tag-emerald' : (d.status === 'IN_PROGRESS' ? 'tag-amber' : 'tag-neutral');
+                  return `
+                    <div class="milestone-pill-card" data-toggle-del-proposal="${escapeHtml(p.id)}" data-toggle-del-idx="${idx}" title="Click to advance milestone status">
+                      <div class="milestone-top">
+                        <span class="mono" style="font-weight:700;color:var(--muted);">${escapeHtml(d.code || ('DEL-0' + (idx + 1)))}</span>
+                        <span class="tag ${statusClass}">${escapeHtml((d.status || 'UPCOMING').replace(/_/g, ' '))}</span>
+                      </div>
+                      <div class="milestone-title">${escapeHtml(d.title)}</div>
+                      <div class="milestone-kpi tabular">${escapeHtml(formatShortDate(d.dueDate))} · ${escapeHtml(d.kpiTarget || 'Milestone target')}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('timelineMilestoneBadge').textContent = `${totalMilestones} Deliverables`;
+
+        /* Right Rail: Designated Restricted Fund Capacity */
+        fundListEl.innerHTML = state.funds.map(f => {
+          const linkedProposals = state.proposals.filter(p => p.restrictedFundId === f.id);
+          const committedCents = linkedProposals.filter(p => AWARDED_KEYS.has(p.stage)).reduce((s, p) => s + toCents(p.awardedAmount), 0);
+          const utilPct = f.totalContributedAmt > 0 ? Math.min(100, Math.round((f.releasedOrSpentAmt / f.totalContributedAmt) * 100)) : 0;
+          const isRestricted = f.restrictionClass !== 'UNRESTRICTED_GENERAL';
+          return `
+            <div class="fund-cap-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span class="mono" style="font-size:11px;font-weight:700;color:var(--primary);">${escapeHtml(f.fundCode)}</span>
+                <span class="tag ${isRestricted ? 'tag-cobalt' : 'tag-emerald'}">${escapeHtml(f.restrictionClass.replace(/_/g, ' ').replace('TEMPORARILY ', ''))}</span>
+              </div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">${escapeHtml(f.name)}</div>
+              <div class="deliverable-track">
+                <div class="deliverable-fill" style="width:${utilPct}%;background:${isRestricted ? 'var(--primary)' : 'var(--emerald-bright)'}"></div>
+              </div>
+              <div class="tabular" style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);">
+                <span>Avail: <strong style="color:var(--ink);">${formatMoney(f.availableRestrictedBalance, f.currencyCode, true)}</strong></span>
+                <span>${linkedProposals.length} ${linkedProposals.length === 1 ? 'grant' : 'grants'} (${formatMoney(fromCents(committedCents), 'USD', true)} won)</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* HTML5 Drag-and-Drop across 7 <rapider-kanban> Columns */
+      function bindDragAndDrop() {
+        const cards = document.querySelectorAll('.proposal-card[draggable="true"]');
+        const cols = document.querySelectorAll('.kanban-col[data-stage-col]');
+
+        cards.forEach(card => {
+          card.addEventListener('dragstart', e => {
+            state.draggedProposalId = card.dataset.proposalId;
+            card.classList.add('dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', state.draggedProposalId);
+            }
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('dragging');
+            cols.forEach(c => c.classList.remove('drag-over'));
+            state.draggedProposalId = null;
+          });
+        });
+
+        cols.forEach(col => {
+          col.addEventListener('dragover', e => {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+            col.classList.add('drag-over');
+          });
+          col.addEventListener('dragleave', e => {
+            if (!col.contains(e.relatedTarget)) {
+              col.classList.remove('drag-over');
+            }
+          });
+          col.addEventListener('drop', e => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const targetStage = col.dataset.stageCol;
+            const proposalId = state.draggedProposalId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            if (!proposalId || !targetStage) return;
+            attemptStageTransition(proposalId, targetStage);
+          });
+        });
+      }
+
+      /* Stage Transition + Mandatory AWARDED_COMMITTED Stage-Gate */
+      async function attemptStageTransition(proposalId, targetStage) {
+        const proposal = state.proposals.find(p => p.id === proposalId);
+        if (!proposal || proposal.stage === targetStage) return;
+
+        if (targetStage === 'AWARDED_COMMITTED' && (!Number(proposal.awardedAmount) || Number(proposal.awardedAmount) <= 0 || !proposal.restrictedFundId)) {
+          openAwardGateModal(proposal);
+          return;
+        }
+
+        if (targetStage === 'AWARDED_COMMITTED') {
+          /* Always surface the confirmation gate when advancing into AWARDED_COMMITTED so Journey 2 fund + compliance + pledge schedule handoff is frictionless */
+          openAwardGateModal(proposal);
+          return;
+        }
+
+        const prevStage = proposal.stage;
+        proposal.stage = targetStage;
+        proposal.status = targetStage;
+        renderAll();
+
+        try {
+          if (state.isLiveApi && window.rapiderApi?.updateById) {
+            await window.rapiderApi.updateById('IndGrantProposal', proposal.id, {
+              stage: targetStage,
+              status: targetStage,
+              version: (proposal.version || 1) + 1
+            });
+            clearSwrCache();
+          }
+          const stageLabel = STAGE_MAP[targetStage]?.label || targetStage;
+          showToast(`${proposal.proposalCode} moved to ${stageLabel}`, 'success');
+        } catch (err) {
+          proposal.stage = prevStage;
+          proposal.status = prevStage;
+          renderAll();
+          showToast('Could not update stage: ' + (err?.message || 'Unexpected error'), 'error');
+        }
+      }
+
+      /* Award Stage-Gate Modal Logic */
+      function openAwardGateModal(proposal) {
+        state.pendingAwardId = proposal.id;
+        document.getElementById('awardGateProposalLabel').textContent = `${proposal.proposalCode} (${proposal.title})`;
+        document.getElementById('awardGateAmount').value = Number(proposal.awardedAmount) > 0 ? proposal.awardedAmount : proposal.askAmount;
+        document.getElementById('awardGateAskRef').textContent = `Original Ask: ${formatMoney(proposal.askAmount, proposal.currencyCode)}`;
+        document.getElementById('awardGateComplianceDue').value = proposal.nextComplianceReportDue || '2027-03-31';
+        document.getElementById('awardGateError').style.display = 'none';
+
+        const fundSel = document.getElementById('awardGateFund');
+        fundSel.innerHTML = `<option value="">Select target restricted fund...</option>` +
+          state.funds.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.fundCode)} — ${escapeHtml(f.name)} (Avail ${formatMoney(f.availableRestrictedBalance, f.currencyCode, true)})</option>`).join('');
+        fundSel.value = proposal.restrictedFundId || '';
+        updateAwardGateFundHint();
+
+        const modal = document.getElementById('awardGateModal');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function updateAwardGateFundHint() {
+        const fundId = document.getElementById('awardGateFund').value;
+        const fund = getFund(fundId);
+        const hint = document.getElementById('awardGateFundPreview');
+        if (!fund) {
+          hint.textContent = 'Binding an IndRestrictedFund is mandatory before committing an award.';
+          return;
+        }
+        hint.textContent = `${fund.restrictionClass.replace(/_/g, ' ')} · Available Balance: ${formatMoney(fund.availableRestrictedBalance, fund.currencyCode)}`;
+      }
+
+      function closeAwardGateModal() {
+        state.pendingAwardId = null;
+        const modal = document.getElementById('awardGateModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      async function handleAwardGateSubmit(e) {
+        e.preventDefault();
+        const proposal = state.proposals.find(p => p.id === state.pendingAwardId);
+        if (!proposal) return;
+
+        const errBox = document.getElementById('awardGateError');
+        const awardedAmount = Number(document.getElementById('awardGateAmount').value);
+        const fundId = document.getElementById('awardGateFund').value;
+        const complianceDue = document.getElementById('awardGateComplianceDue').value || null;
+        const launchPledge = document.getElementById('awardGateLaunchPledge').checked;
+
+        if (!Number.isFinite(awardedAmount) || awardedAmount <= 0) {
+          errBox.textContent = 'Award Stage-Gate Violation: Awarded amount must be greater than $0.00.';
+          errBox.style.display = 'flex';
+          return;
+        }
+        if (!fundId) {
+          errBox.textContent = 'Award Stage-Gate Violation: You must bind a target IndRestrictedFund.';
+          errBox.style.display = 'flex';
+          return;
+        }
+        errBox.style.display = 'none';
+
+        const submitBtn = document.getElementById('btnSubmitAwardGate');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Committing Award...';
+
+        try {
+          const patch = {
+            stage: 'AWARDED_COMMITTED',
+            status: 'AWARDED_COMMITTED',
+            awardedAmount: fromCents(toCents(awardedAmount)),
+            restrictedFundId: fundId,
+            nextComplianceReportDue: complianceDue,
+            version: (proposal.version || 1) + 1
+          };
+
+          if (state.isLiveApi && window.rapiderApi?.updateById) {
+            await window.rapiderApi.updateById('IndGrantProposal', proposal.id, patch);
+            clearSwrCache();
+          }
+
+          Object.assign(proposal, patch);
+          const fund = getFund(fundId);
+          closeAwardGateModal();
+          renderAll();
+          showToast(`${proposal.proposalCode} awarded (${formatMoney(patch.awardedAmount)}) & bound to ${fund ? fund.fundCode : 'fund'}`, 'success');
+
+          if (launchPledge) {
+            openPledgeDrawer({
+              donorId: proposal.funderDonorId,
+              restrictedFundId: fundId,
+              grantProposalId: proposal.id,
+              totalPledgedAmount: patch.awardedAmount
+            });
+          }
+        } catch (err) {
+          errBox.textContent = 'Failed to commit award: ' + (err?.message || 'Unknown error');
+          errBox.style.display = 'flex';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+
+      /* Quick-Inspect Slide-Over Drawer */
+      function openInspector(proposalId) {
+        const proposal = state.proposals.find(p => p.id === proposalId);
+        if (!proposal) return;
+        state.inspectingProposalId = proposalId;
+        renderInspector(proposal);
+        const backdrop = document.getElementById('inspectorBackdrop');
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeInspector() {
+        state.inspectingProposalId = null;
+        const backdrop = document.getElementById('inspectorBackdrop');
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderInspector(p) {
+        const donor = getDonor(p.funderDonorId);
+        const fund = getFund(p.restrictedFundId);
+        const dels = parseDeliverables(p.deliverablesJson);
+        const linkedPledges = state.pledges.filter(pl => pl.donorId === p.funderDonorId && pl.restrictedFundId === p.restrictedFundId);
+        const currentIdx = STAGES.findIndex(s => s.key === p.stage);
+
+        document.getElementById('inspectorBadges').innerHTML = `
+          <span class="proposal-code">${escapeHtml(p.proposalCode)}</span>
+          <span class="tag ${p.opportunityType === 'INSTITUTIONAL_GRANT' ? 'tag-cobalt' : 'tag-teal'}">${p.opportunityType === 'INSTITUTIONAL_GRANT' ? 'Institutional Grant' : 'Major Gift Ask'}</span>
+          <span class="tag ${AWARDED_KEYS.has(p.stage) ? 'tag-emerald' : 'tag-primary'}">${escapeHtml(STAGE_MAP[p.stage]?.label || p.stage)}</span>
+        `;
+        document.getElementById('inspectorTitle').textContent = p.title;
+
+        const utilPct = fund && fund.totalContributedAmt > 0
+          ? Math.min(100, Math.round((fund.releasedOrSpentAmt / fund.totalContributedAmt) * 100))
+          : 0;
+
+        document.getElementById('inspectorBody').innerHTML = `
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Move Stage (Click to Transition)</div>
+            <div class="inspector-stepper">
+              ${STAGES.map((st, idx) => {
+                let cls = '';
+                if (st.key === p.stage) cls = st.key === 'DECLINED' ? 'declined-active' : 'current';
+                else if (p.stage !== 'DECLINED' && st.key !== 'DECLINED' && idx < currentIdx) cls = 'passed';
+                return `<button type="button" class="step-pill ${cls}" data-inspector-stage="${st.key}" title="Move to ${escapeHtml(st.label)}">${escapeHtml(st.shortLabel)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div class="money-label">Target Ask Amount</div>
+              <div class="money-val tabular" style="font-size:18px;margin-top:2px;">${formatMoney(p.askAmount, p.currencyCode)}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Submission: ${escapeHtml(formatShortDate(p.submissionDeadline))}</div>
+            </div>
+            <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div class="money-label">Awarded / Committed</div>
+              <div class="money-val awarded tabular" style="font-size:18px;margin-top:2px;">${formatMoney(p.awardedAmount, p.currencyCode)}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Next Report: ${escapeHtml(formatShortDate(p.nextComplianceReportDue))}</div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:var(--ink);">Funder &amp; Designated Fund (ASC 958)</span>
+              <span style="font-size:11.5px;color:var(--muted);">Officer: <strong>${escapeHtml(p.leadOfficerName || '—')}</strong></span>
+            </div>
+            <div style="font-size:13px;">
+              ${donor
+                ? `<a href="#/donor-detail/${encodeURIComponent(donor.id)}" data-open-donor="${escapeHtml(donor.id)}" style="color:var(--primary);font-weight:600;">${escapeHtml(getDisplayDonorName(donor))} (${escapeHtml(donor.constituentCode)}) →</a>`
+                : '<span>Unassigned Funder</span>'
+              }
+            </div>
+            ${fund ? `
+              <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--cobalt);">${escapeHtml(fund.fundCode)} · ${escapeHtml(fund.name)}</span>
+                  <span class="tag tag-cobalt">${utilPct}% released</span>
+                </div>
+                <div class="deliverable-track"><div class="deliverable-fill" style="width:${utilPct}%;background:var(--primary)"></div></div>
+                <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+                  <span>Contributed: ${formatMoney(fund.totalContributedAmt, fund.currencyCode, true)}</span>
+                  <span>Available: <strong style="color:var(--ink);">${formatMoney(fund.availableRestrictedBalance, fund.currencyCode)}</strong></span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--ink);">Compliance Milestones &amp; Deliverables (${dels.length})</span>
+              <span style="font-size:11px;color:var(--muted);">Click checkbox to cycle status</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              ${dels.length > 0 ? dels.map((d, idx) => {
+                const btnCls = d.status === 'COMPLETED' ? 'completed' : (d.status === 'IN_PROGRESS' ? 'in-progress' : '');
+                const tagCls = d.status === 'COMPLETED' ? 'tag-emerald' : (d.status === 'IN_PROGRESS' ? 'tag-amber' : 'tag-neutral');
+                return `
+                  <div class="deliverable-check-row">
+                    <button type="button" class="deliverable-toggle-btn ${btnCls}" data-toggle-del-proposal="${escapeHtml(p.id)}" data-toggle-del-idx="${idx}" aria-label="Toggle deliverable ${escapeHtml(d.code || idx)}">
+                      ${d.status === 'COMPLETED' ? '✓' : (d.status === 'IN_PROGRESS' ? '•' : '')}
+                    </button>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                        <span style="font-size:12.5px;font-weight:600;color:var(--ink);">${escapeHtml(d.title)}</span>
+                        <span class="tag ${tagCls}">${escapeHtml((d.status || 'UPCOMING').replace(/_/g, ' '))}</span>
+                      </div>
+                      <div class="tabular" style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+                        ${escapeHtml(d.code || '')} · Due ${escapeHtml(formatShortDate(d.dueDate))} · KPI: ${escapeHtml(d.kpiTarget || '—')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div style="font-size:12.5px;color:var(--muted);padding:10px;border:1px dashed var(--border);border-radius:8px;">No deliverables logged yet.</div>`}
+            </div>
+          </div>
+
+          ${linkedPledges.length > 0 ? `
+            <div style="background:var(--emerald-soft);border:1px solid var(--emerald-border);border-radius:10px;padding:11px 13px;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--emerald);">Linked Installment Pledge Schedule</div>
+              ${linkedPledges.map(pl => `
+                <div class="tabular" style="font-size:12.5px;color:var(--ink);margin-top:4px;display:flex;justify-content:space-between;gap:8px;">
+                  <span><strong class="mono">${escapeHtml(pl.pledgeNumber)}</strong> (${escapeHtml(pl.installmentFrequency)})</span>
+                  <span>Paid ${formatMoney(pl.paidToDateAmount)} / ${formatMoney(pl.totalPledgedAmount)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+
+        document.getElementById('inspectorFoot').innerHTML = `
+          <button type="button" class="btn sm" id="btnInspectorPledge">Schedule Pledge Installments</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn sm" data-edit-id="${escapeHtml(p.id)}">Edit Record</button>
+            <a href="#/grant-detail/${encodeURIComponent(p.id)}" class="btn sm primary" data-open-grant="${escapeHtml(p.id)}" style="color:#ffffff !important;">Open Full Dossier →</a>
+          </div>
+        `;
+
+        document.getElementById('btnInspectorPledge').addEventListener('click', () => {
+          openPledgeDrawer({
+            donorId: p.funderDonorId,
+            restrictedFundId: p.restrictedFundId,
+            grantProposalId: p.id,
+            totalPledgedAmount: p.awardedAmount || p.askAmount
+          });
+        });
+      }
+
+      /* Toggle Deliverable Status Optimistically */
+      async function cycleDeliverableStatus(proposalId, delIndex) {
+        const proposal = state.proposals.find(p => p.id === proposalId);
+        if (!proposal) return;
+        const dels = parseDeliverables(proposal.deliverablesJson);
+        const item = dels[delIndex];
+        if (!item) return;
+
+        const order = ['UPCOMING', 'IN_PROGRESS', 'COMPLETED'];
+        const nextStatus = order[(order.indexOf(item.status) + 1) % order.length];
+        const prevStatus = item.status;
+        item.status = nextStatus;
+        proposal.deliverablesJson = dels;
+        renderAll();
+
+        try {
+          if (state.isLiveApi && window.rapiderApi?.updateById) {
+            await window.rapiderApi.updateById('IndGrantProposal', proposal.id, {
+              deliverablesJson: dels,
+              version: (proposal.version || 1) + 1
+            });
+            clearSwrCache();
+          }
+          showToast(`${item.code || 'Milestone'} marked ${nextStatus.replace(/_/g, ' ')}`, 'success');
+        } catch (err) {
+          item.status = prevStatus;
+          renderAll();
+          showToast('Could not update deliverable: ' + (err?.message || 'Error'), 'error');
+        }
+      }
+
+      /* Create / Edit Proposal Modal */
+      function openProposalFormModal(proposalId = null) {
+        state.editingProposalId = proposalId;
+        const existing = proposalId ? state.proposals.find(p => p.id === proposalId) : null;
+
+        document.getElementById('proposalFormHeading').textContent = existing
+          ? `Edit ${existing.proposalCode}`
+          : 'New Grant Proposal / Major Gift Ask';
+        document.getElementById('btnSaveProposalForm').textContent = existing ? 'Save Changes' : 'Create Proposal';
+        document.getElementById('proposalFormError').style.display = 'none';
+
+        const funderSel = document.getElementById('fldFunder');
+        funderSel.innerHTML = state.donors.map(d =>
+          `<option value="${escapeHtml(d.id)}">${escapeHtml(getDisplayDonorName(d))} (${escapeHtml(d.constituentCode)})</option>`
+        ).join('');
+
+        const fundSel = document.getElementById('fldFund');
+        fundSel.innerHTML = state.funds.map(f =>
+          `<option value="${escapeHtml(f.id)}">${escapeHtml(f.fundCode)} — ${escapeHtml(f.name)}</option>`
+        ).join('');
+
+        if (existing) {
+          document.getElementById('fldProposalCode').value = existing.proposalCode || '';
+          document.getElementById('fldOpportunityType').value = existing.opportunityType || 'INSTITUTIONAL_GRANT';
+          document.getElementById('fldTitle').value = existing.title || '';
+          funderSel.value = existing.funderDonorId || (state.donors[0]?.id || '');
+          fundSel.value = existing.restrictedFundId || (state.funds[0]?.id || '');
+          document.getElementById('fldStage').value = existing.stage || 'IDENTIFICATION';
+          document.getElementById('fldOfficer').value = existing.leadOfficerName || 'Elena Rostova';
+          document.getElementById('fldAskAmount').value = existing.askAmount ?? '';
+          document.getElementById('fldAwardedAmount').value = existing.awardedAmount ?? 0;
+          document.getElementById('fldSubmissionDeadline').value = existing.submissionDeadline || '';
+          document.getElementById('fldComplianceDue').value = existing.nextComplianceReportDue || '';
+          const firstDel = parseDeliverables(existing.deliverablesJson)[0];
+          document.getElementById('fldFirstDeliverable').value = firstDel ? firstDel.title : '';
+        } else {
+          const nextNum = 22 + state.proposals.length;
+          document.getElementById('fldProposalCode').value = `GRT-2026-0${nextNum}`;
+          document.getElementById('fldOpportunityType').value = 'INSTITUTIONAL_GRANT';
+          document.getElementById('fldTitle').value = '';
+          funderSel.value = state.donors[2]?.id || state.donors[0]?.id || '';
+          fundSel.value = state.funds[1]?.id || state.funds[0]?.id || '';
+          document.getElementById('fldStage').value = 'IDENTIFICATION';
+          document.getElementById('fldOfficer').value = 'Elena Rostova';
+          document.getElementById('fldAskAmount').value = '100000';
+          document.getElementById('fldAwardedAmount').value = '0';
+          document.getElementById('fldSubmissionDeadline').value = '2027-02-28';
+          document.getElementById('fldComplianceDue').value = '';
+          document.getElementById('fldFirstDeliverable').value = '';
+        }
+
+        const modal = document.getElementById('proposalFormModal');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeProposalFormModal() {
+        state.editingProposalId = null;
+        const modal = document.getElementById('proposalFormModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      async function handleProposalFormSubmit(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('proposalFormError');
+        const proposalCode = document.getElementById('fldProposalCode').value.trim();
+        const opportunityType = document.getElementById('fldOpportunityType').value;
+        const title = document.getElementById('fldTitle').value.trim();
+        const funderDonorId = document.getElementById('fldFunder').value;
+        const restrictedFundId = document.getElementById('fldFund').value;
+        const stage = document.getElementById('fldStage').value;
+        const leadOfficerName = document.getElementById('fldOfficer').value;
+        const askAmount = fromCents(toCents(document.getElementById('fldAskAmount').value));
+        const awardedAmount = fromCents(toCents(document.getElementById('fldAwardedAmount').value || 0));
+        const submissionDeadline = document.getElementById('fldSubmissionDeadline').value || null;
+        const nextComplianceReportDue = document.getElementById('fldComplianceDue').value || null;
+        const firstDelText = document.getElementById('fldFirstDeliverable').value.trim();
+
+        if (!proposalCode || !title || askAmount <= 0) {
+          errBox.textContent = 'Please provide a valid proposal code, title, and positive ask amount.';
+          errBox.style.display = 'flex';
+          return;
+        }
+
+        if (AWARDED_KEYS.has(stage) && (awardedAmount <= 0 || !restrictedFundId)) {
+          errBox.textContent = 'Stage-Gate Guardrail: Proposals in Awarded / Committed or Stewardship must have Awarded Amount > $0.00 and a bound IndRestrictedFund.';
+          errBox.style.display = 'flex';
+          return;
+        }
+        errBox.style.display = 'none';
+
+        const saveBtn = document.getElementById('btnSaveProposalForm');
+        const origLabel = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+
+        try {
+          if (state.editingProposalId) {
+            const target = state.proposals.find(p => p.id === state.editingProposalId);
+            if (!target) return;
+            const dels = parseDeliverables(target.deliverablesJson);
+            if (firstDelText) {
+              if (dels.length > 0) dels[0].title = firstDelText;
+              else dels.push({ code: 'DEL-01', title: firstDelText, dueDate: nextComplianceReportDue || submissionDeadline || '2027-03-01', status: 'UPCOMING', kpiTarget: 'Primary milestone' });
+            }
+            const patch = {
+              proposalCode,
+              opportunityType,
+              title,
+              funderDonorId,
+              restrictedFundId,
+              stage,
+              status: stage,
+              leadOfficerName,
+              askAmount,
+              awardedAmount,
+              submissionDeadline,
+              nextComplianceReportDue,
+              deliverablesJson: dels,
+              version: (target.version || 1) + 1
+            };
+
+            if (state.isLiveApi && window.rapiderApi?.updateById) {
+              await window.rapiderApi.updateById('IndGrantProposal', target.id, patch);
+              clearSwrCache();
+            }
+            Object.assign(target, patch);
+            closeProposalFormModal();
+            populateFilterOptions();
+            renderAll();
+            showToast(`Updated ${proposalCode} successfully`, 'success');
+          } else {
+            const newPayload = {
+              proposalCode,
+              opportunityType,
+              title,
+              stage,
+              status: stage,
+              askAmount,
+              awardedAmount,
+              currencyCode: 'USD',
+              funderDonorId,
+              restrictedFundId,
+              leadOfficerName,
+              submissionDeadline,
+              nextComplianceReportDue,
+              agreementFileId: null,
+              deliverablesJson: firstDelText
+                ? [{ code: 'DEL-01', title: firstDelText, dueDate: nextComplianceReportDue || submissionDeadline || '2027-03-15', status: 'UPCOMING', kpiTarget: 'Initial deliverable' }]
+                : [{ code: 'DEL-01', title: 'Initial Concept & Restricted Budget Alignment', dueDate: submissionDeadline || '2027-03-15', status: 'UPCOMING', kpiTarget: 'Funder alignment' }],
+              version: 1,
+              isDeleted: false
+            };
+
+            let created = null;
+            if (state.isLiveApi && window.rapiderApi?.create) {
+              created = await window.rapiderApi.create('IndGrantProposal', newPayload);
+              clearSwrCache();
+            }
+            const record = created && created.id
+              ? created
+              : Object.assign({ id: 'prop-' + Date.now() }, newPayload);
+            state.proposals.unshift(record);
+            closeProposalFormModal();
+            populateFilterOptions();
+            renderAll();
+            showToast(`Created ${proposalCode} in ${STAGE_MAP[stage]?.label || stage}`, 'success');
+          }
+        } catch (err) {
+          errBox.textContent = 'Save failed: ' + (err?.message || 'Unexpected error');
+          errBox.style.display = 'flex';
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = origLabel;
+        }
+      }
+
+      /* Delete Confirmation Modal (#rapiderConfirmOkBtn) */
+      function openDeleteModal(proposalId) {
+        const proposal = state.proposals.find(p => p.id === proposalId);
+        if (!proposal) return;
+        state.deletingProposalId = proposalId;
+        document.getElementById('confirmModalMessage').innerHTML =
+          `Are you sure you want to remove <strong>${escapeHtml(proposal.proposalCode)} — ${escapeHtml(proposal.title)}</strong> from the Major Gifts &amp; Grants board? Linked restricted fund balances will remain intact.`;
+        const modal = document.getElementById('rapiderConfirmModal');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDeleteModal() {
+        state.deletingProposalId = null;
+        const modal = document.getElementById('rapiderConfirmModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      async function confirmDeleteProposal() {
+        const proposal = state.proposals.find(p => p.id === state.deletingProposalId);
+        if (!proposal) return;
+
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        const origLabel = okBtn.textContent;
+        okBtn.disabled = true;
+        okBtn.textContent = 'Deleting...';
+
+        try {
+          if (state.isLiveApi && window.rapiderApi?.deleteById) {
+            await window.rapiderApi.deleteById('IndGrantProposal', proposal.id);
+            clearSwrCache();
+          }
+          state.proposals = state.proposals.filter(p => p.id !== proposal.id);
+          if (state.inspectingProposalId === proposal.id) closeInspector();
+          closeDeleteModal();
+          renderAll();
+          showToast(`Deleted ${proposal.proposalCode}`, 'success');
+        } catch (err) {
+          showToast('Delete failed: ' + (err?.message || 'Unexpected error'), 'error');
+        } finally {
+          okBtn.disabled = false;
+          okBtn.textContent = origLabel;
+        }
+      }
+
+      /* Grounded AI Copilot Analysis (Strictly citing live state) */
+      function openCopilot() {
+        const backdrop = document.getElementById('copilotBackdrop');
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        runCopilotQuery('deadlines');
+      }
+
+      function closeCopilot() {
+        const backdrop = document.getElementById('copilotBackdrop');
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      function runCopilotQuery(queryKeyOrText) {
+        const out = document.getElementById('copilotOutput');
+        const q = String(queryKeyOrText || '').toLowerCase();
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            route: 'major-gifts-grants',
+            prompt: queryKeyOrText,
+            proposalCount: state.proposals.length
+          });
+        }
+
+        if (q === 'deadlines' || q.includes('deadline') || q.includes('30') || q.includes('report')) {
+          const urgent = state.proposals
+            .map(p => ({ p, u: getProposalUrgency(p) }))
+            .filter(x => x.u.isUrgent)
+            .sort((a, b) => a.u.days - b.u.days);
+
+          if (urgent.length === 0) {
+            out.innerHTML = `<div><strong>Deadline Scan (as of ${REFERENCE_DATE_STR}):</strong> Zero proposals have submission or compliance deadlines within the next 30 days.</div>`;
+            return;
+          }
+
+          out.innerHTML = `
+            <div><strong>30-Day Pipeline &amp; Compliance Watch (${urgent.length} Urgent):</strong></div>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+              ${urgent.map(({ p, u }) => {
+                const fund = getFund(p.restrictedFundId);
+                return `<li><strong>${escapeHtml(p.proposalCode)} — ${escapeHtml(p.title)}</strong>: ${u.kind === 'submission' ? 'Submission due' : 'Compliance report due'} <strong>${escapeHtml(formatShortDate(u.date))}</strong> (${u.days} days) · ${formatMoney(AWARDED_KEYS.has(p.stage) ? p.awardedAmount : p.askAmount)} · Fund <code>${fund ? escapeHtml(fund.fundCode) : '—'}</code> · Lead: ${escapeHtml(p.leadOfficerName)}.</li>`;
+              }).join('')}
+            </ul>
+            <div class="citation-row">
+              ${urgent.map(({ p }) => `<a href="#/grant-detail/${encodeURIComponent(p.id)}" class="tag tag-primary" data-open-grant="${escapeHtml(p.id)}">Cite: ${escapeHtml(p.proposalCode)} →</a>`).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        if (q === 'funds' || q.includes('fund') || q.includes('asc') || q.includes('award')) {
+          const awarded = state.proposals.filter(p => AWARDED_KEYS.has(p.stage));
+          const totalCents = awarded.reduce((s, p) => s + toCents(p.awardedAmount), 0);
+          out.innerHTML = `
+            <div><strong>Committed Awards by FASB ASC 958 Fund (${formatMoney(fromCents(totalCents))} across ${awarded.length} awards):</strong></div>
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+              ${awarded.map(p => {
+                const fund = getFund(p.restrictedFundId);
+                const donor = getDonor(p.funderDonorId);
+                return `<li><strong>${escapeHtml(p.proposalCode)}</strong> (${escapeHtml(getDisplayDonorName(donor))}): <strong>${formatMoney(p.awardedAmount)}</strong> bound to <code>${fund ? escapeHtml(fund.fundCode) : '—'}</code> (Available fund balance: ${fund ? formatMoney(fund.availableRestrictedBalance) : '—'}).</li>`;
+              }).join('')}
+            </ul>
+            <div class="citation-row">
+              <a href="#/restricted-funds" class="tag tag-cobalt" data-route="restricted-funds">Inspect Restricted Funds &amp; GL →</a>
+              ${awarded.map(p => `<a href="#/grant-detail/${encodeURIComponent(p.id)}" class="tag tag-emerald" data-open-grant="${escapeHtml(p.id)}">${escapeHtml(p.proposalCode)} →</a>`).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        /* Default: Forecast & Officer Portfolio Load */
+        const pre = state.proposals.filter(p => PRE_AWARD_KEYS.has(p.stage));
+        const rawAskCents = pre.reduce((s, p) => s + toCents(p.askAmount), 0);
+        const weightedCents = pre.reduce((s, p) => s + Math.round(toCents(p.askAmount) * (STAGE_MAP[p.stage]?.weight || 0)), 0);
+        const byOfficer = {};
+        state.proposals.forEach(p => {
+          const off = p.leadOfficerName || 'Unassigned';
+          if (!byOfficer[off]) byOfficer[off] = { count: 0, askCents: 0, awardedCents: 0 };
+          byOfficer[off].count += 1;
+          if (PRE_AWARD_KEYS.has(p.stage)) byOfficer[off].askCents += toCents(p.askAmount);
+          if (AWARDED_KEYS.has(p.stage)) byOfficer[off].awardedCents += toCents(p.awardedAmount);
+        });
+
+        out.innerHTML = `
+          <div><strong>Weighted Pre-Award Pipeline Forecast:</strong> ${formatMoney(fromCents(weightedCents))} weighted against ${formatMoney(fromCents(rawAskCents))} active ask (${pre.length} opportunities).</div>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+            ${Object.entries(byOfficer).map(([off, stats]) =>
+              `<li><strong>${escapeHtml(off)}</strong>: ${stats.count} opportunities · Pre-Award Ask ${formatMoney(fromCents(stats.askCents))} · Awarded ${formatMoney(fromCents(stats.awardedCents))}.</li>`
+            ).join('')}
+          </ul>
+          <div class="citation-row">
+            ${pre.map(p => `<a href="#/grant-detail/${encodeURIComponent(p.id)}" class="tag tag-primary" data-open-grant="${escapeHtml(p.id)}">${escapeHtml(p.proposalCode)} (${Math.round((STAGE_MAP[p.stage]?.weight || 0) * 100)}%)</a>`).join('')}
+          </div>
+        `;
+      }
+
+      /* Reset All Filters */
+      function clearAllFilters() {
+        state.filters = {
+          opportunityType: 'ALL',
+          officer: 'ALL',
+          fundId: 'ALL',
+          stageFocus: 'ALL',
+          urgentOnly: false,
+          search: '',
+          privacyMask: false
+        };
+        persistFilters();
+        syncFilterControlsFromState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      /* Global Event Wiring */
+      function bindEvents() {
+        /* Mobile sidebar drawer */
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', () => {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', () => {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        /* Host-safe sidebar route clicks */
+        document.querySelectorAll('a[data-route]').forEach(link => {
+          link.addEventListener('click', e => {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate([link.dataset.route]);
+            }
+          });
+        });
+
+        /* Top Header CTAs */
+        document.getElementById('btnNewProposal').addEventListener('click', () => openProposalFormModal(null));
+        document.getElementById('btnSchedulePledge').addEventListener('click', () => openPledgeDrawer({}));
+        document.getElementById('btnAskCopilot').addEventListener('click', openCopilot);
+
+        /* KPI Urgent Card Shortcut */
+        document.getElementById('kpiUrgentCard').addEventListener('click', () => {
+          state.filters.urgentOnly = !state.filters.urgentOnly;
+          persistFilters();
+          syncFilterControlsFromState();
+          renderAll();
+        });
+
+        /* Opportunity Type Segmented Pills */
+        document.getElementById('typeSegmented').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-type]');
+          if (!btn) return;
+          state.filters.opportunityType = btn.dataset.type;
+          persistFilters();
+          syncFilterControlsFromState();
+          renderAll();
+        });
+
+        /* Search, Officer, Fund, Urgent, Privacy Controls */
+        document.getElementById('searchInput').addEventListener('input', e => {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('officerFilter').addEventListener('change', e => {
+          state.filters.officer = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('fundFilter').addEventListener('change', e => {
+          state.filters.fundId = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('btnUrgentToggle').addEventListener('click', () => {
+          state.filters.urgentOnly = !state.filters.urgentOnly;
+          persistFilters();
+          syncFilterControlsFromState();
+          renderAll();
+        });
+        document.getElementById('btnPrivacyPreview').addEventListener('click', () => {
+          state.filters.privacyMask = !state.filters.privacyMask;
+          persistFilters();
+          syncFilterControlsFromState();
+          renderAll();
+          showToast(state.filters.privacyMask ? 'Board-Safe Anonymous Mask enabled' : 'Full stewardship names visible', 'info');
+        });
+
+        /* Stage Ribbon Clicks */
+        document.getElementById('stageFlowGrid').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-stage-focus]');
+          if (!btn) return;
+          const clicked = btn.dataset.stageFocus;
+          state.filters.stageFocus = state.filters.stageFocus === clicked ? 'ALL' : clicked;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('btnResetStageFocus').addEventListener('click', () => {
+          state.filters.stageFocus = 'ALL';
+          persistFilters();
+          renderAll();
+        });
+
+        /* View Switcher (Moves Board vs Deliverables Timeline) */
+        const switchView = mode => {
+          state.viewMode = mode;
+          document.getElementById('btnViewKanban').classList.toggle('active', mode === 'kanban');
+          document.getElementById('btnViewKanban').setAttribute('aria-selected', String(mode === 'kanban'));
+          document.getElementById('btnViewTimeline').classList.toggle('active', mode === 'timeline');
+          document.getElementById('btnViewTimeline').setAttribute('aria-selected', String(mode === 'timeline'));
+          document.getElementById('kanbanWorkspace').style.display = mode === 'kanban' ? 'block' : 'none';
+          document.getElementById('timelineWorkspace').classList.toggle('active', mode === 'timeline');
+        };
+        document.getElementById('btnViewKanban').addEventListener('click', () => switchView('kanban'));
+        document.getElementById('btnViewTimeline').addEventListener('click', () => switchView('timeline'));
+
+        /* Active Filter Tags Bar Delegation */
+        document.getElementById('activeFilterTagsBar').addEventListener('click', e => {
+          if (e.target.id === 'btnClearAllFilters') {
+            clearAllFilters();
+            return;
+          }
+          const rmBtn = e.target.closest('button[data-remove-filter]');
+          if (!rmBtn) return;
+          const k = rmBtn.dataset.removeFilter;
+          if (k === 'urgentOnly' || k === 'privacyMask') state.filters[k] = false;
+          else if (k === 'search') state.filters.search = '';
+          else state.filters[k] = 'ALL';
+          persistFilters();
+          syncFilterControlsFromState();
+          renderAll();
+        });
+        document.getElementById('btnEmptyReset').addEventListener('click', clearAllFilters);
+
+        /* Delegated Card, Inspector, Timeline, and Entity Route Actions */
+        document.addEventListener('click', e => {
+          const grantLink = e.target.closest('[data-open-grant]');
+          if (grantLink) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              persistFilters();
+              navigateToRoute('grant-detail', grantLink.dataset.openGrant);
+            } else {
+              persistFilters();
+            }
+            return;
+          }
+
+          const donorLink = e.target.closest('[data-open-donor]');
+          if (donorLink) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              persistFilters();
+              navigateToRoute('donor-detail', donorLink.dataset.openDonor);
+            } else {
+              persistFilters();
+            }
+            return;
+          }
+
+          const inspectBtn = e.target.closest('[data-inspect-id]');
+          if (inspectBtn) {
+            openInspector(inspectBtn.dataset.inspectId);
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            openProposalFormModal(editBtn.dataset.editId);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-id]');
+          if (delBtn) {
+            openDeleteModal(delBtn.dataset.deleteId);
+            return;
+          }
+
+          const stepBtn = e.target.closest('[data-inspector-stage]');
+          if (stepBtn && state.inspectingProposalId) {
+            attemptStageTransition(state.inspectingProposalId, stepBtn.dataset.inspectorStage);
+            return;
+          }
+
+          const delToggle = e.target.closest('[data-toggle-del-proposal]');
+          if (delToggle) {
+            cycleDeliverableStatus(delToggle.dataset.toggleDelProposal, Number(delToggle.dataset.toggleDelIdx));
+          }
+        });
+
+        /* Inspector Drawer Close */
+        document.getElementById('btnCloseInspector').addEventListener('click', closeInspector);
+        document.getElementById('inspectorBackdrop').addEventListener('click', e => {
+          if (e.target.id === 'inspectorBackdrop') closeInspector();
+        });
+
+        /* Copilot Drawer Events */
+        document.getElementById('btnCloseCopilot').addEventListener('click', closeCopilot);
+        document.getElementById('btnCloseCopilotFoot').addEventListener('click', closeCopilot);
+        document.getElementById('copilotBackdrop').addEventListener('click', e => {
+          if (e.target.id === 'copilotBackdrop') closeCopilot();
+        });
+        document.querySelectorAll('.copilot-preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => runCopilotQuery(btn.dataset.prompt));
+        });
+        document.getElementById('copilotForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const input = document.getElementById('copilotInput');
+          if (!input.value.trim()) return;
+          runCopilotQuery(input.value.trim());
+          input.value = '';
+        });
+
+        /* Award Stage-Gate Modal */
+        document.getElementById('btnCloseAwardGate').addEventListener('click', closeAwardGateModal);
+        document.getElementById('btnCancelAwardGate').addEventListener('click', closeAwardGateModal);
+        document.getElementById('awardGateFund').addEventListener('change', updateAwardGateFundHint);
+        document.getElementById('awardGateForm').addEventListener('submit', handleAwardGateSubmit);
+
+        /* Create/Edit Proposal Modal */
+        document.getElementById('btnCloseProposalForm').addEventListener('click', closeProposalFormModal);
+        document.getElementById('btnCancelProposalForm').addEventListener('click', closeProposalFormModal);
+        document.getElementById('proposalForm').addEventListener('submit', handleProposalFormSubmit);
+
+        /* Delete Confirmation Modal */
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', closeDeleteModal);
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeDeleteModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', confirmDeleteProposal);
+
+        /* Keyboard Escape handler for overlays */
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            closeInspector();
+            closeCopilot();
+            closeAwardGateModal();
+            closeProposalFormModal();
+            closeDeleteModal();
+          }
+        });
+
+        /* Cross-iframe parent refresh listener */
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('PLEDGE_CREATED', () => {
+            clearSwrCache();
+            loadData();
+          });
+          window.rapiderApi.on('GRANT_UPDATED', () => {
+            clearSwrCache();
+            loadData();
+          });
+        }
+      }
+
+      /* Initialize */
+      loadSavedFilters();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
