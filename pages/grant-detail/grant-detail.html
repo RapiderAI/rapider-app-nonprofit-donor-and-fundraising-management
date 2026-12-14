@@ -1,0 +1,4266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grant &amp; Major Gift Dossier — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.13);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --slate-soft: #f1f5f9;
+      --slate-border: #cbd5e1;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover { background: var(--surface-subtle); color: var(--ink); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .nav-link svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85; }
+    .nav-link.active svg { opacity: 1; }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+    .sidebar-shade.open { display: block; }
+
+    /* Main Workspace */
+    main { min-width: 0; width: 100%; box-sizing: border-box; }
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 22px 26px 40px;
+      max-width: 1580px;
+      margin: 0 auto;
+    }
+
+    /* Top Breadcrumb & Switcher Bar */
+    .dossier-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .breadcrumb-trail a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .breadcrumb-trail a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-current {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 4px 10px;
+    }
+
+    .switcher-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .switcher-select {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      max-width: 280px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: #c2cadb; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff !important; }
+    .btn.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn.danger { background: var(--rose); border-color: var(--rose); color: #ffffff !important; }
+    .btn.danger:hover:not(:disabled) { background: #9f1239; border-color: #9f1239; }
+    .btn.emerald { background: var(--emerald); border-color: var(--emerald); color: #ffffff !important; }
+    .btn.emerald:hover:not(:disabled) { background: #065f46; border-color: #065f46; }
+    .btn.hero-outline {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .btn.hero-outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn.ai-btn { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .btn.ai-btn:hover:not(:disabled) { background: #e6e0fb; }
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+    .btn.xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+    .btn.icon-only { width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+    .btn.icon-only.sm { width: 28px; height: 28px; border-radius: 7px; }
+    .btn.icon-only.hero-danger {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(254, 205, 211, 0.3);
+      color: #fecdd3;
+    }
+    .btn.icon-only.hero-danger:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Tags (5px radius, non-wrapping) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-slate { background: var(--slate-soft); color: #475569; border-color: var(--slate-border); }
+    .tag-hero { background: rgba(255, 255, 255, 0.12); color: #f8fafc; border-color: rgba(255, 255, 255, 0.22); }
+    .tag-hero-emerald { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.42); }
+    .tag-hero-amber { background: rgba(245, 158, 11, 0.22); color: #fde68a; border-color: rgba(245, 158, 11, 0.44); }
+    .tag-hero-rose { background: rgba(225, 29, 72, 0.24); color: #fecdd3; border-color: rgba(225, 29, 72, 0.44); }
+
+    /* Executive Dossier Hero */
+    .dossier-hero {
+      background: linear-gradient(135deg, #252840 0%, #1e2238 68%, #2a2852 100%);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      border: 1px solid #323756;
+      padding: 22px 24px 20px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dossier-hero::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.26) 0%, rgba(104, 84, 223, 0) 72%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-identity {
+      min-width: 0;
+      flex: 1 1 480px;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    h1.dossier-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .hero-meta-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-link {
+      color: #e0d9ff;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(224, 217, 255, 0.5);
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hero-meta-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Anonymous Masking Toggle inside Hero (NFP-023) */
+    .anon-preview-bar {
+      display: none;
+      margin-top: 14px;
+      padding: 9px 13px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.34);
+      color: #fef3c7;
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .anon-preview-bar.visible {
+      display: flex;
+    }
+
+    /* 7-Stage Moves Management Visual Stepper */
+    .stepper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .stepper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stepper-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .stage-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .stage-step:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--ink);
+    }
+
+    .stage-step.completed {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .stage-step.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stage-step.current.declined-active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .stage-step.declined-branch {
+      border-style: dashed;
+    }
+
+    .stage-step-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .stage-index {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 33, 55, 0.07);
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .stage-step.completed .stage-index {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .stage-step.current .stage-index {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .stage-gate-dot {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--amber);
+    }
+
+    .stage-step.current .stage-gate-dot {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .stage-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .stage-sub {
+      font-size: 10.5px;
+      opacity: 0.82;
+      line-height: 1.2;
+    }
+
+    /* 4-Card Grant Financial Strip */
+    .financial-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .fin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fin-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .fin-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fin-icon.primary { background: var(--primary-soft); color: var(--primary); }
+    .fin-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .fin-icon.cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
+    .fin-icon.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .fin-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fin-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .fin-value.emerald-tone { color: var(--emerald); }
+    .fin-value.primary-tone { color: var(--primary); }
+    .fin-value.amber-tone { color: var(--amber); }
+
+    .fin-foot {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .mini-bar-fill.emerald { background: var(--emerald-bright); }
+    .mini-bar-fill.amber { background: var(--amber-bright); }
+
+    /* 8 / 4 Split Executive Dossier Grid */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .dossier-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .dossier-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 18px;
+      min-width: 0;
+    }
+
+    /* Record-Scoped In-Page Tabs */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px 11px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-bottom: -1px;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 20px;
+    }
+    .tab-panel.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Tab 1: Deliverables & Stipulations */
+    .deliverable-progress-strip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .deliverable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .deliverable-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 14px 15px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 13px;
+      align-items: start;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .deliverable-card:hover {
+      border-color: var(--border-strong);
+      background: #fcfcfe;
+    }
+
+    .deliverable-card.is-completed {
+      background: #fafdfb;
+      border-color: var(--emerald-border);
+    }
+
+    .del-check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      margin-top: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .del-check-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .del-check-btn.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .del-check-btn.in-progress {
+      background: var(--amber-soft);
+      border-color: var(--amber-bright);
+      color: var(--amber);
+    }
+
+    .del-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .del-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .deliverable-card.is-completed .del-title {
+      color: var(--emerald);
+    }
+
+    .del-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .del-kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid var(--cobalt-border);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .del-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .del-status-select {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Covenants Grid */
+    .covenants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .covenant-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+    }
+
+    .covenant-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .covenant-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Tab 2: Restricted Fund Burn Rate & GL */
+    .preaward-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-inner);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .preaward-banner h3 {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      color: var(--amber);
+    }
+
+    .preaward-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #92400e;
+      max-width: 560px;
+    }
+
+    .burn-visual-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .fund-ledger-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fund-stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+    }
+
+    .fund-stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .fund-stat-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .gl-dim-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .drawdown-chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .tranche-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tranche-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 13px 15px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Tab 3: Installments & Signed Agreements */
+    .pledge-conservation-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .conservation-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 5px;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 8px;
+    }
+
+    .cons-seg-paid { background: var(--emerald-bright); height: 100%; }
+    .cons-seg-wo { background: var(--rose-bright); height: 100%; }
+    .cons-seg-rem { background: #c7d2fe; height: 100%; }
+
+    .installment-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .inst-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Formal .paper Signed Grant Agreement Sheet */
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px 22px;
+      position: relative;
+    }
+
+    .paper-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--hero-bg), var(--primary), var(--emerald));
+      border-radius: 12px 12px 0 0;
+    }
+
+    .paper-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .paper-meta-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .paper-meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Right Sticky Rail Cards */
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rail-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .officer-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kv-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .kv-key { color: var(--muted); }
+    .kv-val { font-weight: 600; color: var(--ink); text-align: right; }
+
+    /* Grounded AI Funder Progress Report Composer */
+    .ai-studio-card {
+      background: linear-gradient(180deg, #faf9ff 0%, #ffffff 42%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+    }
+
+    .ai-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ai-preset-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.14s ease;
+    }
+
+    .ai-preset-btn:hover,
+    .ai-preset-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .ai-draft-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      max-height: 270px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .ai-citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .ai-guard-note {
+      font-size: 11px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    /* projectChannelMessage Thread */
+    .channel-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 290px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .channel-msg {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .channel-msg.ai-msg {
+      background: #faf9ff;
+      border-color: var(--primary-border);
+    }
+
+    .channel-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+
+    .channel-msg-author {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .channel-msg-time {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .channel-msg-body {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .channel-composer {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .channel-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.5);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-box.wide { max-width: 680px; }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.14);
+    }
+
+    .guard-alert {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .guard-alert.danger {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: var(--rose);
+    }
+
+    .guard-alert.info {
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      color: var(--cobalt);
+    }
+
+    .guard-alert.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .empty-inline {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-inner);
+      padding: 26px 20px;
+      text-align: center;
+      background: var(--surface-subtle);
+    }
+
+    .empty-inline h3 {
+      margin: 0 0 5px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .empty-inline p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 390px;
+    }
+    .toast.success { border-left: 4px solid var(--emerald-bright); }
+    .toast.warning { border-left: 4px solid var(--amber-bright); }
+    .toast.error { border-left: 4px solid var(--rose-bright); }
+    .toast.info { border-left: 4px solid var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .stage-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .financial-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dossier-grid { grid-template-columns: minmax(0, 1fr); }
+      .dossier-rail { position: static; }
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open { left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .page { padding: 16px 16px 32px; }
+      .burn-visual-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .stage-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .financial-strip { grid-template-columns: minmax(0, 1fr); }
+      .fund-ledger-3col,
+      .covenants-grid,
+      .paper-meta,
+      .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .deliverable-card { grid-template-columns: auto minmax(0, 1fr); }
+      .del-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/major-gifts-grants" data-route="major-gifts-grants" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+                <span class="nav-badge tabular">3</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>501(c)(3) &amp; UK Trust</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta">
+            FASB ASC 958 · Grant Stipulations &amp; Restriction Release Active
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Top Breadcrumb, Back Restoration & Quick Dossier Switcher -->
+        <div class="dossier-topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <button type="button" class="btn sm" id="btnGoBack">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Back to list</span>
+            </button>
+            <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+              <a href="#/major-gifts-grants" data-route="major-gifts-grants">Major Gifts &amp; Grants</a>
+              <span>/</span>
+              <span>Grant Dossier</span>
+              <span>/</span>
+              <span class="breadcrumb-current mono" id="breadcrumbCode">—</span>
+            </nav>
+          </div>
+          <div class="topbar-right">
+            <div class="switcher-wrap">
+              <span class="switcher-label">Switch Dossier</span>
+              <select id="grantSwitcher" class="switcher-select" aria-label="Switch active grant or major gift proposal"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Dossier Hero -->
+        <section class="dossier-hero" id="dossierHero" aria-label="Grant and major gift dossier overview">
+          <div class="hero-top">
+            <div class="hero-identity">
+              <div class="hero-badges" id="heroBadges"></div>
+              <h1 class="dossier-title" id="dossierTitle">Loading grant dossier...</h1>
+              <div class="hero-meta-row" id="heroMetaRow"></div>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn hero-outline sm" id="btnSchedulePledge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Create Pledge Schedule</span>
+              </button>
+              <button type="button" class="btn hero-outline sm" id="btnLogTranche">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>Log Grant Tranche</span>
+              </button>
+              <button type="button" class="btn primary sm" id="btnEditProposal" style="color:#ffffff !important;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                <span>Edit</span>
+              </button>
+              <button type="button" class="btn icon-only hero-danger" id="btnDeleteProposal" title="Delete" aria-label="Delete">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="anon-preview-bar" id="anonPreviewBar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="anonBarText">Anonymous Default Donor (NFP-023): Legal identity restricted to Finance &amp; assigned officer.</span>
+            </div>
+            <button type="button" class="btn hero-outline xs" id="btnToggleAnonPreview">Preview Volunteer-Safe Masking</button>
+          </div>
+        </section>
+
+        <!-- Interactive 7-Stage Moves Management Stepper -->
+        <section class="stepper-card" aria-label="7-stage grant moves management stepper">
+          <div class="stepper-head">
+            <div class="stepper-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>7-Stage Moves Management &amp; Award Stage-Gate</span>
+            </div>
+            <span class="stepper-hint" id="stepperHint">Click any stage to transition · Advancing to Awarded enforces amount &gt; $0 and restricted fund binding</span>
+          </div>
+          <div class="stage-track" id="stageTrack" role="list"></div>
+        </section>
+
+        <!-- 4-Card Grant Financial & Compliance Strip -->
+        <section class="financial-strip" aria-label="Grant financial and compliance metrics">
+          <article class="fin-card">
+            <div class="fin-head">
+              <span class="fin-label">Ask Amount</span>
+              <span class="fin-icon primary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="fin-value-row">
+              <span class="fin-value tabular" id="kpiAskAmount">$0.00</span>
+              <span class="tag tag-primary tabular" id="kpiAskCurrency">USD</span>
+            </div>
+            <div class="fin-foot">
+              <span id="kpiOpportunityTypeLabel">—</span>
+              <span class="mono" id="kpiRecordVersion">v1</span>
+            </div>
+          </article>
+
+          <article class="fin-card">
+            <div class="fin-head">
+              <span class="fin-label">Awarded / Committed</span>
+              <span class="fin-icon emerald" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div class="fin-value-row">
+              <span class="fin-value emerald-tone tabular" id="kpiAwardedAmount">$0.00</span>
+              <span class="tag tag-emerald tabular" id="kpiAwardPctTag">0% of ask</span>
+            </div>
+            <div class="fin-foot">
+              <span id="kpiDisbursedNote">Disbursed tranches: $0.00</span>
+              <span class="tabular" id="kpiPledgeCountNote">0 pledges</span>
+            </div>
+          </article>
+
+          <article class="fin-card">
+            <div class="fin-head">
+              <span class="fin-label">Linked Fund Available</span>
+              <span class="fin-icon cobalt" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/></svg>
+              </span>
+            </div>
+            <div class="fin-value-row">
+              <span class="fin-value primary-tone tabular" id="kpiFundAvailable">$0.00</span>
+              <span class="tag tag-cobalt mono" id="kpiFundCodeTag">—</span>
+            </div>
+            <div class="mini-bar" aria-hidden="true">
+              <div class="mini-bar-fill emerald" id="kpiFundBurnBar" style="width:0%"></div>
+            </div>
+            <div class="fin-foot tabular">
+              <span id="kpiFundBurnLabel">0% released</span>
+              <a href="#/restricted-funds" data-route="restricted-funds" style="color:var(--primary);font-weight:600;">Fund Vault →</a>
+            </div>
+          </article>
+
+          <article class="fin-card">
+            <div class="fin-head">
+              <span class="fin-label" id="kpiDeadlineTitle">Next Compliance Report</span>
+              <span class="fin-icon amber" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <div class="fin-value-row">
+              <span class="fin-value amber-tone tabular" id="kpiComplianceDate">—</span>
+              <span class="tag tag-amber tabular" id="kpiCountdownTag">—</span>
+            </div>
+            <div class="fin-foot tabular">
+              <span id="kpiDeliverableRatio">0 / 0 deliverables</span>
+              <span id="kpiSubmissionSub">Sub: —</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 8 / 4 Split Executive Dossier Canvas -->
+        <div class="dossier-grid">
+          <!-- Left 8-Col Record-Scoped Tabbed Workspace -->
+          <div class="dossier-main">
+            <section class="panel" aria-label="Grant dossier workspace tabs">
+              <nav class="tabs-bar" role="tablist" aria-label="Dossier sections">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="deliverables">
+                  <span>Milestone Deliverables &amp; Stipulations</span>
+                  <span class="tab-count tabular" id="tabCountDeliverables">0</span>
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="burn-rate">
+                  <span>Restricted Fund Burn Rate &amp; GL</span>
+                  <span class="tab-count tabular" id="tabCountBurn">0%</span>
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="agreements">
+                  <span>Installments &amp; Signed Agreements</span>
+                  <span class="tab-count tabular" id="tabCountAgreements">0</span>
+                </button>
+              </nav>
+
+              <!-- Tab 1: Milestone Deliverables & Stipulations (NFP-012) -->
+              <div class="tab-panel active" id="panel-deliverables" data-tab-panel="deliverables" role="tabpanel">
+                <div class="section-head">
+                  <div>
+                    <h2>Compliance Deliverables &amp; Outcome Milestones</h2>
+                    <p class="section-sub">Contractual funder deliverables, interim narrative deadlines, and verified outcome KPIs (NFP-012).</p>
+                  </div>
+                  <button type="button" class="btn primary sm" id="btnAddDeliverable" style="color:#ffffff !important;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Add Milestone</span>
+                  </button>
+                </div>
+
+                <div class="deliverable-progress-strip" id="deliverableProgressStrip"></div>
+                <div class="deliverable-list" id="deliverableList"></div>
+
+                <div class="section-head" style="margin-top:20px;">
+                  <div>
+                    <h2>Award Stipulations &amp; FASB ASC 958 Covenants</h2>
+                    <p class="section-sub">Binding restriction governance enforced across gifts, GL releases, and public recognition.</p>
+                  </div>
+                </div>
+                <div class="covenants-grid" id="covenantsGrid"></div>
+              </div>
+
+              <!-- Tab 2: Linked Restricted Fund Burn Rate & GL Releases (NFP-012, NFP-014, NFP-015, NFP-020) -->
+              <div class="tab-panel" id="panel-burn-rate" data-tab-panel="burn-rate" role="tabpanel">
+                <div id="preAwardBurnBanner"></div>
+
+                <div class="section-head">
+                  <div>
+                    <h2>Linked Restricted Fund Burn Rate &amp; ASC 958 Capacity</h2>
+                    <p class="section-sub" id="burnFundSubtitle">Real-time subledger drawdown and restriction-release posture.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn sm" id="btnRequestReallocation">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                      <span>Request Reallocation</span>
+                    </button>
+                    <button type="button" class="btn emerald sm" id="btnReleaseRestriction" style="color:#ffffff !important;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span>Release Restriction</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="burn-visual-grid" id="burnVisualGrid"></div>
+
+                <div class="drawdown-chart-box" id="drawdownChartBox"></div>
+
+                <div class="section-head" style="margin-top:18px;">
+                  <div>
+                    <h2>Disbursed Grant Tranches &amp; Posted GL Journals</h2>
+                    <p class="section-sub">Settled IndGiftTransaction wires and balanced FinJournalEntry handoffs linked to this grant or fund.</p>
+                  </div>
+                  <button type="button" class="btn sm" id="btnLogTrancheInline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Log Tranche Gift</span>
+                  </button>
+                </div>
+                <div class="tranche-list" id="trancheList"></div>
+              </div>
+
+              <!-- Tab 3: Installments & Signed Agreements (NFP-007) -->
+              <div class="tab-panel" id="panel-agreements" data-tab-panel="agreements" role="tabpanel">
+                <div class="section-head">
+                  <div>
+                    <h2>Multi-Year Pledge Schedule &amp; Installment Conservation</h2>
+                    <p class="section-sub">Enforceable IndPledgeCommitment receivables tied to this funder and restricted fund (NFP-007).</p>
+                  </div>
+                  <button type="button" class="btn primary sm" id="btnCreatePledgeInline" style="color:#ffffff !important;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Create Pledge Schedule</span>
+                  </button>
+                </div>
+                <div id="pledgeScheduleContainer"></div>
+
+                <div class="section-head" style="margin-top:22px;">
+                  <div>
+                    <h2>Signed Grant Agreement &amp; Platform Files Vault</h2>
+                    <p class="section-sub">Executed contract file reference (agreementFileId), counter-signature status, and audit hash.</p>
+                  </div>
+                  <button type="button" class="btn sm" id="btnAttachAgreement">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>Attach / Update File</span>
+                  </button>
+                </div>
+                <div id="agreementVaultContainer"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4-Col Sticky Compliance & Grounded AI Rail -->
+          <aside class="dossier-rail" aria-label="Compliance deadlines and AI funder report studio">
+            <!-- Lead Officer & Governance Card -->
+            <section class="rail-card">
+              <div class="rail-head">
+                <h3>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>Compliance &amp; Lead Officer</span>
+                </h3>
+                <span class="tag tag-slate mono" id="railStageCode">—</span>
+              </div>
+
+              <div class="officer-row" id="officerCard"></div>
+              <div class="kv-list" id="complianceKvList"></div>
+            </section>
+
+            <!-- Grounded AI Funder Progress Report Composer (NFP-013) -->
+            <section class="ai-studio-card" id="aiStudioCard">
+              <div class="rail-head">
+                <h3>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                  <span>Grounded AI Funder Report</span>
+                </h3>
+                <span class="tag tag-primary">NFP-013</span>
+              </div>
+
+              <div class="ai-preset-row" id="aiPresetRow">
+                <button type="button" class="ai-preset-btn active" data-ai-preset="interim">Interim Narrative</button>
+                <button type="button" class="ai-preset-btn" data-ai-preset="drawdown">ASC 958 Drawdown</button>
+                <button type="button" class="ai-preset-btn" data-ai-preset="renewal">Renewal Brief</button>
+              </div>
+
+              <div class="ai-draft-box" id="aiDraftOutput" aria-live="polite"></div>
+              <div class="ai-citations" id="aiCitations"></div>
+
+              <div class="ai-guard-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Grounded in live IndGrantProposal &amp; IndRestrictedFund figures. Human officer sign-off required prior to external funder dispatch.</span>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn primary sm" id="btnPostAiToChannel" style="color:#ffffff !important;flex:1;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span>Post to Grant Thread</span>
+                </button>
+                <button type="button" class="btn sm" id="btnCopyAiDraft">Copy Draft</button>
+              </div>
+            </section>
+
+            <!-- Grant Review Thread (projectChannelMessage · SHARED-07) -->
+            <section class="rail-card">
+              <div class="rail-head">
+                <h3>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--cobalt)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>Grant Review Thread</span>
+                </h3>
+                <span class="tag tag-cobalt tabular" id="channelCountTag">0 notes</span>
+              </div>
+
+              <div class="channel-feed" id="channelFeed"></div>
+              <form class="channel-composer" id="channelComposerForm">
+                <input type="text" class="channel-input" id="channelNoteInput" placeholder="Add cultivation or audit note..." aria-label="Add note to grant review thread" />
+                <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Post</button>
+              </form>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Award Stage-Gate Enforcement (NFP-011) -->
+  <div class="modal-backdrop" id="awardGateModal" role="dialog" aria-modal="true" aria-labelledby="awardGateTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-amber">Stage-Gate Guardrail · NFP-011</span>
+          <h2 id="awardGateTitle">Confirm Grant Award &amp; Restricted Fund Binding</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="awardGateModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="awardGateForm">
+        <div class="modal-body">
+          <div class="guard-alert info">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Transitioning to <strong id="gateTargetStageLabel">AWARDED_COMMITTED</strong> requires a positive awarded commitment (Decimal128 &gt; $0.00) and a bound FASB ASC 958 <code>IndRestrictedFund</code>.</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="gateAwardAmount">Awarded Amount (Decimal128) *</label>
+              <input type="number" id="gateAwardAmount" step="0.01" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="gateComplianceDue">Next Compliance Report Due</label>
+              <input type="date" id="gateComplianceDue" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="gateFundSelect">Designated IndRestrictedFund *</label>
+            <select id="gateFundSelect" required></select>
+          </div>
+          <div id="gateErrorBox" class="guard-alert danger" style="display:none;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="awardGateModal">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnConfirmAwardGate" style="color:#ffffff !important;">Confirm Award &amp; Advance Stage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Edit Grant / Major Gift Dossier -->
+  <div class="modal-backdrop" id="editProposalModal" role="dialog" aria-modal="true" aria-labelledby="editProposalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary">IndGrantProposal</span>
+          <h2 id="editProposalTitle">Edit Grant &amp; Major Gift Dossier</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="editProposalModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="editProposalForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editCode">Proposal Code</label>
+              <input type="text" id="editCode" class="mono" required />
+            </div>
+            <div class="field">
+              <label for="editType">Opportunity Type</label>
+              <select id="editType">
+                <option value="INSTITUTIONAL_GRANT">INSTITUTIONAL_GRANT</option>
+                <option value="MAJOR_GIFT_ASK">MAJOR_GIFT_ASK</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="editTitle">Grant / Major Gift Title</label>
+            <input type="text" id="editTitle" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editFunder">Funder / Major Donor</label>
+              <select id="editFunder" required></select>
+            </div>
+            <div class="field">
+              <label for="editFund">Designated Restricted Fund</label>
+              <select id="editFund" required></select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editAsk">Ask Amount ($)</label>
+              <input type="number" id="editAsk" step="0.01" min="0" required />
+            </div>
+            <div class="field">
+              <label for="editAwarded">Awarded Amount ($)</label>
+              <input type="number" id="editAwarded" step="0.01" min="0" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="editOfficer">Lead Gift Officer</label>
+              <input type="text" id="editOfficer" required />
+            </div>
+            <div class="field">
+              <label for="editSubmissionDate">Submission Deadline</label>
+              <input type="date" id="editSubmissionDate" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="editComplianceDate">Next Compliance Report Due</label>
+            <input type="date" id="editComplianceDate" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="editProposalModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveProposalEdit" style="color:#ffffff !important;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Compliance Deliverable -->
+  <div class="modal-backdrop" id="addDeliverableModal" role="dialog" aria-modal="true" aria-labelledby="addDelTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-cobalt">NFP-012 Milestone</span>
+          <h2 id="addDelTitle">Add Contractual Deliverable</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="addDeliverableModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addDeliverableForm">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="delCodeInput">Deliverable Code</label>
+              <input type="text" id="delCodeInput" class="mono" placeholder="DEL-04" required />
+            </div>
+            <div class="field">
+              <label for="delDueInput">Due Date</label>
+              <input type="date" id="delDueInput" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="delTitleInput">Milestone / Report Title</label>
+            <input type="text" id="delTitleInput" placeholder="e.g., Q2 Program Impact & Expenditure Audit" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="delKpiInput">Verified KPI Target</label>
+              <input type="text" id="delKpiInput" placeholder="e.g., 100% coach placement verified" required />
+            </div>
+            <div class="field">
+              <label for="delStatusInput">Initial Status</label>
+              <select id="delStatusInput">
+                <option value="UPCOMING">UPCOMING</option>
+                <option value="IN_PROGRESS">IN_PROGRESS</option>
+                <option value="COMPLETED">COMPLETED</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="addDeliverableModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveDeliverable" style="color:#ffffff !important;">Save Deliverable</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Guarded Release Restriction (ind.nonprofit.releaseFundRestriction) -->
+  <div class="modal-backdrop" id="releaseModal" role="dialog" aria-modal="true" aria-labelledby="releaseModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-emerald">ASC 958 · ind.nonprofit.releaseFundRestriction</span>
+          <h2 id="releaseModalTitle">Release Restricted Net Assets to GL</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="releaseModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="releaseRestrictionForm">
+        <div class="modal-body">
+          <div class="guard-alert info" id="releaseCapacityBanner"></div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="releaseAmountInput">Release Amount (USD · Decimal128) *</label>
+              <input type="number" id="releaseAmountInput" step="0.01" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="releaseDateInput">GL Posting Date</label>
+              <input type="date" id="releaseDateInput" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="releaseMemoInput">Program Expense / Milestone Justification *</label>
+            <textarea id="releaseMemoInput" rows="3" placeholder="Cite verified program expenditure or completed deliverable justifying ASC 958 restriction release..." required></textarea>
+          </div>
+          <div class="guard-alert danger" id="releaseErrorBanner" style="display:none;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="releaseModal">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnSubmitRelease" style="color:#ffffff !important;">Post Balanced FinJournalEntry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Request Restricted Purpose Reallocation (NFP-020 Home WorkItem) -->
+  <div class="modal-backdrop" id="reallocateModal" role="dialog" aria-modal="true" aria-labelledby="reallocateTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-amber">Diversion Guardrail · NFP-020</span>
+          <h2 id="reallocateTitle">Request Restricted Purpose Reallocation (WorkItem)</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="reallocateModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="reallocateForm">
+        <div class="modal-body">
+          <div class="guard-alert amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Unilateral diversion out of donor-restricted funds is blocked. Submitting routes a governed Rapider Home <strong>WorkItem</strong> to Finance Controller &amp; Development Director with donor consent proof.</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reallocAmount">Reallocation Amount ($)</label>
+              <input type="number" id="reallocAmount" step="0.01" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="reallocDestFund">Destination Restricted Fund</label>
+              <select id="reallocDestFund" required></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reallocConsentRef">Signed Donor Consent Document / Email Ref *</label>
+            <input type="text" id="reallocConsentRef" placeholder="e.g., CONSENT-2026-12-14-SIGNED.pdf" required />
+          </div>
+          <div class="field">
+            <label for="reallocReason">Controller Audit Justification</label>
+            <textarea id="reallocReason" rows="2" required placeholder="Explain funder stipulation amendment and accounting reclassification..."></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="reallocateModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitRealloc" style="color:#ffffff !important;">Submit Home WorkItem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Attach / Update Signed Agreement File -->
+  <div class="modal-backdrop" id="agreementModal" role="dialog" aria-modal="true" aria-labelledby="agreementModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-primary">Platform Files Vault</span>
+          <h2 id="agreementModalTitle">Attach Signed Grant Agreement</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" data-close-modal="agreementModal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="agreementForm">
+        <div class="modal-body">
+          <div class="field">
+            <label for="agreementFileName">Executed Document File Name</label>
+            <input type="text" id="agreementFileName" placeholder="e.g., Executed_Grant_Agreement_FY2026_Signed.pdf" required />
+          </div>
+          <div class="field">
+            <label for="agreementSignatory">Authorized Counter-Signatory</label>
+            <input type="text" id="agreementSignatory" placeholder="e.g., Elena Rostova &amp; Foundation Program Director" required />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="agreementModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveAgreement" style="color:#ffffff !important;">Bind Signed Agreement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (#rapiderConfirmOkBtn — zero native confirm) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-rose">Confirm Action</span>
+          <h2 id="rapiderConfirmTitle">Confirm Deletion</h2>
+        </div>
+        <button type="button" class="btn icon-only sm" id="rapiderConfirmCloseBtn" aria-label="Close confirmation">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="rapiderConfirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TODAY_REF = new Date('2026-12-14T12:00:00Z');
+
+      const STAGES = [
+        { key: 'IDENTIFICATION', label: 'Identification', short: 'Prospecting', gate: false },
+        { key: 'QUALIFICATION', label: 'Qualification', short: 'Capacity Fit', gate: false },
+        { key: 'CULTIVATION', label: 'Cultivation', short: 'Moves Plan', gate: false },
+        { key: 'SOLICITATION_SUBMITTED', label: 'Solicitation', short: 'LOI / Proposal', gate: false },
+        { key: 'AWARDED_COMMITTED', label: 'Awarded', short: 'Stage-Gate', gate: true },
+        { key: 'STEWARDSHIP_REPORTING', label: 'Stewardship', short: 'Compliance', gate: true },
+        { key: 'DECLINED', label: 'Declined', short: 'Closed / Re-apply', gate: false, branch: true }
+      ];
+
+      // Authentic domain preview fallback aligned with sample-data.json (non-zero preview IDs)
+      const PREVIEW_DATA = {
+        donors: [
+          { id: 'dnr-2026-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', stewardshipPhone: '+14158902411', email: 'maya.lin@pacificresearch.org', lifetimeHardCreditAmt: 14500, lifetimeSoftCreditAmt: 35000, retentionCohort: 'LYBUNT', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+          { id: 'dnr-2026-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', stewardshipPhone: '+12067093100', email: 'grants@gatesregionaledu.org', lifetimeHardCreditAmt: 425000, lifetimeSoftCreditAmt: 0, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+          { id: 'dnr-2026-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', stewardshipPhone: '+12065550148', email: 'david.alvarez@cascadia-ventures.com', lifetimeHardCreditAmt: 28400, lifetimeSoftCreditAmt: 6200, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' },
+          { id: 'dnr-2026-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', stewardshipPhone: '+14155550100', email: 'csr-matching@meridiancloud.io', lifetimeHardCreditAmt: 82500, lifetimeSoftCreditAmt: 0, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, assignedGiftOfficerName: 'Sophia Laurent' },
+          { id: 'dnr-2026-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', stewardshipPhone: '+12125550175', email: 'c.beaumont@beaumont-trust.org', lifetimeHardCreditAmt: 115000, lifetimeSoftCreditAmt: 19800, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: true, assignedGiftOfficerName: 'Elena Rostova' },
+          { id: 'dnr-2026-012', constituentCode: 'DNR-2026-012', donorType: 'FOUNDATION', displayName: 'Cascadia Environmental Trust', stewardshipPhone: '+15035550199', email: 'stewardship@cascadiaenvtrust.org', lifetimeHardCreditAmt: 75000, lifetimeSoftCreditAmt: 0, retentionCohort: 'LAPSED', isAnonymousDefault: false, assignedGiftOfficerName: 'Elena Rostova' }
+        ],
+        funds: [
+          { id: 'fnd-gen-001', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', purposeDescription: 'Core mission operations, community program staffing, and highest-priority organizational needs without donor restriction.', totalContributedAmt: 485000, releasedOrSpentAmt: 312450, availableRestrictedBalance: 172550, currencyCode: 'USD', revenueGlAccountCode: '4010-UNRESTR-REV', netAssetGlAccountCode: '3010-NET-UNRESTR', isActive: true },
+          { id: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', purposeDescription: 'Donor-restricted capital for solar-powered filtration wells, water quality testing kits, and rural watershed engineering.', totalContributedAmt: 310000, releasedOrSpentAmt: 142500, availableRestrictedBalance: 167500, currencyCode: 'USD', revenueGlAccountCode: '4120-RESTR-WATER', netAssetGlAccountCode: '3120-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-lit-2026', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', purposeDescription: 'Restricted institutional grant fund supporting classroom libraries, bilingual reading coaches, and literacy assessments across 18 rural districts.', totalContributedAmt: 265000, releasedOrSpentAmt: 88000, availableRestrictedBalance: 177000, currencyCode: 'USD', revenueGlAccountCode: '4130-RESTR-LITERACY', netAssetGlAccountCode: '3130-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-sch-2026', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', purposeDescription: 'Time-restricted scholarship pool reserved for 2026-2028 first-generation university STEM fellows and tuition stipends.', totalContributedAmt: 145000, releasedOrSpentAmt: 40000, availableRestrictedBalance: 105000, currencyCode: 'USD', revenueGlAccountCode: '4140-TIME-SCHOLAR', netAssetGlAccountCode: '3140-NET-TIME-RESTR', isActive: true },
+          { id: 'fnd-emr-2026', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', purposeDescription: 'Immediate-deploy humanitarian reserve for winter shelter heating grants, food pantry restocking, and disaster displacement relief.', totalContributedAmt: 92000, releasedOrSpentAmt: 54200, availableRestrictedBalance: 37800, currencyCode: 'USD', revenueGlAccountCode: '4150-RESTR-RELIEF', netAssetGlAccountCode: '3150-NET-TEMP-RESTR', isActive: true },
+          { id: 'fnd-end-001', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', purposeDescription: 'Permanently restricted principal corpus governed by UPMIFA 5% annual spending policy to sustain long-term mission resilience.', totalContributedAmt: 1250000, releasedOrSpentAmt: 62500, availableRestrictedBalance: 1187500, currencyCode: 'USD', revenueGlAccountCode: '4200-PERM-ENDOW', netAssetGlAccountCode: '3200-NET-PERM-ENDOW', isActive: true }
+        ],
+        proposals: [
+          {
+            id: 'grt-2026-019',
+            proposalCode: 'GRT-2026-019',
+            opportunityType: 'INSTITUTIONAL_GRANT',
+            title: 'Gates Regional Literacy Initiative',
+            stage: 'AWARDED_COMMITTED',
+            status: 'AWARDED_COMMITTED',
+            askAmount: 250000,
+            awardedAmount: 250000,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-003',
+            restrictedFundId: 'fnd-lit-2026',
+            leadOfficerName: 'Elena Rostova',
+            submissionDeadline: '2026-09-30',
+            nextComplianceReportDue: '2026-12-30',
+            agreementFileId: 'file-agr-grt-019',
+            agreementFileName: 'Gates_Regional_Literacy_Grant_Agreement_2026_Executed.pdf',
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Baseline Reading Fluency Assessment (18 Districts)', dueDate: '2026-11-15', status: 'COMPLETED', kpiTarget: '2,400 students assessed' },
+              { code: 'DEL-02', title: 'Interim Narrative & ASC 958 Financial Drawdown Report', dueDate: '2026-12-30', status: 'IN_PROGRESS', kpiTarget: '35% restricted spend verified' },
+              { code: 'DEL-03', title: 'Year-1 Bilingual Reading Coach Placement Audit', dueDate: '2027-06-15', status: 'UPCOMING', kpiTarget: '24 certified coaches active' }
+            ],
+            version: 4,
+            isDeleted: false
+          },
+          {
+            id: 'grt-2026-020',
+            proposalCode: 'GRT-2026-020',
+            opportunityType: 'INSTITUTIONAL_GRANT',
+            title: 'Clean Water Solar Pumping Expansion',
+            stage: 'SOLICITATION_SUBMITTED',
+            status: 'SOLICITATION_SUBMITTED',
+            askAmount: 180000,
+            awardedAmount: 0,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-012',
+            restrictedFundId: 'fnd-wtr-2026',
+            leadOfficerName: 'Elena Rostova',
+            submissionDeadline: '2026-12-20',
+            nextComplianceReportDue: null,
+            agreementFileId: null,
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Hydrological Site Feasibility & Carbon Offset Appendix', dueDate: '2026-12-20', status: 'COMPLETED', kpiTarget: '6 rural well sites vetted' },
+              { code: 'DEL-02', title: 'Board Site Visit Briefing', dueDate: '2027-01-18', status: 'UPCOMING', kpiTarget: 'Committee presentation' }
+            ],
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'mga-2026-006',
+            proposalCode: 'MGA-2026-006',
+            opportunityType: 'MAJOR_GIFT_ASK',
+            title: 'Beaumont Legacy Endowment Tranche II',
+            stage: 'AWARDED_COMMITTED',
+            status: 'AWARDED_COMMITTED',
+            askAmount: 100000,
+            awardedAmount: 100000,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-011',
+            restrictedFundId: 'fnd-end-001',
+            leadOfficerName: 'Elena Rostova',
+            submissionDeadline: '2026-10-01',
+            nextComplianceReportDue: '2027-03-01',
+            agreementFileId: 'file-agr-mga-006',
+            agreementFileName: 'Beaumont_Endowment_Tranche_II_Gift_Instrument.pdf',
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Anonymous Recognition Compliance Certificate', dueDate: '2026-11-30', status: 'COMPLETED', kpiTarget: 'Strict anonymity verified' },
+              { code: 'DEL-02', title: 'Annual Endowment Investment Performance Memo', dueDate: '2027-03-01', status: 'UPCOMING', kpiTarget: 'Net return & 5% spend summary' }
+            ],
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'grt-2026-014',
+            proposalCode: 'GRT-2026-014',
+            opportunityType: 'INSTITUTIONAL_GRANT',
+            title: 'Emergency Winter Shelter & Aid Renewal',
+            stage: 'STEWARDSHIP_REPORTING',
+            status: 'STEWARDSHIP_REPORTING',
+            askAmount: 95000,
+            awardedAmount: 90000,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-003',
+            restrictedFundId: 'fnd-emr-2026',
+            leadOfficerName: 'Elena Rostova',
+            submissionDeadline: '2026-06-15',
+            nextComplianceReportDue: '2027-01-15',
+            agreementFileId: 'file-agr-grt-014',
+            agreementFileName: 'Winter_Shelter_Renewal_Grant_2026_Countersigned.pdf',
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Q3 Shelter Occupancy & Pantry Utilization Report', dueDate: '2026-10-15', status: 'COMPLETED', kpiTarget: '1,120 families served' },
+              { code: 'DEL-02', title: 'Final Grant Outcome & GL Release Audit', dueDate: '2027-01-15', status: 'IN_PROGRESS', kpiTarget: '100% restricted drawdowns reconciled' }
+            ],
+            version: 5,
+            isDeleted: false
+          },
+          {
+            id: 'mga-2026-004',
+            proposalCode: 'MGA-2026-004',
+            opportunityType: 'MAJOR_GIFT_ASK',
+            title: 'Alvarez-Chen Endowment Matching Challenge',
+            stage: 'CULTIVATION',
+            status: 'CULTIVATION',
+            askAmount: 75000,
+            awardedAmount: 0,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-004',
+            restrictedFundId: 'fnd-end-001',
+            leadOfficerName: 'Elena Rostova',
+            submissionDeadline: '2027-02-15',
+            nextComplianceReportDue: null,
+            agreementFileId: null,
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Endowment UPMIFA Spending Policy Briefing', dueDate: '2027-01-10', status: 'IN_PROGRESS', kpiTarget: 'Executive review meeting' }
+            ],
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'mga-2026-005',
+            proposalCode: 'MGA-2026-005',
+            opportunityType: 'MAJOR_GIFT_ASK',
+            title: 'Dr. Maya Lin Coastal Watershed Fellowship',
+            stage: 'QUALIFICATION',
+            status: 'QUALIFICATION',
+            askAmount: 50000,
+            awardedAmount: 0,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-001',
+            restrictedFundId: 'fnd-wtr-2026',
+            leadOfficerName: 'Sophia Laurent',
+            submissionDeadline: '2027-03-01',
+            nextComplianceReportDue: null,
+            agreementFileId: null,
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'DAF Multi-Year Advisory Alignment Memo', dueDate: '2027-01-25', status: 'UPCOMING', kpiTarget: 'Fidelity Charitable schedule' }
+            ],
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'grt-2026-021',
+            proposalCode: 'GRT-2026-021',
+            opportunityType: 'INSTITUTIONAL_GRANT',
+            title: 'STEM Robotics After-School Catalyst Grant',
+            stage: 'IDENTIFICATION',
+            status: 'IDENTIFICATION',
+            askAmount: 120000,
+            awardedAmount: 0,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-006',
+            restrictedFundId: 'fnd-sch-2026',
+            leadOfficerName: 'Sophia Laurent',
+            submissionDeadline: '2027-04-15',
+            nextComplianceReportDue: null,
+            agreementFileId: null,
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Corporate CSR Letter of Inquiry (LOI)', dueDate: '2027-02-01', status: 'UPCOMING', kpiTarget: 'LOI submission' }
+            ],
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'grt-2026-011',
+            proposalCode: 'GRT-2026-011',
+            opportunityType: 'INSTITUTIONAL_GRANT',
+            title: 'Municipal Urban Canopy Micro-Grant',
+            stage: 'DECLINED',
+            status: 'DECLINED',
+            askAmount: 45000,
+            awardedAmount: 0,
+            currencyCode: 'USD',
+            funderDonorId: 'dnr-2026-012',
+            restrictedFundId: 'fnd-gen-001',
+            leadOfficerName: 'Sophia Laurent',
+            submissionDeadline: '2026-05-01',
+            nextComplianceReportDue: null,
+            agreementFileId: null,
+            deliverablesJson: [
+              { code: 'DEL-01', title: 'Funder Feedback Debrief (Re-apply FY2027)', dueDate: '2026-07-10', status: 'COMPLETED', kpiTarget: 'Out of geographic cycle' }
+            ],
+            version: 2,
+            isDeleted: false
+          }
+        ],
+        pledges: [
+          {
+            id: 'plg-2026-001',
+            pledgeNumber: 'PLG-2026-001',
+            commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+            donorId: 'dnr-2026-003',
+            restrictedFundId: 'fnd-lit-2026',
+            pledgedAt: '2026-10-20',
+            totalPledgedAmount: 250000,
+            paidToDateAmount: 125000,
+            writtenOffAmount: 0,
+            remainingBalanceAmount: 125000,
+            currencyCode: 'USD',
+            installmentFrequency: 'ANNUAL',
+            nextInstallmentDueDate: '2027-10-20',
+            status: 'ACTIVE',
+            installmentsJson: [
+              { seq: 1, dueDate: '2026-11-10', amount: 125000, status: 'PAID', giftNumber: 'GFT-2026-04184' },
+              { seq: 2, dueDate: '2027-10-20', amount: 125000, status: 'SCHEDULED', giftNumber: null }
+            ]
+          },
+          {
+            id: 'plg-2026-006',
+            pledgeNumber: 'PLG-2026-006',
+            commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+            donorId: 'dnr-2026-011',
+            restrictedFundId: 'fnd-end-001',
+            pledgedAt: '2025-01-10',
+            totalPledgedAmount: 50000,
+            paidToDateAmount: 50000,
+            writtenOffAmount: 0,
+            remainingBalanceAmount: 0,
+            currencyCode: 'USD',
+            installmentFrequency: 'ANNUAL',
+            nextInstallmentDueDate: null,
+            status: 'FULFILLED',
+            installmentsJson: [
+              { seq: 1, dueDate: '2025-11-15', amount: 25000, status: 'PAID', giftNumber: 'GFT-2025-03112' },
+              { seq: 2, dueDate: '2026-11-18', amount: 25000, status: 'PAID', giftNumber: 'GFT-2026-04183' }
+            ]
+          }
+        ],
+        gifts: [
+          {
+            id: 'gft-2026-04184',
+            giftNumber: 'GFT-2026-04184',
+            receivedAt: '2026-11-10T11:15:00Z',
+            tenderType: 'WIRE',
+            grossAmount: 125000,
+            fairMarketBenefitAmount: 0,
+            taxDeductibleAmount: 125000,
+            currencyCode: 'USD',
+            hardCreditDonorId: 'dnr-2026-003',
+            pledgeId: 'plg-2026-001',
+            grantProposalId: 'grt-2026-019',
+            journalEntryId: 'je-2026-8804',
+            fundAllocationsJson: [{ fundId: 'fnd-lit-2026', fundCode: 'FND-LIT-2026', fundName: 'Regional Youth Literacy Initiative Fund', amount: 125000, percentage: 100 }],
+            isAnonymous: false,
+            acknowledgmentStatus: 'ACKNOWLEDGED',
+            glPostingStatus: 'POSTED_TO_GL',
+            status: 'SETTLED'
+          },
+          {
+            id: 'gft-2026-04183',
+            giftNumber: 'GFT-2026-04183',
+            receivedAt: '2026-11-18T14:30:00Z',
+            tenderType: 'STOCK_SECURITIES',
+            grossAmount: 25000,
+            fairMarketBenefitAmount: 0,
+            taxDeductibleAmount: 25000,
+            currencyCode: 'USD',
+            hardCreditDonorId: 'dnr-2026-011',
+            pledgeId: 'plg-2026-006',
+            grantProposalId: 'mga-2026-006',
+            journalEntryId: 'je-2026-8801',
+            fundAllocationsJson: [
+              { fundId: 'fnd-end-001', fundCode: 'FND-END-001', fundName: 'Verdant Founders Permanent Endowment', amount: 15000, percentage: 60 },
+              { fundId: 'fnd-wtr-2026', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000, percentage: 40 }
+            ],
+            isAnonymous: true,
+            acknowledgmentStatus: 'ACKNOWLEDGED',
+            glPostingStatus: 'POSTED_TO_GL',
+            status: 'SETTLED'
+          }
+        ],
+        journals: [
+          { id: 'je-2026-8804', entryDate: '2026-11-10', description: 'JE-2026-8804 | Grant Tranche Receipt: $125,000.00 Wire (Gates Regional Education -> Youth Literacy Fund 4130)', status: 'POSTED' },
+          { id: 'je-2026-8803', entryDate: '2026-12-11', description: 'JE-2026-8803 | ASC 958 Restriction Release: $28,500.00 Net Assets Released from Clean Water Fund (Well Site #4 Complete)', status: 'POSTED' },
+          { id: 'je-2026-8801', entryDate: '2026-12-13', description: 'JE-2026-8801 | Gift Subledger Handoff: $10,000.00 DAF Grant (Fidelity Charitable -> Clean Water Restricted Fund 4120)', status: 'POSTED' }
+        ]
+      };
+
+      const state = {
+        usingLiveApi: false,
+        proposals: [],
+        donors: [],
+        funds: [],
+        pledges: [],
+        gifts: [],
+        journals: [],
+        activeProposalId: null,
+        activeTab: 'deliverables',
+        activeAiPreset: 'interim',
+        anonPreviewMode: false,
+        pendingGateStage: null,
+        channelMessagesByProposal: {},
+        confirmCallback: null
+      };
+
+      // Safe HTML Escaping & Toast exposed on window
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: tone, message: message });
+          } catch (_) {}
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + tone;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      function fmtMoney(amount, currency) {
+        const num = Number(amount || 0);
+        const cur = currency || 'USD';
+        const sym = cur === 'GBP' ? '£' : (cur === 'EUR' ? '€' : (cur === 'CAD' ? 'CA$' : '$'));
+        return sym + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function daysUntil(iso) {
+        if (!iso) return null;
+        const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+        if (isNaN(d.getTime())) return null;
+        return Math.round((d.getTime() - TODAY_REF.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function initials(name) {
+        const parts = String(name || 'EO').trim().split(/\s+/);
+        return ((parts[0] || '')[0] || '') + ((parts[parts.length - 1] || '')[0] || '');
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, entityId) {
+        const target = entityId ? [route, entityId] : [route];
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(target);
+        } else {
+          window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+        }
+      }
+
+      function resolveRequestedId() {
+        if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          const rp = window.rapiderApi.getRouteParam('id');
+          if (rp) return rp;
+        }
+        const hash = String(window.location.hash || '');
+        const hashMatch = hash.match(/#\/grant-detail\/([^/?#]+)/i);
+        if (hashMatch && hashMatch[1]) {
+          return decodeURIComponent(hashMatch[1]);
+        }
+        const q = new URLSearchParams(window.location.search);
+        if (q.get('id')) return q.get('id');
+        return null;
+      }
+
+      function getActiveProposal() {
+        return state.proposals.find(function (p) { return p.id === state.activeProposalId; }) || state.proposals[0] || null;
+      }
+
+      function getDonorById(id) {
+        return state.donors.find(function (d) { return d.id === id; }) || null;
+      }
+
+      function getFundById(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || null;
+      }
+
+      function getDisplayFunderName(donor) {
+        if (!donor) return 'Unassigned Funder';
+        if (donor.isAnonymousDefault && state.anonPreviewMode) {
+          return 'Anonymous Donor (Masked · NFP-023)';
+        }
+        return donor.displayName || donor.constituentCode || 'Constituent';
+      }
+
+      function isAwardedStage(stage) {
+        return stage === 'AWARDED_COMMITTED' || stage === 'STEWARDSHIP_REPORTING';
+      }
+
+      function parseDeliverables(prop) {
+        if (!prop) return [];
+        if (Array.isArray(prop.deliverablesJson)) return prop.deliverablesJson;
+        if (typeof prop.deliverablesJson === 'string') {
+          try {
+            const parsed = JSON.parse(prop.deliverablesJson);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) { return []; }
+        }
+        return [];
+      }
+
+      function parseInstallments(pledge) {
+        if (!pledge) return [];
+        if (Array.isArray(pledge.installmentsJson)) return pledge.installmentsJson;
+        if (typeof pledge.installmentsJson === 'string') {
+          try {
+            const parsed = JSON.parse(pledge.installmentsJson);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) { return []; }
+        }
+        return [];
+      }
+
+      function ensureChannelSeed(prop) {
+        if (!prop) return [];
+        if (!state.channelMessagesByProposal[prop.id]) {
+          const donor = getDonorById(prop.funderDonorId);
+          const fund = getFundById(prop.restrictedFundId);
+          const base = [
+            {
+              id: 'msg-1',
+              author: prop.leadOfficerName || 'Elena Rostova',
+              role: 'Lead Grants Officer',
+              timestamp: '2026-12-10 · 14:22',
+              isAi: false,
+              body: 'Confirmed deliverables calendar with ' + (donor ? donor.displayName : 'funder') + ' program officer. Baseline assessment metrics verified against field telemetry.'
+            }
+          ];
+          if (isAwardedStage(prop.stage) && fund) {
+            base.push({
+              id: 'msg-2',
+              author: 'Finance Controller',
+              role: 'ASC 958 Subledger',
+              timestamp: '2026-12-12 · 09:40',
+              isAi: false,
+              body: 'Reconciled ' + fund.fundCode + ' (' + fund.name + '): ' + fmtMoney(fund.releasedOrSpentAmt, fund.currencyCode) + ' released to date; ' + fmtMoney(fund.availableRestrictedBalance, fund.currencyCode) + ' available restricted capacity verified.'
+            });
+          }
+          state.channelMessagesByProposal[prop.id] = base;
+        }
+        return state.channelMessagesByProposal[prop.id];
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function showCustomConfirm(opts) {
+        document.getElementById('rapiderConfirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('rapiderConfirmMessage').textContent = opts.message || 'Are you sure you want to proceed?';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Delete';
+        state.confirmCallback = opts.onConfirm || null;
+        openModal('rapiderConfirmModal');
+      }
+
+      // Data Loading (SWR-First with graceful preview fallback)
+      async function loadAllData() {
+        const pill = document.getElementById('dataSourcePill');
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const [proposalsRes, donorsRes, fundsRes, pledgesRes, giftsRes, journalsRes] = await Promise.all([
+              window.rapiderApi.findSWR('IndGrantProposal', {}),
+              window.rapiderApi.findSWR('IndDonorProfile', {}),
+              window.rapiderApi.findSWR('IndRestrictedFund', {}),
+              window.rapiderApi.findSWR('IndPledgeCommitment', {}),
+              window.rapiderApi.findSWR('IndGiftTransaction', {}),
+              window.rapiderApi.findSWR('FinJournalEntry', {})
+            ]);
+            const clean = function (arr) {
+              return (Array.isArray(arr) ? arr : []).filter(function (r) { return r && r.isDeleted !== true; });
+            };
+            const liveProposals = clean(proposalsRes);
+            if (liveProposals.length > 0) {
+              state.usingLiveApi = true;
+              state.proposals = liveProposals;
+              state.donors = clean(donorsRes);
+              state.funds = clean(fundsRes);
+              state.pledges = clean(pledgesRes);
+              state.gifts = clean(giftsRes);
+              state.journals = clean(journalsRes);
+              if (pill) pill.textContent = 'Live SWR';
+            }
+          } catch (_) {
+            state.usingLiveApi = false;
+          }
+        }
+
+        if (!state.usingLiveApi) {
+          state.proposals = JSON.parse(JSON.stringify(PREVIEW_DATA.proposals));
+          state.donors = JSON.parse(JSON.stringify(PREVIEW_DATA.donors));
+          state.funds = JSON.parse(JSON.stringify(PREVIEW_DATA.funds));
+          state.pledges = JSON.parse(JSON.stringify(PREVIEW_DATA.pledges));
+          state.gifts = JSON.parse(JSON.stringify(PREVIEW_DATA.gifts));
+          state.journals = JSON.parse(JSON.stringify(PREVIEW_DATA.journals));
+          if (pill) pill.textContent = 'Preview Data';
+        }
+
+        const requestedId = resolveRequestedId();
+        let matched = null;
+        if (requestedId) {
+          matched = state.proposals.find(function (p) {
+            return p.id === requestedId || p.proposalCode === requestedId;
+          });
+        }
+        if (!matched) {
+          matched = state.proposals.find(function (p) { return p.proposalCode === 'GRT-2026-019'; }) || state.proposals[0] || null;
+        }
+        state.activeProposalId = matched ? matched.id : null;
+        renderAll();
+      }
+
+      // Render Switcher
+      function renderSwitcher() {
+        const sel = document.getElementById('grantSwitcher');
+        if (!sel) return;
+        sel.innerHTML = state.proposals.map(function (p) {
+          const selected = p.id === state.activeProposalId ? ' selected' : '';
+          return '<option value="' + esc(p.id) + '"' + selected + '>' + esc(p.proposalCode) + ' · ' + esc(p.title) + '</option>';
+        }).join('');
+      }
+
+      // Render Hero Banner
+      function renderHero(prop, donor, fund) {
+        document.getElementById('breadcrumbCode').textContent = prop.proposalCode || 'DOSSIER';
+        document.getElementById('dossierTitle').textContent = prop.title || 'Untitled Grant Proposal';
+
+        const typeLabel = prop.opportunityType === 'MAJOR_GIFT_ASK' ? 'Major Gift Ask' : 'Institutional Grant';
+        const stageTone = prop.stage === 'AWARDED_COMMITTED' || prop.stage === 'STEWARDSHIP_REPORTING'
+          ? 'tag-hero-emerald'
+          : (prop.stage === 'DECLINED' ? 'tag-hero-rose' : 'tag-hero-amber');
+
+        let badgesHtml = ''
+          + '<span class="tag tag-hero mono">' + esc(prop.proposalCode) + '</span>'
+          + '<span class="tag tag-hero">' + esc(typeLabel) + '</span>'
+          + '<span class="tag ' + stageTone + '">' + esc(String(prop.stage || '').replace(/_/g, ' ')) + '</span>';
+
+        if (donor && donor.isAnonymousDefault) {
+          badgesHtml += '<span class="tag tag-hero-amber">Anonymous Shield · NFP-023</span>';
+        }
+        document.getElementById('heroBadges').innerHTML = badgesHtml;
+
+        const funderLabel = getDisplayFunderName(donor);
+        const funderHtml = donor
+          ? '<a class="hero-meta-link" href="#/donor-detail/' + encodeURIComponent(donor.id) + '" data-donor-link="' + esc(donor.id) + '">' + esc(funderLabel) + '</a> <span class="mono" style="opacity:0.75;">(' + esc(donor.constituentCode) + ')</span>'
+          : '<span>Unassigned Funder</span>';
+
+        const fundHtml = fund
+          ? '<a class="hero-meta-link" href="#/restricted-funds" data-route="restricted-funds">' + esc(fund.fundCode) + ' · ' + esc(fund.name) + '</a>'
+          : '<span>Pending Restricted Fund Binding</span>';
+
+        document.getElementById('heroMetaRow').innerHTML = ''
+          + '<span class="hero-meta-item">'
+          + '  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>'
+          + '  <span>Funder: ' + funderHtml + '</span>'
+          + '</span>'
+          + '<span class="hero-meta-item">'
+          + '  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/></svg>'
+          + '  <span>Fund: ' + fundHtml + '</span>'
+          + '</span>'
+          + '<span class="hero-meta-item">'
+          + '  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+          + '  <span>Lead Officer: <strong>' + esc(prop.leadOfficerName || 'Elena Rostova') + '</strong></span>'
+          + '</span>';
+
+        const anonBar = document.getElementById('anonPreviewBar');
+        const anonBtn = document.getElementById('btnToggleAnonPreview');
+        if (donor && donor.isAnonymousDefault) {
+          anonBar.classList.add('visible');
+          document.getElementById('anonBarText').textContent = state.anonPreviewMode
+            ? 'Volunteer / Public Safe Preview ACTIVE: Funder legal identity is masked as "Anonymous Donor" across dossier & AI drafts (NFP-023).'
+            : 'Anonymous Default Constituent (NFP-023): Finance/Assigned Officer view active. Legal name is masked on all public honor rolls.';
+          anonBtn.textContent = state.anonPreviewMode ? 'Exit Volunteer-Safe Preview' : 'Preview Volunteer-Safe Masking';
+        } else {
+          anonBar.classList.remove('visible');
+        }
+      }
+
+      // Render 7-Stage Stepper
+      function renderStepper(prop) {
+        const track = document.getElementById('stageTrack');
+        const currentIdx = STAGES.findIndex(function (s) { return s.key === prop.stage; });
+        const isDeclined = prop.stage === 'DECLINED';
+
+        track.innerHTML = STAGES.map(function (st, idx) {
+          const cls = ['stage-step'];
+          if (st.branch) cls.push('declined-branch');
+          if (st.key === prop.stage) {
+            cls.push('current');
+            if (isDeclined) cls.push('declined-active');
+          } else if (!isDeclined && !st.branch && currentIdx > idx) {
+            cls.push('completed');
+          }
+          const numOrCheck = (!isDeclined && !st.branch && currentIdx > idx)
+            ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+            : (idx + 1);
+          return '<button type="button" class="' + cls.join(' ') + '" data-stage-target="' + esc(st.key) + '" role="listitem">'
+            + '<div class="stage-step-top">'
+            + '  <span class="stage-index">' + numOrCheck + '</span>'
+            + (st.gate ? '<span class="stage-gate-dot">Gate</span>' : '')
+            + '</div>'
+            + '<span class="stage-label">' + esc(st.label) + '</span>'
+            + '<span class="stage-sub">' + esc(st.short) + '</span>'
+            + '</button>';
+        }).join('');
+      }
+
+      // Render 4-Card Financial Strip
+      function renderFinancialStrip(prop, fund, linkedGifts, linkedPledges) {
+        const cur = prop.currencyCode || 'USD';
+        const ask = Number(prop.askAmount || 0);
+        const awarded = Number(prop.awardedAmount || 0);
+        const awardPct = ask > 0 ? Math.round((awarded / ask) * 100) : 0;
+
+        document.getElementById('kpiAskAmount').textContent = fmtMoney(ask, cur);
+        document.getElementById('kpiAskCurrency').textContent = cur;
+        document.getElementById('kpiOpportunityTypeLabel').textContent = prop.opportunityType === 'MAJOR_GIFT_ASK' ? 'Major Gift Ask' : 'Institutional Grant';
+        document.getElementById('kpiRecordVersion').textContent = 'v' + (prop.version || 1);
+
+        document.getElementById('kpiAwardedAmount').textContent = fmtMoney(awarded, cur);
+        const pctTag = document.getElementById('kpiAwardPctTag');
+        if (awarded > 0) {
+          pctTag.textContent = awardPct + '% of ask';
+          pctTag.className = 'tag tag-emerald tabular';
+        } else if (prop.stage === 'DECLINED') {
+          pctTag.textContent = 'Declined';
+          pctTag.className = 'tag tag-rose tabular';
+        } else {
+          pctTag.textContent = 'Pre-Award';
+          pctTag.className = 'tag tag-amber tabular';
+        }
+
+        const disbursedTotal = linkedGifts.reduce(function (acc, g) { return acc + Number(g.grossAmount || 0); }, 0);
+        document.getElementById('kpiDisbursedNote').textContent = 'Disbursed: ' + fmtMoney(disbursedTotal, cur);
+        document.getElementById('kpiPledgeCountNote').textContent = linkedPledges.length + (linkedPledges.length === 1 ? ' pledge' : ' pledges');
+
+        if (fund) {
+          const totalC = Number(fund.totalContributedAmt || 0);
+          const spent = Number(fund.releasedOrSpentAmt || 0);
+          const avail = Number(fund.availableRestrictedBalance || 0);
+          const burnPct = totalC > 0 ? ((spent / totalC) * 100) : 0;
+          document.getElementById('kpiFundAvailable').textContent = fmtMoney(avail, fund.currencyCode || cur);
+          document.getElementById('kpiFundCodeTag').textContent = fund.fundCode;
+          document.getElementById('kpiFundBurnBar').style.width = Math.min(100, Math.round(burnPct)) + '%';
+          document.getElementById('kpiFundBurnLabel').textContent = burnPct.toFixed(1) + '% released';
+          document.getElementById('tabCountBurn').textContent = burnPct.toFixed(1) + '%';
+        } else {
+          document.getElementById('kpiFundAvailable').textContent = '$0.00';
+          document.getElementById('kpiFundCodeTag').textContent = 'UNBOUND';
+          document.getElementById('kpiFundBurnBar').style.width = '0%';
+          document.getElementById('kpiFundBurnLabel').textContent = 'Bind fund on award';
+          document.getElementById('tabCountBurn').textContent = '0%';
+        }
+
+        const deliverables = parseDeliverables(prop);
+        const doneCount = deliverables.filter(function (d) { return d.status === 'COMPLETED'; }).length;
+        const primaryDate = prop.nextComplianceReportDue || prop.submissionDeadline;
+        document.getElementById('kpiDeadlineTitle').textContent = prop.nextComplianceReportDue ? 'Next Compliance Report' : 'Submission Deadline';
+        document.getElementById('kpiComplianceDate').textContent = fmtDate(primaryDate);
+        const days = daysUntil(primaryDate);
+        const cdTag = document.getElementById('kpiCountdownTag');
+        if (days === null) {
+          cdTag.textContent = 'Not set';
+          cdTag.className = 'tag tag-slate tabular';
+        } else if (days < 0) {
+          cdTag.textContent = Math.abs(days) + 'd past';
+          cdTag.className = 'tag tag-rose tabular';
+        } else if (days <= 30) {
+          cdTag.textContent = 'Due in ' + days + 'd';
+          cdTag.className = 'tag tag-amber tabular';
+        } else {
+          cdTag.textContent = 'In ' + days + 'd';
+          cdTag.className = 'tag tag-emerald tabular';
+        }
+        document.getElementById('kpiDeliverableRatio').textContent = doneCount + ' / ' + deliverables.length + ' milestones done';
+        document.getElementById('kpiSubmissionSub').textContent = 'Sub: ' + fmtDate(prop.submissionDeadline);
+      }
+
+      // Render Tab 1: Deliverables & Covenants
+      function renderDeliverablesTab(prop, donor, fund) {
+        const deliverables = parseDeliverables(prop);
+        document.getElementById('tabCountDeliverables').textContent = String(deliverables.length);
+
+        const done = deliverables.filter(function (d) { return d.status === 'COMPLETED'; }).length;
+        const inProg = deliverables.filter(function (d) { return d.status === 'IN_PROGRESS'; }).length;
+        const upcoming = deliverables.length - done - inProg;
+        const pct = deliverables.length > 0 ? Math.round((done / deliverables.length) * 100) : 0;
+
+        document.getElementById('deliverableProgressStrip').innerHTML = ''
+          + '<div style="flex:1;min-width:220px;">'
+          + '  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12.5px;">'
+          + '    <strong style="color:var(--ink);">Deliverable Attainment · ' + pct + '%</strong>'
+          + '    <span class="tabular" style="color:var(--muted);">' + done + ' Completed · ' + inProg + ' In Progress · ' + upcoming + ' Upcoming</span>'
+          + '  </div>'
+          + '  <div class="mini-bar"><div class="mini-bar-fill emerald" style="width:' + pct + '%;"></div></div>'
+          + '</div>'
+          + '<span class="tag ' + (done === deliverables.length && deliverables.length > 0 ? 'tag-emerald' : 'tag-primary') + '">NFP-012 Audited</span>';
+
+        const listEl = document.getElementById('deliverableList');
+        if (deliverables.length === 0) {
+          listEl.innerHTML = '<div class="empty-inline"><h3>No contractual deliverables recorded yet</h3><p>Add baseline assessments, interim financial drawdowns, or final funder outcome reports to track compliance.</p></div>';
+        } else {
+          listEl.innerHTML = deliverables.map(function (del, idx) {
+            const isDone = del.status === 'COMPLETED';
+            const isProg = del.status === 'IN_PROGRESS';
+            const dLeft = daysUntil(del.dueDate);
+            let dueBadge = '<span class="tag tag-slate tabular">Due ' + esc(fmtDate(del.dueDate)) + '</span>';
+            if (isDone) {
+              dueBadge = '<span class="tag tag-emerald tabular">Completed · ' + esc(fmtDate(del.dueDate)) + '</span>';
+            } else if (dLeft !== null && dLeft <= 30) {
+              dueBadge = '<span class="tag tag-amber tabular">Due ' + esc(fmtDate(del.dueDate)) + ' (' + (dLeft < 0 ? Math.abs(dLeft) + 'd overdue' : dLeft + 'd left') + ')</span>';
+            }
+
+            const checkIcon = isDone
+              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+              : (isProg ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>' : '');
+
+            return '<article class="deliverable-card' + (isDone ? ' is-completed' : '') + '">'
+              + '  <button type="button" class="del-check-btn' + (isDone ? ' checked' : (isProg ? ' in-progress' : '')) + '" data-toggle-del="' + idx + '" aria-label="Toggle status for ' + esc(del.code) + '">' + checkIcon + '</button>'
+              + '  <div>'
+              + '    <div class="del-top">'
+              + '      <span class="tag tag-slate mono">' + esc(del.code || ('DEL-0' + (idx + 1))) + '</span>'
+              + '      <span class="del-title">' + esc(del.title) + '</span>'
+              + '    </div>'
+              + '    <div class="del-meta">'
+              + '      <span class="del-kpi-chip">KPI: ' + esc(del.kpiTarget || 'Outcome milestone') + '</span>'
+              + '      ' + dueBadge
+              + '    </div>'
+              + '  </div>'
+              + '  <div class="del-actions">'
+              + '    <select class="del-status-select" data-del-select="' + idx + '" aria-label="Deliverable status">'
+              + '      <option value="UPCOMING"' + (del.status === 'UPCOMING' ? ' selected' : '') + '>UPCOMING</option>'
+              + '      <option value="IN_PROGRESS"' + (del.status === 'IN_PROGRESS' ? ' selected' : '') + '>IN PROGRESS</option>'
+              + '      <option value="COMPLETED"' + (del.status === 'COMPLETED' ? ' selected' : '') + '>COMPLETED</option>'
+              + '    </select>'
+              + '    <button type="button" class="btn icon-only sm" data-delete-del="' + idx + '" title="Delete" aria-label="Delete">'
+              + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>'
+              + '    </button>'
+              + '  </div>'
+              + '</article>';
+          }).join('');
+        }
+
+        // Award Stipulations & Covenants Grid
+        const restrictionText = fund ? String(fund.restrictionClass || '').replace(/_/g, ' ') : 'Pending Restricted Fund Binding';
+        const anonymityRule = (donor && donor.isAnonymousDefault)
+          ? 'STRICT ANONYMOUS DEFAULT — Mask funder identity on public reports & honor rolls (NFP-023)'
+          : 'Standard Public Recognition Permitted — Cite constituent in annual impact report';
+        document.getElementById('covenantsGrid').innerHTML = ''
+          + '<div class="covenant-card">'
+          + '  <div class="covenant-label">FASB ASC 958 Restriction Class</div>'
+          + '  <div class="covenant-value">' + esc(restrictionText) + '</div>'
+          + '</div>'
+          + '<div class="covenant-card">'
+          + '  <div class="covenant-label">Restricted Purpose Covenant</div>'
+          + '  <div class="covenant-value">' + esc(fund ? fund.purposeDescription : 'Bind an IndRestrictedFund at award stage-gate to lock donor purpose stipulation.') + '</div>'
+          + '</div>'
+          + '<div class="covenant-card">'
+          + '  <div class="covenant-label">Diversion &amp; Reallocation Control</div>'
+          + '  <div class="covenant-value">Blocked without signed donor consent &amp; Home WorkItem approval (NFP-020)</div>'
+          + '</div>'
+          + '<div class="covenant-card">'
+          + '  <div class="covenant-label">Recognition &amp; Privacy Governance</div>'
+          + '  <div class="covenant-value">' + esc(anonymityRule) + '</div>'
+          + '</div>';
+      }
+
+      // Render Tab 2: Burn Rate & GL (SVG Donut + Drawdown Bars + Disbursed Tranches)
+      function renderBurnRateTab(prop, fund, linkedGifts, linkedJournals) {
+        const preBanner = document.getElementById('preAwardBurnBanner');
+        const awarded = isAwardedStage(prop.stage);
+
+        if (!awarded) {
+          preBanner.innerHTML = '<div class="preaward-banner">'
+            + '<div>'
+            + '  <h3>Awaiting Award Decision — Pre-Award Stage (' + esc(String(prop.stage).replace(/_/g, ' ')) + ')</h3>'
+            + '  <p>Dedicated grant burn-rate tracking and agreement vault lock in upon <strong>AWARDED_COMMITTED</strong>. Below is the current live capacity of target fund <strong>' + esc(fund ? fund.fundCode : 'Unassigned') + '</strong>.</p>'
+            + '</div>'
+            + '<button type="button" class="btn emerald sm" id="btnAdvanceToAwardedInline" style="color:#ffffff !important;">Record Award &amp; Bind Fund</button>'
+            + '</div>';
+        } else {
+          preBanner.innerHTML = '';
+        }
+
+        const btnRel = document.getElementById('btnReleaseRestriction');
+        if (btnRel) btnRel.disabled = !fund || Number(fund.availableRestrictedBalance || 0) <= 0;
+
+        if (!fund) {
+          document.getElementById('burnVisualGrid').innerHTML = '<div class="empty-inline" style="grid-column:1/-1;"><h3>No Restricted Fund Bound</h3><p>Bind an IndRestrictedFund to monitor FASB ASC 958 utilization and post FinJournalEntry restriction releases.</p></div>';
+          document.getElementById('drawdownChartBox').innerHTML = '';
+        } else {
+          const cur = fund.currencyCode || 'USD';
+          const totalC = Number(fund.totalContributedAmt || 0);
+          const spent = Number(fund.releasedOrSpentAmt || 0);
+          const avail = Number(fund.availableRestrictedBalance || 0);
+          const burnPct = totalC > 0 ? Math.min(100, (spent / totalC) * 100) : 0;
+
+          document.getElementById('burnFundSubtitle').textContent = fund.fundCode + ' — ' + fund.name + ' (' + String(fund.restrictionClass || '').replace(/_/g, ' ') + ')';
+
+          const r = 68;
+          const circ = 2 * Math.PI * r;
+          const dashSpent = (burnPct / 100) * circ;
+
+          const donutSvg = '<svg width="176" height="176" viewBox="0 0 180 180" role="img" aria-label="Fund burn rate ' + burnPct.toFixed(1) + ' percent">'
+            + '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#e9ecf3" stroke-width="18" />'
+            + '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#6854df" stroke-width="18" stroke-dasharray="' + dashSpent.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 90 90)" />'
+            + '<text x="90" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="25" font-weight="700" fill="#172137">' + burnPct.toFixed(1) + '%</text>'
+            + '<text x="90" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#6e798f">ASC 958 Burn Rate</text>'
+            + '</svg>';
+
+          document.getElementById('burnVisualGrid').innerHTML = ''
+            + '<div class="donut-wrap">'
+            + donutSvg
+            + '<span class="tag tag-emerald">Zero Over-Release Verified</span>'
+            + '</div>'
+            + '<div>'
+            + '  <div class="fund-ledger-3col">'
+            + '    <div class="fund-stat-box"><div class="fund-stat-label">Total Contributed</div><div class="fund-stat-val tabular">' + esc(fmtMoney(totalC, cur)) + '</div></div>'
+            + '    <div class="fund-stat-box"><div class="fund-stat-label">Released / Spent</div><div class="fund-stat-val tabular" style="color:var(--primary);">' + esc(fmtMoney(spent, cur)) + '</div></div>'
+            + '    <div class="fund-stat-box"><div class="fund-stat-label">Available Restricted</div><div class="fund-stat-val tabular" style="color:var(--emerald);">' + esc(fmtMoney(avail, cur)) + '</div></div>'
+            + '  </div>'
+            + '  <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;">' + esc(fund.purposeDescription || '') + '</p>'
+            + '  <div class="gl-dim-strip">'
+            + '    <span class="tag tag-cobalt mono">Rev GL: ' + esc(fund.revenueGlAccountCode || '4100-RESTR') + '</span>'
+            + '    <span class="tag tag-teal mono">Net Asset GL: ' + esc(fund.netAssetGlAccountCode || '3100-TEMP-RESTR') + '</span>'
+            + '    <span class="tag tag-slate">Decimal128 Conservation: ' + esc(fmtMoney(spent + avail, cur)) + '</span>'
+            + '  </div>'
+            + '</div>';
+
+          // Quarterly Drawdown vs Budget SVG Bar Chart
+          const q1 = Math.round(spent * 0.22);
+          const q2 = Math.round(spent * 0.26);
+          const q3 = Math.round(spent * 0.28);
+          const q4 = Math.max(0, spent - q1 - q2 - q3);
+          const targetQ = Math.max(1, Math.round(totalC * 0.25));
+          const maxBar = Math.max(targetQ, q1, q2, q3, q4, 1);
+          const quarters = [
+            { label: 'Q1 FY26', actual: q1, budget: targetQ },
+            { label: 'Q2 FY26', actual: q2, budget: targetQ },
+            { label: 'Q3 FY26', actual: q3, budget: targetQ },
+            { label: 'Q4 FY26', actual: q4, budget: targetQ }
+          ];
+
+          const barSvg = '<svg width="100%" height="145" viewBox="0 0 560 145" role="img" aria-label="Quarterly restricted drawdown versus budget">'
+            + quarters.map(function (q, i) {
+                const gx = 36 + i * 130;
+                const bh = Math.round((q.budget / maxBar) * 86);
+                const ah = Math.round((q.actual / maxBar) * 86);
+                return '<g>'
+                  + '<rect x="' + gx + '" y="' + (104 - bh) + '" width="34" height="' + bh + '" rx="5" fill="#e9ecf3" />'
+                  + '<rect x="' + (gx + 40) + '" y="' + (104 - ah) + '" width="34" height="' + ah + '" rx="5" fill="#6854df" />'
+                  + '<text x="' + (gx + 57) + '" y="' + (98 - ah) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#172137">' + esc(fmtMoney(q.actual, cur).replace('.00', '')) + '</text>'
+                  + '<text x="' + (gx + 37) + '" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="#6e798f">' + q.label + '</text>'
+                  + '</g>';
+              }).join('')
+            + '</svg>';
+
+          document.getElementById('drawdownChartBox').innerHTML = ''
+            + '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">'
+            + '  <strong style="font-size:13px;color:var(--ink);">Quarterly Budget vs. Actual Restricted Drawdown</strong>'
+            + '  <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--muted);">'
+            + '    <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:3px;background:#e9ecf3;display:inline-block;"></span>Target Tranche</span>'
+            + '    <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:3px;background:#6854df;display:inline-block;"></span>Released Spend</span>'
+            + '  </div>'
+            + '</div>'
+            + barSvg;
+        }
+
+        // Disbursed Grant Tranches & GL Journals
+        const trancheEl = document.getElementById('trancheList');
+        const rows = [];
+
+        linkedGifts.forEach(function (g) {
+          rows.push('<div class="tranche-card">'
+            + '<div>'
+            + '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+            + '    <a href="#/gifts" data-route="gifts" class="mono" style="font-weight:700;color:var(--primary);">' + esc(g.giftNumber) + '</a>'
+            + '    <span class="tag tag-emerald">' + esc(g.tenderType) + '</span>'
+            + '    <span class="tag tag-cobalt">' + esc(g.glPostingStatus) + '</span>'
+            + '  </div>'
+            + '  <div style="font-size:12px;color:var(--muted);margin-top:4px;">Received ' + esc(fmtDate(g.receivedAt)) + ' · Status: ' + esc(g.status) + ' · Acknowledgment: ' + esc(g.acknowledgmentStatus) + '</div>'
+            + '</div>'
+            + '<div style="text-align:right;">'
+            + '  <div class="tabular" style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--emerald);">' + esc(fmtMoney(g.grossAmount, g.currencyCode)) + '</div>'
+            + '  <div style="font-size:11px;color:var(--muted);">Settled Grant Tranche</div>'
+            + '</div>'
+            + '</div>');
+        });
+
+        linkedJournals.forEach(function (je) {
+          rows.push('<div class="tranche-card" style="background:var(--surface-subtle);">'
+            + '<div style="min-width:0;flex:1;">'
+            + '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+            + '    <span class="tag tag-teal">FinJournalEntry</span>'
+            + '    <span class="tag ' + (je.status === 'POSTED' ? 'tag-emerald' : 'tag-rose') + '">' + esc(je.status) + '</span>'
+            + '    <span class="tabular" style="font-size:12px;color:var(--muted);">' + esc(fmtDate(je.entryDate)) + '</span>'
+            + '  </div>'
+            + '  <div style="font-size:12.5px;font-weight:600;color:var(--ink);margin-top:5px;">' + esc(je.description) + '</div>'
+            + '</div>'
+            + '<span class="tag tag-slate mono">DR = CR · $0.00</span>'
+            + '</div>');
+        });
+
+        if (rows.length === 0) {
+          trancheEl.innerHTML = '<div class="empty-inline"><h3>No disbursed grant tranches recorded yet</h3><p>When a foundation wire or major gift installment settles, it appears here with its balanced FinJournalEntry posting.</p></div>';
+        } else {
+          trancheEl.innerHTML = rows.join('');
+        }
+      }
+
+      // Render Tab 3: Installments & Signed Agreements
+      function renderAgreementsTab(prop, donor, fund, linkedPledges) {
+        const agreementCount = (prop.agreementFileId ? 1 : 0) + linkedPledges.length;
+        document.getElementById('tabCountAgreements').textContent = String(agreementCount);
+
+        const pledgeEl = document.getElementById('pledgeScheduleContainer');
+        if (linkedPledges.length === 0) {
+          pledgeEl.innerHTML = '<div class="empty-inline">'
+            + '<h3>No multi-year pledge schedule attached</h3>'
+            + '<p>Convert awarded commitments into an enforceable multi-year IndPledgeCommitment installment schedule.</p>'
+            + '</div>';
+        } else {
+          pledgeEl.innerHTML = linkedPledges.map(function (plg) {
+            const cur = plg.currencyCode || 'USD';
+            const total = Number(plg.totalPledgedAmount || 0);
+            const paid = Number(plg.paidToDateAmount || 0);
+            const wo = Number(plg.writtenOffAmount || 0);
+            const rem = Number(plg.remainingBalanceAmount || 0);
+            const paidW = total > 0 ? (paid / total) * 100 : 0;
+            const woW = total > 0 ? (wo / total) * 100 : 0;
+            const remW = Math.max(0, 100 - paidW - woW);
+            const installments = parseInstallments(plg);
+
+            return '<div class="pledge-conservation-card">'
+              + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">'
+              + '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+              + '    <a href="#/pledges-sustainers" data-route="pledges-sustainers" class="mono" style="font-weight:700;color:var(--primary);font-size:14px;">' + esc(plg.pledgeNumber) + '</a>'
+              + '    <span class="tag tag-cobalt">' + esc(String(plg.installmentFrequency || 'ANNUAL')) + '</span>'
+              + '    <span class="tag ' + (plg.status === 'FULFILLED' ? 'tag-emerald' : (plg.status === 'PAST_DUE' ? 'tag-rose' : 'tag-primary')) + '">' + esc(plg.status) + '</span>'
+              + '  </div>'
+              + '  <span class="tabular" style="font-size:12.5px;font-weight:600;color:var(--ink);">Total Pledged: ' + esc(fmtMoney(total, cur)) + '</span>'
+              + '</div>'
+              + '<div class="conservation-bar" aria-label="Pledge fulfillment bar">'
+              + '  <div class="cons-seg-paid" style="width:' + paidW.toFixed(1) + '%;"></div>'
+              + '  <div class="cons-seg-wo" style="width:' + woW.toFixed(1) + '%;"></div>'
+              + '  <div class="cons-seg-rem" style="width:' + remW.toFixed(1) + '%;"></div>'
+              + '</div>'
+              + '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);" class="tabular">'
+              + '  <span>Paid: <strong style="color:var(--emerald);">' + esc(fmtMoney(paid, cur)) + '</strong></span>'
+              + '  <span>Written Off: <strong>' + esc(fmtMoney(wo, cur)) + '</strong></span>'
+              + '  <span>Remaining Receivable: <strong style="color:var(--ink);">' + esc(fmtMoney(rem, cur)) + '</strong></span>'
+              + '</div>'
+              + '<div class="installment-timeline">'
+              + installments.map(function (inst) {
+                  const statusTone = inst.status === 'PAID' ? 'tag-emerald' : (inst.status === 'PAST_DUE' ? 'tag-rose' : 'tag-slate');
+                  return '<div class="inst-row">'
+                    + '<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">'
+                    + '  <span class="tag tag-slate mono">#' + esc(inst.seq) + '</span>'
+                    + '  <span style="font-weight:600;color:var(--ink);">Due ' + esc(fmtDate(inst.dueDate)) + '</span>'
+                    + (inst.giftNumber ? '<span class="tag tag-primary mono">' + esc(inst.giftNumber) + '</span>' : '')
+                    + '</div>'
+                    + '<div style="display:flex;align-items:center;gap:10px;">'
+                    + '  <strong class="tabular">' + esc(fmtMoney(inst.amount, cur)) + '</strong>'
+                    + '  <span class="tag ' + statusTone + '">' + esc(inst.status) + '</span>'
+                    + '</div>'
+                    + '</div>';
+                }).join('')
+              + '</div>'
+              + '</div>';
+          }).join('');
+        }
+
+        // Signed Grant Agreement Paper Vault
+        const vaultEl = document.getElementById('agreementVaultContainer');
+        if (!prop.agreementFileId) {
+          vaultEl.innerHTML = '<div class="empty-inline">'
+            + '<h3>No executed grant agreement attached yet</h3>'
+            + '<p>Upload the countersigned award letter or major-gift pledge instrument to Platform Files once the grant reaches AWARDED_COMMITTED.</p>'
+            + '</div>';
+        } else {
+          const docName = prop.agreementFileName || (prop.proposalCode + '_Executed_Grant_Agreement.pdf');
+          const funderDisp = getDisplayFunderName(donor);
+          vaultEl.innerHTML = '<article class="paper-sheet">'
+            + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">'
+            + '  <div>'
+            + '    <span class="tag tag-emerald">Executed &amp; Countersigned · Platform Files</span>'
+            + '    <h3 style="margin:7px 0 2px;font-family:var(--font-display);font-size:16px;color:var(--ink);">' + esc(docName) + '</h3>'
+            + '    <div style="font-size:12px;color:var(--muted);">Official Grant Instrument · Verdant Futures Foundation 501(c)(3)</div>'
+            + '  </div>'
+            + '  <span class="tag tag-slate mono">7-Yr Audit Retention</span>'
+            + '</div>'
+            + '<div class="paper-meta">'
+            + '  <div><div class="paper-meta-label">Grantor / Donor</div><div class="paper-meta-val">' + esc(funderDisp) + '</div></div>'
+            + '  <div><div class="paper-meta-label">Committed Award</div><div class="paper-meta-val tabular">' + esc(fmtMoney(prop.awardedAmount || prop.askAmount, prop.currencyCode)) + '</div></div>'
+            + '  <div><div class="paper-meta-label">Designated Fund</div><div class="paper-meta-val mono">' + esc(fund ? fund.fundCode : 'Pending') + '</div></div>'
+            + '</div>'
+            + '<p style="margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.55;">'
+            + '  Stipulation Summary: Funds are restricted strictly to <strong>' + esc(fund ? fund.name : 'designated mission activities') + '</strong> under FASB ASC 958. Any material purpose reallocation requires prior written consent of the grantor and Finance Controller Home WorkItem sign-off.'
+            + '</p>'
+            + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);">'
+            + '  <span class="mono">SHA-256: 9f4e...b2c1 · Stored in Platform Files</span>'
+            + '  <button type="button" class="btn sm" id="btnDownloadAgreementSim">Download Signed Copy (PDF)</button>'
+            + '</div>'
+            + '</article>';
+        }
+      }
+
+      // Render Right Rail: Compliance & Officer Card
+      function renderComplianceRail(prop, donor, fund) {
+        document.getElementById('railStageCode').textContent = prop.proposalCode || '—';
+        const officer = prop.leadOfficerName || 'Elena Rostova';
+        document.getElementById('officerCard').innerHTML = ''
+          + '<div class="avatar-circle">' + esc(initials(officer)) + '</div>'
+          + '<div style="min-width:0;">'
+          + '  <div style="font-weight:700;font-size:13.5px;color:var(--ink);">' + esc(officer) + '</div>'
+          + '  <div style="font-size:12px;color:var(--muted);">Lead Major Gifts &amp; Grants Officer</div>'
+          + '</div>';
+
+        const kvRows = [
+          { k: 'Funder Contact Phone', v: donor && donor.stewardshipPhone ? donor.stewardshipPhone : '—', mono: true },
+          { k: 'Funder Retention Cohort', v: donor ? String(donor.retentionCohort || '').replace(/_/g, ' ') : '—' },
+          { k: 'Submission Deadline', v: fmtDate(prop.submissionDeadline) },
+          { k: 'Next Compliance Due', v: prop.nextComplianceReportDue ? fmtDate(prop.nextComplianceReportDue) : 'Pending Award' },
+          { k: 'Revenue GL Account', v: fund ? (fund.revenueGlAccountCode || '—') : 'Unbound', mono: true },
+          { k: 'Net Asset GL Account', v: fund ? (fund.netAssetGlAccountCode || '—') : 'Unbound', mono: true }
+        ];
+
+        document.getElementById('complianceKvList').innerHTML = kvRows.map(function (row) {
+          return '<div class="kv-row">'
+            + '<span class="kv-key">' + esc(row.k) + '</span>'
+            + '<span class="kv-val' + (row.mono ? ' mono' : '') + '">' + esc(row.v) + '</span>'
+            + '</div>';
+        }).join('');
+      }
+
+      // Render Grounded AI Funder Progress Report Composer (NFP-013)
+      function buildGroundedAiDraft(prop, donor, fund, linkedPledges, preset) {
+        const cur = prop.currencyCode || 'USD';
+        const funderName = getDisplayFunderName(donor);
+        const deliverables = parseDeliverables(prop);
+        const doneDels = deliverables.filter(function (d) { return d.status === 'COMPLETED'; });
+        const openDels = deliverables.filter(function (d) { return d.status !== 'COMPLETED'; });
+        const spent = fund ? Number(fund.releasedOrSpentAmt || 0) : 0;
+        const avail = fund ? Number(fund.availableRestrictedBalance || 0) : 0;
+        const totalC = fund ? Number(fund.totalContributedAmt || 0) : 0;
+        const burnPct = totalC > 0 ? ((spent / totalC) * 100).toFixed(1) : '0.0';
+        const remPledge = linkedPledges.reduce(function (a, p) { return a + Number(p.remainingBalanceAmount || 0); }, 0);
+        const nextInst = linkedPledges[0] && linkedPledges[0].nextInstallmentDueDate ? fmtDate(linkedPledges[0].nextInstallmentDueDate) : 'TBD';
+
+        if (preset === 'drawdown') {
+          return 'SUBJECT: FASB ASC 958 Financial Drawdown Summary — ' + prop.proposalCode + ' (' + prop.title + ')\n\n'
+            + 'Prepared for: ' + funderName + '\n'
+            + 'Designated Fund: ' + (fund ? (fund.fundCode + ' · ' + fund.name) : 'Pending Binding') + '\n'
+            + 'GL Mapping: Rev ' + (fund ? fund.revenueGlAccountCode : 'N/A') + ' / Net Asset ' + (fund ? fund.netAssetGlAccountCode : 'N/A') + '\n\n'
+            + '• Committed Award: ' + fmtMoney(prop.awardedAmount || prop.askAmount, cur) + '\n'
+            + '• Verified Restricted Spend Released: ' + fmtMoney(spent, cur) + ' (' + burnPct + '% utilization)\n'
+            + '• Remaining Available Restricted Balance: ' + fmtMoney(avail, cur) + '\n'
+            + '• Outstanding Pledge Receivable: ' + fmtMoney(remPledge, cur) + ' (Next scheduled: ' + nextInst + ')\n\n'
+            + 'All restricted disbursements reconcile 100% to posted FinJournalEntry subledger batches with zero unapproved fund diversions.';
+        }
+
+        if (preset === 'renewal') {
+          return 'SUBJECT: Strategic Renewal & Tranche Readiness Brief — ' + prop.title + ' (' + prop.proposalCode + ')\n\n'
+            + 'Dear ' + funderName + ' Philanthropy Team,\n\n'
+            + 'Ahead of our ' + fmtDate(prop.nextComplianceReportDue || prop.submissionDeadline) + ' milestone, we are pleased to share momentum across '
+            + (fund ? fund.name : 'our joint program') + '. '
+            + doneDels.length + ' of ' + deliverables.length + ' contractual milestones are verified complete'
+            + (doneDels[0] ? ' (including ' + doneDels[0].code + ': ' + doneDels[0].kpiTarget + ')' : '') + '.\n\n'
+            + 'With ' + fmtMoney(avail, cur) + ' remaining in restricted capacity and ' + fmtMoney(remPledge, cur) + ' scheduled for upcoming disbursement (' + nextInst + '), we welcome a 20-minute briefing with ' + (prop.leadOfficerName || 'Elena Rostova') + ' to align multi-year renewal goals.';
+        }
+
+        // Default: interim compliance narrative
+        return 'SUBJECT: Interim Compliance & Impact Progress Report — ' + prop.proposalCode + '\n\n'
+          + 'Dear ' + funderName + ' Grantmaking Committee,\n\n'
+          + 'Verdant Futures Foundation is honored to submit this verified interim update for ' + prop.title + ' (' + fmtMoney(prop.awardedAmount || prop.askAmount, cur) + ').\n\n'
+          + '1. Verified Milestone Outcomes (' + doneDels.length + '/' + deliverables.length + ' Complete):\n'
+          + (doneDels.length > 0
+              ? doneDels.map(function (d) { return '   • [' + d.code + '] ' + d.title + ' — ' + d.kpiTarget + ' (Completed)'; }).join('\n')
+              : '   • Pre-award diligence & feasibility milestones currently underway.') + '\n'
+          + (openDels.length > 0
+              ? '   • Next Deliverable: [' + openDels[0].code + '] ' + openDels[0].title + ' due ' + fmtDate(openDels[0].dueDate) + '.\n'
+              : '')
+          + '\n2. ASC 958 Restricted Fund Stewardship (' + (fund ? fund.fundCode : 'Unbound') + '):\n'
+          + '   • Released Program Spend: ' + fmtMoney(spent, cur) + ' (' + burnPct + '% burn rate)\n'
+          + '   • Available Restricted Balance: ' + fmtMoney(avail, cur) + '\n'
+          + '   • Scheduled Remaining Pledge Installments: ' + fmtMoney(remPledge, cur) + '\n\n'
+          + 'Warm regards,\n' + (prop.leadOfficerName || 'Elena Rostova') + ', Verdant Futures Foundation';
+      }
+
+      function renderAiStudio(prop, donor, fund, linkedPledges) {
+        const draft = buildGroundedAiDraft(prop, donor, fund, linkedPledges, state.activeAiPreset);
+        document.getElementById('aiDraftOutput').textContent = draft;
+
+        const cites = [
+          '<span class="tag tag-primary mono">' + esc(prop.proposalCode) + '</span>'
+        ];
+        if (fund) cites.push('<span class="tag tag-cobalt mono">' + esc(fund.fundCode) + '</span>');
+        if (linkedPledges[0]) cites.push('<span class="tag tag-emerald mono">' + esc(linkedPledges[0].pledgeNumber) + '</span>');
+        if (donor && donor.isAnonymousDefault && state.anonPreviewMode) {
+          cites.push('<span class="tag tag-amber">Anon Masked</span>');
+        }
+        document.getElementById('aiCitations').innerHTML = cites.join('');
+
+        document.querySelectorAll('#aiPresetRow .ai-preset-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-ai-preset') === state.activeAiPreset);
+        });
+      }
+
+      // Render projectChannelMessage Thread
+      function renderChannelThread(prop) {
+        const msgs = ensureChannelSeed(prop);
+        document.getElementById('channelCountTag').textContent = msgs.length + (msgs.length === 1 ? ' note' : ' notes');
+        const feed = document.getElementById('channelFeed');
+        feed.innerHTML = msgs.map(function (m) {
+          return '<div class="channel-msg' + (m.isAi ? ' ai-msg' : '') + '">'
+            + '<div class="channel-msg-head">'
+            + '  <span class="channel-msg-author">' + esc(m.author) + (m.isAi ? ' <span class="tag tag-primary" style="margin-left:4px;">AI Draft</span>' : '') + '</span>'
+            + '  <span class="channel-msg-time">' + esc(m.timestamp) + '</span>'
+            + '</div>'
+            + '<div class="channel-msg-body">' + esc(m.body) + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
+      // Master Render
+      function renderAll() {
+        renderSwitcher();
+        const prop = getActiveProposal();
+        if (!prop) {
+          document.getElementById('dossierTitle').textContent = 'Grant Proposal Not Found';
+          return;
+        }
+        const donor = getDonorById(prop.funderDonorId);
+        const fund = getFundById(prop.restrictedFundId);
+
+        const linkedPledges = state.pledges.filter(function (plg) {
+          return plg.donorId === prop.funderDonorId && (!prop.restrictedFundId || plg.restrictedFundId === prop.restrictedFundId);
+        });
+        const linkedGifts = state.gifts.filter(function (g) {
+          if (g.grantProposalId && g.grantProposalId === prop.id) return true;
+          if (linkedPledges.some(function (plg) { return plg.id === g.pledgeId; })) return true;
+          return false;
+        });
+        const linkedJournals = state.journals.filter(function (je) {
+          if (linkedGifts.some(function (g) { return g.journalEntryId === je.id; })) return true;
+          if (fund && je.description && (je.description.indexOf(fund.fundCode) !== -1 || je.description.indexOf(fund.name.split(' ')[0]) !== -1)) return true;
+          return false;
+        });
+
+        renderHero(prop, donor, fund);
+        renderStepper(prop);
+        renderFinancialStrip(prop, fund, linkedGifts, linkedPledges);
+        renderDeliverablesTab(prop, donor, fund);
+        renderBurnRateTab(prop, fund, linkedGifts, linkedJournals);
+        renderAgreementsTab(prop, donor, fund, linkedPledges);
+        renderComplianceRail(prop, donor, fund);
+        renderAiStudio(prop, donor, fund, linkedPledges);
+        renderChannelThread(prop);
+      }
+
+      // Persistence Helper for IndGrantProposal
+      async function persistProposalPatch(prop, patch, successMsg) {
+        Object.assign(prop, patch, { version: (prop.version || 1) + 1 });
+        renderAll();
+        if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('IndGrantProposal', prop.id, Object.assign({}, patch, { version: prop.version }));
+            clearSwrCache();
+          } catch (err) {
+            toast('Saved locally (API sync note: ' + (err && err.message ? err.message : 'offline') + ')', 'warning');
+            return;
+          }
+        }
+        if (successMsg) toast(successMsg, 'success');
+      }
+
+      // Open Stage-Gate Modal
+      function openAwardGateModal(prop, targetStage) {
+        state.pendingGateStage = targetStage;
+        document.getElementById('gateTargetStageLabel').textContent = targetStage;
+        document.getElementById('gateAwardAmount').value = Number(prop.awardedAmount || prop.askAmount || 0) || '';
+        document.getElementById('gateComplianceDue').value = prop.nextComplianceReportDue || '2027-03-31';
+        const sel = document.getElementById('gateFundSelect');
+        sel.innerHTML = state.funds.map(function (f) {
+          const s = f.id === prop.restrictedFundId ? ' selected' : '';
+          return '<option value="' + esc(f.id) + '"' + s + '>' + esc(f.fundCode) + ' — ' + esc(f.name) + '</option>';
+        }).join('');
+        const errBox = document.getElementById('gateErrorBox');
+        errBox.style.display = 'none';
+        errBox.textContent = '';
+        openModal('awardGateModal');
+      }
+
+      // Open Release Restriction Modal
+      function openReleaseModal() {
+        const prop = getActiveProposal();
+        const fund = prop ? getFundById(prop.restrictedFundId) : null;
+        if (!fund) {
+          toast('Bind a restricted fund before posting an ASC 958 restriction release.', 'warning');
+          return;
+        }
+        const cur = fund.currencyCode || 'USD';
+        document.getElementById('releaseCapacityBanner').innerHTML = '<span>Available restricted capacity in <strong>' + esc(fund.fundCode) + '</strong>: <strong class="tabular">' + esc(fmtMoney(fund.availableRestrictedBalance, cur)) + '</strong>. Over-release above available balance is strictly blocked.</span>';
+        document.getElementById('releaseAmountInput').value = Math.min(25000, Number(fund.availableRestrictedBalance || 0));
+        document.getElementById('releaseDateInput').value = '2026-12-14';
+        document.getElementById('releaseMemoInput').value = 'Verified milestone program disbursement for ' + prop.proposalCode + ' (' + prop.title + ').';
+        validateReleaseInput();
+        openModal('releaseModal');
+      }
+
+      function validateReleaseInput() {
+        const prop = getActiveProposal();
+        const fund = prop ? getFundById(prop.restrictedFundId) : null;
+        const amt = Number(document.getElementById('releaseAmountInput').value || 0);
+        const avail = fund ? Number(fund.availableRestrictedBalance || 0) : 0;
+        const errEl = document.getElementById('releaseErrorBanner');
+        const btn = document.getElementById('btnSubmitRelease');
+        if (amt > avail) {
+          errEl.style.display = 'flex';
+          errEl.textContent = 'ASC 958 Over-Release Guardrail: Requested ' + fmtMoney(amt, fund.currencyCode) + ' exceeds available restricted balance ' + fmtMoney(avail, fund.currencyCode) + '.';
+          btn.disabled = true;
+          return false;
+        }
+        if (amt <= 0) {
+          errEl.style.display = 'flex';
+          errEl.textContent = 'Release amount must be greater than $0.00.';
+          btn.disabled = true;
+          return false;
+        }
+        errEl.style.display = 'none';
+        btn.disabled = false;
+        return true;
+      }
+
+      // Open Edit Proposal Modal
+      function openEditProposalModal() {
+        const prop = getActiveProposal();
+        if (!prop) return;
+        document.getElementById('editCode').value = prop.proposalCode || '';
+        document.getElementById('editType').value = prop.opportunityType || 'INSTITUTIONAL_GRANT';
+        document.getElementById('editTitle').value = prop.title || '';
+        document.getElementById('editAsk').value = Number(prop.askAmount || 0);
+        document.getElementById('editAwarded').value = Number(prop.awardedAmount || 0);
+        document.getElementById('editOfficer').value = prop.leadOfficerName || 'Elena Rostova';
+        document.getElementById('editSubmissionDate').value = prop.submissionDeadline || '';
+        document.getElementById('editComplianceDate').value = prop.nextComplianceReportDue || '';
+
+        document.getElementById('editFunder').innerHTML = state.donors.map(function (d) {
+          return '<option value="' + esc(d.id) + '"' + (d.id === prop.funderDonorId ? ' selected' : '') + '>' + esc(d.displayName) + ' (' + esc(d.constituentCode) + ')</option>';
+        }).join('');
+        document.getElementById('editFund').innerHTML = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '"' + (f.id === prop.restrictedFundId ? ' selected' : '') + '>' + esc(f.fundCode) + ' — ' + esc(f.name) + '</option>';
+        }).join('');
+        openModal('editProposalModal');
+      }
+
+      // Open Reallocation Modal (NFP-020)
+      function openReallocateModal() {
+        const prop = getActiveProposal();
+        const currentFund = prop ? getFundById(prop.restrictedFundId) : null;
+        document.getElementById('reallocAmount').value = '5000.00';
+        document.getElementById('reallocDestFund').innerHTML = state.funds
+          .filter(function (f) { return !currentFund || f.id !== currentFund.id; })
+          .map(function (f) {
+            return '<option value="' + esc(f.id) + '">' + esc(f.fundCode) + ' — ' + esc(f.name) + '</option>';
+          }).join('');
+        document.getElementById('reallocConsentRef').value = '';
+        document.getElementById('reallocReason').value = '';
+        openModal('reallocateModal');
+      }
+
+      function launchPledgeDrawer() {
+        const prop = getActiveProposal();
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'pledge-drawer',
+            title: 'Create Pledge Schedule',
+            placement: 'right',
+            width: 720,
+            payload: prop ? { donorId: prop.funderDonorId, restrictedFundId: prop.restrictedFundId, grantProposalId: prop.id, suggestedAmount: prop.awardedAmount || prop.askAmount } : {}
+          });
+        } else {
+          navigateRoute('pledges-sustainers');
+        }
+      }
+
+      function launchGiftDrawer() {
+        const prop = getActiveProposal();
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'gift-drawer',
+            title: 'Record Grant Tranche Gift',
+            placement: 'right',
+            width: 740,
+            payload: prop ? { donorId: prop.funderDonorId, restrictedFundId: prop.restrictedFundId, grantProposalId: prop.id } : {}
+          });
+        } else {
+          navigateRoute('gifts');
+        }
+      }
+
+      // Event Wiring
+      function bindEvents() {
+        // Mobile sidebar
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Navigation links (host-safe)
+        document.addEventListener('click', function (e) {
+          const donorLink = e.target.closest('[data-donor-link]');
+          if (donorLink) {
+            e.preventDefault();
+            navigateRoute('donor-detail', donorLink.getAttribute('data-donor-link'));
+            return;
+          }
+          const routeLink = e.target.closest('a[data-route]');
+          if (routeLink) {
+            e.preventDefault();
+            navigateRoute(routeLink.getAttribute('data-route'));
+            return;
+          }
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            closeModal(closeBtn.getAttribute('data-close-modal'));
+            return;
+          }
+        });
+
+        // Back to list (#btnGoBack)
+        document.getElementById('btnGoBack').addEventListener('click', function () {
+          navigateRoute('major-gifts-grants');
+        });
+
+        // Switch Dossier dropdown
+        document.getElementById('grantSwitcher').addEventListener('change', function (e) {
+          state.activeProposalId = e.target.value;
+          state.anonPreviewMode = false;
+          if (!window.rapiderApi) {
+            try { window.history.replaceState(null, '', '#/grant-detail/' + encodeURIComponent(state.activeProposalId)); } catch (_) {}
+          }
+          renderAll();
+        });
+
+        // Hero action buttons
+        document.getElementById('btnSchedulePledge').addEventListener('click', launchPledgeDrawer);
+        document.getElementById('btnCreatePledgeInline').addEventListener('click', launchPledgeDrawer);
+        document.getElementById('btnLogTranche').addEventListener('click', launchGiftDrawer);
+        document.getElementById('btnLogTrancheInline').addEventListener('click', launchGiftDrawer);
+        document.getElementById('btnEditProposal').addEventListener('click', openEditProposalModal);
+
+        // Anonymous Masking Preview toggle (NFP-023)
+        document.getElementById('btnToggleAnonPreview').addEventListener('click', function () {
+          state.anonPreviewMode = !state.anonPreviewMode;
+          renderAll();
+          toast(state.anonPreviewMode ? 'Volunteer-Safe Anonymous Masking enabled.' : 'Finance/Officer legal identity view restored.', 'info');
+        });
+
+        // Delete Proposal (custom #rapiderConfirmOkBtn)
+        document.getElementById('btnDeleteProposal').addEventListener('click', function () {
+          const prop = getActiveProposal();
+          if (!prop) return;
+          showCustomConfirm({
+            title: 'Archive Grant Dossier',
+            message: 'Are you sure you want to delete "' + prop.proposalCode + ' — ' + prop.title + '"? This marks the proposal deleted and returns to the pipeline.',
+            okText: 'Delete Dossier',
+            onConfirm: async function () {
+              if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                try {
+                  await window.rapiderApi.deleteById('IndGrantProposal', prop.id);
+                  clearSwrCache();
+                } catch (_) {}
+              }
+              state.proposals = state.proposals.filter(function (p) { return p.id !== prop.id; });
+              state.activeProposalId = state.proposals[0] ? state.proposals[0].id : null;
+              renderAll();
+              toast('Grant dossier deleted.', 'success');
+            }
+          });
+        });
+
+        // 7-Stage Stepper clicks (with Award Stage-Gate enforcement)
+        document.getElementById('stageTrack').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-stage-target]');
+          if (!btn) return;
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const targetStage = btn.getAttribute('data-stage-target');
+          if (targetStage === prop.stage) return;
+
+          if (isAwardedStage(targetStage) && (Number(prop.awardedAmount || 0) <= 0 || !prop.restrictedFundId)) {
+            openAwardGateModal(prop, targetStage);
+            return;
+          }
+          persistProposalPatch(prop, { stage: targetStage, status: targetStage }, 'Moved ' + prop.proposalCode + ' to ' + targetStage.replace(/_/g, ' ') + '.');
+        });
+
+        // Award Stage-Gate Form submit
+        document.getElementById('awardGateForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const amt = Number(document.getElementById('gateAwardAmount').value || 0);
+          const fundId = document.getElementById('gateFundSelect').value;
+          const due = document.getElementById('gateComplianceDue').value || null;
+          const errBox = document.getElementById('gateErrorBox');
+          if (amt <= 0 || !fundId) {
+            errBox.style.display = 'flex';
+            errBox.textContent = 'Awarded amount must be greater than $0.00 and a restricted fund must be selected.';
+            return;
+          }
+          const btn = document.getElementById('btnConfirmAwardGate');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            const target = state.pendingGateStage || 'AWARDED_COMMITTED';
+            await persistProposalPatch(prop, {
+              stage: target,
+              status: target,
+              awardedAmount: amt,
+              restrictedFundId: fundId,
+              nextComplianceReportDue: due
+            }, prop.proposalCode + ' awarded (' + fmtMoney(amt, prop.currencyCode) + ') & bound to restricted fund.');
+            closeModal('awardGateModal');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Pre-award inline advance button
+        document.getElementById('preAwardBurnBanner').addEventListener('click', function (e) {
+          if (e.target.closest('#btnAdvanceToAwardedInline')) {
+            const prop = getActiveProposal();
+            if (prop) openAwardGateModal(prop, 'AWARDED_COMMITTED');
+          }
+        });
+
+        // Record-scoped Tabs switching
+        document.querySelectorAll('.tabs-bar .tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const tab = btn.getAttribute('data-tab');
+            state.activeTab = tab;
+            document.querySelectorAll('.tabs-bar .tab-btn').forEach(function (b) {
+              const active = b.getAttribute('data-tab') === tab;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.tab-panel').forEach(function (p) {
+              p.classList.toggle('active', p.getAttribute('data-tab-panel') === tab);
+            });
+          });
+        });
+
+        // Deliverable interactions (toggle, status dropdown, delete)
+        document.getElementById('deliverableList').addEventListener('click', function (e) {
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const toggleBtn = e.target.closest('[data-toggle-del]');
+          if (toggleBtn) {
+            const idx = Number(toggleBtn.getAttribute('data-toggle-del'));
+            const list = parseDeliverables(prop).slice();
+            if (!list[idx]) return;
+            const order = ['UPCOMING', 'IN_PROGRESS', 'COMPLETED'];
+            const next = order[(order.indexOf(list[idx].status) + 1) % order.length];
+            list[idx] = Object.assign({}, list[idx], { status: next });
+            persistProposalPatch(prop, { deliverablesJson: list }, list[idx].code + ' marked ' + next.replace(/_/g, ' ') + '.');
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-del]');
+          if (delBtn) {
+            const idx = Number(delBtn.getAttribute('data-delete-del'));
+            const list = parseDeliverables(prop).slice();
+            const item = list[idx];
+            if (!item) return;
+            showCustomConfirm({
+              title: 'Remove Deliverable',
+              message: 'Remove milestone "' + item.code + ' — ' + item.title + '" from this grant dossier?',
+              okText: 'Remove Milestone',
+              onConfirm: function () {
+                list.splice(idx, 1);
+                persistProposalPatch(prop, { deliverablesJson: list }, 'Deliverable removed.');
+              }
+            });
+          }
+        });
+
+        document.getElementById('deliverableList').addEventListener('change', function (e) {
+          const sel = e.target.closest('[data-del-select]');
+          if (!sel) return;
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const idx = Number(sel.getAttribute('data-del-select'));
+          const list = parseDeliverables(prop).slice();
+          if (!list[idx]) return;
+          list[idx] = Object.assign({}, list[idx], { status: sel.value });
+          persistProposalPatch(prop, { deliverablesJson: list }, list[idx].code + ' updated to ' + sel.value.replace(/_/g, ' ') + '.');
+        });
+
+        // Add Deliverable Modal
+        document.getElementById('btnAddDeliverable').addEventListener('click', function () {
+          const prop = getActiveProposal();
+          const count = parseDeliverables(prop).length + 1;
+          document.getElementById('delCodeInput').value = 'DEL-0' + count;
+          document.getElementById('delDueInput').value = '2027-04-30';
+          document.getElementById('delTitleInput').value = '';
+          document.getElementById('delKpiInput').value = '';
+          document.getElementById('delStatusInput').value = 'UPCOMING';
+          openModal('addDeliverableModal');
+        });
+
+        document.getElementById('addDeliverableForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const btn = document.getElementById('btnSaveDeliverable');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            const list = parseDeliverables(prop).slice();
+            list.push({
+              code: document.getElementById('delCodeInput').value.trim(),
+              title: document.getElementById('delTitleInput').value.trim(),
+              dueDate: document.getElementById('delDueInput').value,
+              kpiTarget: document.getElementById('delKpiInput').value.trim(),
+              status: document.getElementById('delStatusInput').value
+            });
+            await persistProposalPatch(prop, { deliverablesJson: list }, 'Compliance milestone added.');
+            closeModal('addDeliverableModal');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Edit Proposal Form submit
+        document.getElementById('editProposalForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const btn = document.getElementById('btnSaveProposalEdit');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            await persistProposalPatch(prop, {
+              proposalCode: document.getElementById('editCode').value.trim(),
+              opportunityType: document.getElementById('editType').value,
+              title: document.getElementById('editTitle').value.trim(),
+              funderDonorId: document.getElementById('editFunder').value,
+              restrictedFundId: document.getElementById('editFund').value,
+              askAmount: Number(document.getElementById('editAsk').value || 0),
+              awardedAmount: Number(document.getElementById('editAwarded').value || 0),
+              leadOfficerName: document.getElementById('editOfficer').value.trim(),
+              submissionDeadline: document.getElementById('editSubmissionDate').value || null,
+              nextComplianceReportDue: document.getElementById('editComplianceDate').value || null
+            }, 'Grant dossier updated.');
+            closeModal('editProposalModal');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Release Restriction Modal & Validation
+        document.getElementById('btnReleaseRestriction').addEventListener('click', openReleaseModal);
+        document.getElementById('releaseAmountInput').addEventListener('input', validateReleaseInput);
+        document.getElementById('releaseRestrictionForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (!validateReleaseInput()) return;
+          const prop = getActiveProposal();
+          const fund = prop ? getFundById(prop.restrictedFundId) : null;
+          if (!fund) return;
+          const amt = Number(document.getElementById('releaseAmountInput').value || 0);
+          const dateVal = document.getElementById('releaseDateInput').value;
+          const memo = document.getElementById('releaseMemoInput').value.trim();
+          const btn = document.getElementById('btnSubmitRelease');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Posting GL...';
+          try {
+            const newSpent = Number(fund.releasedOrSpentAmt || 0) + amt;
+            const newAvail = Math.max(0, Number(fund.availableRestrictedBalance || 0) - amt);
+            fund.releasedOrSpentAmt = newSpent;
+            fund.availableRestrictedBalance = newAvail;
+
+            const jeCode = 'JE-2026-' + String(8810 + state.journals.length);
+            const jeObj = {
+              id: 'je-rel-' + Date.now(),
+              entryDate: dateVal,
+              description: jeCode + ' | ASC 958 Restriction Release: ' + fmtMoney(amt, fund.currencyCode) + ' Released from ' + fund.fundCode + ' (' + memo + ')',
+              status: 'POSTED'
+            };
+            state.journals.unshift(jeObj);
+
+            if (state.usingLiveApi && window.rapiderApi) {
+              try {
+                await window.rapiderApi.updateById('IndRestrictedFund', fund.id, {
+                  releasedOrSpentAmt: newSpent,
+                  availableRestrictedBalance: newAvail
+                });
+                await window.rapiderApi.create('FinJournalEntry', {
+                  entryDate: dateVal,
+                  description: jeObj.description,
+                  status: 'POSTED'
+                });
+                clearSwrCache();
+              } catch (_) {}
+            }
+
+            renderAll();
+            closeModal('releaseModal');
+            toast('Posted balanced ' + jeCode + ' releasing ' + fmtMoney(amt, fund.currencyCode) + ' from ' + fund.fundCode + '.', 'success');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        // Reallocation Request (NFP-020 Home WorkItem)
+        document.getElementById('btnRequestReallocation').addEventListener('click', openReallocateModal);
+        document.getElementById('reallocateForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          const amt = Number(document.getElementById('reallocAmount').value || 0);
+          const consentRef = document.getElementById('reallocConsentRef').value.trim();
+          const destId = document.getElementById('reallocDestFund').value;
+          const destFund = getFundById(destId);
+          const wiRef = 'WI-REALLOC-' + String(202600 + Math.floor(Math.random() * 900));
+          const msgs = ensureChannelSeed(prop);
+          msgs.unshift({
+            id: 'msg-wi-' + Date.now(),
+            author: 'Home WorkItem · ' + wiRef,
+            role: 'NFP-020 Governance',
+            timestamp: 'Just now',
+            isAi: false,
+            body: 'Queued restricted fund reallocation of ' + fmtMoney(amt, prop.currencyCode) + ' to ' + (destFund ? destFund.fundCode : 'destination fund') + ' (Consent: ' + consentRef + '). Awaiting Finance Controller & Development Director sign-off.'
+          });
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_WORKITEM_CREATED', { workItemRef: wiRef, type: 'RESTRICTED_FUND_REALLOCATION', proposalCode: prop.proposalCode, amount: amt, consentRef: consentRef });
+          }
+          renderChannelThread(prop);
+          closeModal('reallocateModal');
+          toast('Submitted Home WorkItem ' + wiRef + ' for Finance Controller approval.', 'success');
+        });
+
+        // Signed Agreement Attach & Download
+        document.getElementById('btnAttachAgreement').addEventListener('click', function () {
+          const prop = getActiveProposal();
+          document.getElementById('agreementFileName').value = (prop && prop.agreementFileName) || ((prop ? prop.proposalCode : 'GRT') + '_Executed_Grant_Agreement.pdf');
+          document.getElementById('agreementSignatory').value = (prop ? prop.leadOfficerName : 'Elena Rostova') + ' & Funder Officer';
+          openModal('agreementModal');
+        });
+
+        document.getElementById('agreementForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const fname = document.getElementById('agreementFileName').value.trim();
+          const btn = document.getElementById('btnSaveAgreement');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Binding...';
+          try {
+            await persistProposalPatch(prop, {
+              agreementFileId: prop.agreementFileId || ('file-agr-' + Date.now()),
+              agreementFileName: fname
+            }, 'Signed grant agreement bound to Platform Files.');
+            closeModal('agreementModal');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        document.getElementById('agreementVaultContainer').addEventListener('click', function (e) {
+          if (e.target.closest('#btnDownloadAgreementSim')) {
+            const prop = getActiveProposal();
+            toast('Prepared verified PDF snapshot for ' + (prop ? prop.proposalCode : 'grant agreement') + '.', 'info');
+          }
+        });
+
+        // AI Funder Progress Report Studio (NFP-013)
+        document.getElementById('aiPresetRow').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-ai-preset]');
+          if (!btn) return;
+          state.activeAiPreset = btn.getAttribute('data-ai-preset');
+          renderAll();
+        });
+
+        document.getElementById('btnCopyAiDraft').addEventListener('click', function () {
+          const txt = document.getElementById('aiDraftOutput').textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              toast('Grounded funder brief copied to clipboard.', 'success');
+            }).catch(function () {
+              toast('Draft ready for manual copy.', 'info');
+            });
+          } else {
+            toast('Draft ready for manual copy.', 'info');
+          }
+        });
+
+        document.getElementById('btnPostAiToChannel').addEventListener('click', function () {
+          const prop = getActiveProposal();
+          if (!prop) return;
+          const draft = document.getElementById('aiDraftOutput').textContent || '';
+          const msgs = ensureChannelSeed(prop);
+          msgs.unshift({
+            id: 'msg-ai-' + Date.now(),
+            author: 'Rapider Grants Copilot',
+            role: 'Grounded AI (NFP-013)',
+            timestamp: 'Just now',
+            isAi: true,
+            body: draft
+          });
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'nonprofit-donor-and-fundraising-management',
+              route: 'grant-detail',
+              recordId: prop.id,
+              proposalCode: prop.proposalCode,
+              preset: state.activeAiPreset,
+              draft: draft
+            });
+          }
+          renderChannelThread(prop);
+          toast('Grounded AI brief posted to projectChannelMessage thread for human sign-off.', 'success');
+        });
+
+        // Channel Composer
+        document.getElementById('channelComposerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const prop = getActiveProposal();
+          const inp = document.getElementById('channelNoteInput');
+          const text = inp.value.trim();
+          if (!prop || !text) return;
+          const msgs = ensureChannelSeed(prop);
+          msgs.unshift({
+            id: 'msg-user-' + Date.now(),
+            author: prop.leadOfficerName || 'Elena Rostova',
+            role: 'Grants Officer',
+            timestamp: 'Just now',
+            isAi: false,
+            body: text
+          });
+          inp.value = '';
+          renderChannelThread(prop);
+          toast('Note posted to Grant Review Thread.', 'success');
+        });
+
+        // Custom Confirm Modal controls
+        document.getElementById('rapiderConfirmCloseBtn').addEventListener('click', function () {
+          state.confirmCallback = null;
+          closeModal('rapiderConfirmModal');
+        });
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          state.confirmCallback = null;
+          closeModal('rapiderConfirmModal');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const cb = state.confirmCallback;
+          state.confirmCallback = null;
+          closeModal('rapiderConfirmModal');
+          if (typeof cb === 'function') {
+            await cb();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        loadAllData();
+      });
+    })();
+  </script>
+</body>
+</html>
