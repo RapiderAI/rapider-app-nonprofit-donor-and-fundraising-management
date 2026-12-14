@@ -1,0 +1,4251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peer-to-Peer &amp; Appeals — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --gold: #b7791f;
+      --gold-soft: #fef9e7;
+      --gold-border: #f6d58e;
+      --silver: #475569;
+      --silver-soft: #f1f5f9;
+      --silver-border: #cbd5e1;
+      --bronze: #9a3412;
+      --bronze-soft: #fff7ed;
+      --bronze-border: #fed7aa;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    /* Main Content Container */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 26px 28px 44px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9f1239;
+      border-color: #9f1239;
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover:not(:disabled) {
+      background: #065f46;
+      border-color: #065f46;
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover:not(:disabled) {
+      background: #e6e0fb;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      padding: 5px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+
+    .btn.icon-only.danger-ghost {
+      color: var(--muted);
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    .btn.icon-only.danger-ghost:hover {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, flat calm hairlines) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+    .tag-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    .tag-silver { background: var(--silver-soft); color: var(--silver); border-color: var(--silver-border); }
+    .tag-bronze { background: var(--bronze-soft); color: var(--bronze); border-color: var(--bronze-border); }
+
+    /* Public Preview Mode Banner */
+    .privacy-active-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .privacy-active-banner.visible {
+      display: flex;
+    }
+
+    .privacy-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .privacy-banner-sub {
+      font-weight: 500;
+      font-size: 12.5px;
+      color: #92400e;
+    }
+
+    /* Section 1: Campaign Momentum Studio Banner + Privacy & Gift Aid Rail */
+    .studio-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.95fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .momentum-hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .momentum-hero::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.28) 0%, rgba(104, 84, 223, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0da;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .hero-figure-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-value {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hero-secondary-currency {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .hero-subline {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #c2cae0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-mini-kpi {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 104px;
+    }
+
+    .hero-mini-label {
+      font-size: 10.5px;
+      color: #aeb7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .hero-mini-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* Multi-Appeal Progress Thermometer inside Hero */
+    .hero-thermo-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 11px;
+      padding: 12px 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .thermo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #d6dcee;
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .thermo-track {
+      height: 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .thermo-seg {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .thermo-seg-water { background: #10b981; }
+    .thermo-seg-ye { background: #818cf8; }
+    .thermo-seg-lit { background: #f59e0b; }
+    .thermo-seg-other { background: #38bdf8; }
+
+    .hero-campaign-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .camp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e4e8f5;
+      transition: all 0.15s ease;
+    }
+
+    .camp-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .camp-pill.active {
+      background: var(--primary);
+      border-color: #8b7ae8;
+      color: #ffffff !important;
+    }
+
+    .camp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .camp-pill-count {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+    }
+
+    /* Right Panel: Privacy & Recognition Governance Card */
+    .privacy-studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ps-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ps-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .ps-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .privacy-switch-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .privacy-switch-box.masked-on {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .switch-label-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .switch-label-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Accessible Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #cbd5e1;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toggle-switch[aria-checked="true"] {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-switch[aria-checked="true"] .toggle-knob {
+      transform: translateX(20px);
+    }
+
+    .governance-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .gov-stat {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      background: var(--surface);
+    }
+
+    .gov-stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .gov-stat-val {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .gov-stat-val.emerald-text { color: var(--emerald); }
+    .gov-stat-val.primary-text { color: var(--primary); }
+
+    .gov-stat-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Section 2: Top-3 Champion Podium Showcase */
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .podium-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .podium-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .podium-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+    }
+
+    .podium-card.rank-1 {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #faf9ff 0%, #ffffff 36%);
+      padding-top: 22px;
+    }
+
+    .podium-card.rank-1::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--emerald-bright) 100%);
+    }
+
+    .podium-card.rank-2::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      background: #94a3b8;
+    }
+
+    .podium-card.rank-3::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      background: #d97706;
+    }
+
+    .podium-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rank-medal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .rank-medal.r1 { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-medal.r2 { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--silver-border); }
+    .rank-medal.r3 { background: var(--bronze-soft); color: var(--bronze); border: 1px solid var(--bronze-border); }
+
+    .podium-body {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .radial-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .podium-card.rank-1 .radial-wrap {
+      width: 88px;
+      height: 88px;
+    }
+
+    .radial-svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .radial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .radial-pct {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .podium-card.rank-1 .radial-pct {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .radial-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .podium-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .podium-team {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .podium-captain {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .podium-captain.clickable:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .podium-page-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .podium-amount-row {
+      margin-top: 7px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .podium-raised {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .podium-goal {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .podium-footer {
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .soft-credit-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Workspace Switcher & Filter Toolbar */
+    .workspace-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .workspace-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink);
+    }
+
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    .view-tab svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .toolbar-filters {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 36px;
+      flex: 1 1 240px;
+      min-width: 200px;
+      max-width: 340px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+    }
+
+    .status-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .status-pill-btn:hover {
+      color: var(--ink);
+      border-color: #c2cadb;
+    }
+
+    .status-pill-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Active Filter Tags Bar */
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #faf9ff;
+    }
+
+    #activeFilterTagsBar.has-filters {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 13px;
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .clear-all-btn:hover {
+      background: var(--primary-soft);
+      text-decoration: underline;
+    }
+
+    /* View 1: Leaderboard Cards Grid */
+    .cards-stage {
+      padding: 18px;
+    }
+
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .p2p-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .p2p-card:hover {
+      border-color: #c7cde0;
+    }
+
+    .p2p-card.is-anon-masked {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 30%);
+    }
+
+    .p2p-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p2p-rank-team {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .rank-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .p2p-title-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .p2p-title-btn:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .p2p-captain-line {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .captain-link {
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .captain-link:hover {
+      text-decoration: underline;
+    }
+
+    .anon-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .canonical-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Decimal128 Goal Progress Block */
+    .goal-meter-block {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .goal-numbers-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .goal-raised-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .goal-target-val {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .goal-pct-badge {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .goal-pct-badge.mid { color: var(--primary); }
+    .goal-pct-badge.low { color: var(--amber); }
+
+    .goal-bar-track {
+      height: 8px;
+      border-radius: 5px;
+      background: #e2e6f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .goal-bar-fill.exceeded {
+      background: var(--emerald-bright);
+    }
+
+    .goal-sub-stats {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .slug-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 11.5px;
+    }
+
+    .slug-text {
+      font-family: var(--font-mono);
+      color: #465168;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .p2p-card-actions {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .p2p-action-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* View 2: Campaign & Event Appeal Rollups */
+    .rollups-stage {
+      padding: 18px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rollups-stage.active {
+      display: flex;
+    }
+
+    .rollup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .appeal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .appeal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .appeal-name {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0 0;
+    }
+
+    .appeal-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .roi-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .roi-cell-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .roi-cell-val {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .events-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .event-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* View 3: Public Honor Roll Paper Preview (NFP-023) */
+    .honor-roll-stage {
+      padding: 20px;
+      display: none;
+      background: var(--surface-subtle);
+    }
+
+    .honor-roll-stage.active {
+      display: block;
+    }
+
+    .honor-paper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .honor-banner {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .honor-list {
+      padding: 18px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .honor-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) 140px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .honor-row.masked {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 auto 16px;
+      max-width: 460px;
+      font-size: 13px;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog.narrow {
+      max-width: 440px;
+    }
+
+    .modal-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 22px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      background: var(--surface-subtle);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .impact-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .impact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Right Slide-Over Drawer (Inspector & Copilot) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 75;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      height: 100%;
+      border-left: 1px solid var(--border);
+      box-shadow: -14px 0 40px rgba(23, 33, 55, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .copilot-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      background: #e5defc;
+    }
+
+    .copilot-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copilot-msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .copilot-msg.user {
+      background: var(--hero-bg);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .copilot-input-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .copilot-input-bar input {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 380px;
+      border-left: 4px solid var(--emerald-bright);
+    }
+
+    .toast.warning { border-left-color: var(--amber-bright); }
+    .toast.error { border-left-color: var(--rose-bright); }
+    .toast.info { border-left-color: var(--primary); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1160px) {
+      .studio-top {
+        grid-template-columns: 1fr;
+      }
+      .podium-stage {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .rollup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 244px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .leaderboard-grid,
+      .rollup-grid,
+      .events-strip {
+        grid-template-columns: 1fr;
+      }
+      .honor-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2,
+      .governance-mini-grid {
+        grid-template-columns: 1fr;
+      }
+      h1.page-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/peer-fundraisers" data-route="peer-fundraisers" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+                <span class="nav-badge tabular" id="navActiveP2PCount">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>P2P Attribution &amp; Privacy</span>
+            <span class="status-pill" id="dataSourcePill">SWR Live</span>
+          </div>
+          <div class="org-compliance-meta">
+            Hard Giver · Soft Captain Credit · Anon-Safe Honor Roll · Gift Aid 25%
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Page Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Giving &amp; Campaigns · Volunteer Champions &amp; Appeals</span>
+              <span class="fiscal-chip tabular" id="pageSummaryChip">Loading champion pages...</span>
+            </div>
+            <h1 class="page-title">Peer-to-Peer &amp; Appeals</h1>
+            <p class="subtitle">Orchestrate volunteer captain leaderboards linked to active campaigns and charity events, track Decimal128 goal momentum with hard-giver / soft-captain attribution, and verify anonymous-safe public recognition.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnOpenCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask P2P Copilot</span>
+            </button>
+            <button type="button" class="btn" id="btnHeaderLogGift">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+              <span>Log P2P Gift</span>
+            </button>
+            <button type="button" class="btn primary" id="btnLaunchPage" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Launch Captain Page</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Conditional Public/Volunteer Safe Preview Active Alert -->
+        <div class="privacy-active-banner" id="privacyBanner" role="status" aria-live="polite">
+          <div class="privacy-banner-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Public / Volunteer Safe Preview Active</span>
+            <span class="privacy-banner-sub" id="privacyBannerDetail">Constituents with Anonymous Default are masked as "Anonymous Donor" across podium, cards, and honor roll.</span>
+          </div>
+          <button type="button" class="btn sm" id="btnExitPublicPreview">Return to Internal Finance View</button>
+        </div>
+
+        <!-- Section 1: Campaign Momentum Hero Studio + Privacy & Recognition Control Card -->
+        <section class="studio-top" aria-label="Peer-to-peer momentum and privacy preview">
+          <article class="momentum-hero">
+            <div class="hero-header-row">
+              <div>
+                <div class="hero-eyebrow">
+                  <span class="hero-live-dot"></span>
+                  <span>FY2026 Peer-to-Peer Appeal Rollup · Decimal128</span>
+                </div>
+                <div class="hero-figure-row">
+                  <span class="hero-value tabular" id="heroRaisedUsd">$0.00</span>
+                  <span class="hero-secondary-currency tabular" id="heroRaisedGbp">+ £0.00 GBP</span>
+                </div>
+                <div class="hero-subline tabular" id="heroSubline">
+                  <span>Loading P2P momentum across active campaigns...</span>
+                </div>
+              </div>
+              <div class="hero-stat-pills">
+                <div class="hero-mini-kpi">
+                  <div class="hero-mini-label">Goal Attainment</div>
+                  <div class="hero-mini-val tabular" id="heroAttainmentPct">0.0%</div>
+                </div>
+                <div class="hero-mini-kpi">
+                  <div class="hero-mini-label">P2P Donors</div>
+                  <div class="hero-mini-val tabular" id="heroDonorCount">0</div>
+                </div>
+                <div class="hero-mini-kpi">
+                  <div class="hero-mini-label">Active Pages</div>
+                  <div class="hero-mini-val tabular" id="heroActivePages">0 / 0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-thermo-box">
+              <div class="thermo-top tabular">
+                <span id="thermoLabelLeft">Campaign Contribution Mix vs. Combined Goal</span>
+                <span id="thermoLabelRight">Hard Credit: Givers · Soft Credit: Captains (Zero GL Double-Count)</span>
+              </div>
+              <div class="thermo-track" id="heroThermoTrack" role="img" aria-label="Campaign P2P funding breakdown"></div>
+            </div>
+
+            <div class="hero-campaign-pills" id="campaignFilterPills" role="group" aria-label="Filter by appeal campaign"></div>
+          </article>
+
+          <aside class="privacy-studio-card" aria-label="Recognition privacy and Gift Aid summary">
+            <div class="ps-header">
+              <div>
+                <h2 class="ps-title">Recognition Safety &amp; Attribution</h2>
+                <p class="ps-sub">Preview exact Event/Volunteer masking before publishing leaderboards.</p>
+              </div>
+              <span class="tag tag-cobalt" id="roleModeBadge">Finance View</span>
+            </div>
+
+            <div class="privacy-switch-box" id="privacySwitchBox">
+              <div>
+                <div class="switch-label-title">Public / Volunteer Safe Preview</div>
+                <div class="switch-label-desc" id="privacySwitchHint">Mask anonymous captains as "Anonymous Donor"</div>
+              </div>
+              <button type="button" class="toggle-switch" id="toggleAnonymousPreview" role="switch" aria-checked="false" aria-label="Toggle Public and Volunteer Safe Anonymous Preview">
+                <span class="toggle-knob"></span>
+              </button>
+            </div>
+
+            <div class="governance-mini-grid">
+              <div class="gov-stat">
+                <div class="gov-stat-label">Anonymous Protected</div>
+                <div class="gov-stat-val primary-text tabular" id="statAnonCount">0 Pages</div>
+                <div class="gov-stat-meta" id="statAnonMeta">Strict NFP-023 masking</div>
+              </div>
+              <div class="gov-stat">
+                <div class="gov-stat-label">UK Gift Aid +25%</div>
+                <div class="gov-stat-val emerald-text tabular" id="statGiftAidVal">£0.00</div>
+                <div class="gov-stat-meta" id="statGiftAidMeta">HMRC basic-rate uplift</div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Section 2: Top-3 Champion Podium Showcase -->
+        <section aria-label="Top 3 Champion Podium">
+          <div class="section-header-row">
+            <div class="section-title-wrap">
+              <h2 class="section-title">Top-3 Champion Podium</h2>
+              <span class="tag tag-primary tabular" id="podiumScopeTag">All Appeals · Ranked by Raised</span>
+            </div>
+            <span class="section-note">Radial meters reflect Decimal128 goal progress; captain totals earn soft credit while individual givers receive legal hard credit.</span>
+          </div>
+          <div class="podium-stage" id="podiumStage"></div>
+        </section>
+
+        <!-- Section 3: Main Showcase Studio (Leaderboard Cards / Campaign & Event Rollups / Public Honor Roll) -->
+        <section class="workspace-shell" aria-label="Peer-to-Peer Leaderboard and Appeal Workspace">
+          <div class="workspace-head">
+            <div class="view-tabs" role="tablist" aria-label="Workspace view mode">
+              <button type="button" class="view-tab active" data-view="leaderboard" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Team &amp; Captain Leaderboard</span>
+              </button>
+              <button type="button" class="view-tab" data-view="rollups" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="0.5"/><rect x="12" y="6" width="3" height="11" rx="0.5"/><rect x="17" y="13" width="3" height="4" rx="0.5"/></svg>
+                <span>Appeal ROI &amp; Event Rollups</span>
+              </button>
+              <button type="button" class="view-tab" data-view="honor-roll" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Public Honor Roll Preview</span>
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tag tag-neutral tabular" id="filteredResultCount">Showing 0 pages</span>
+            </div>
+          </div>
+
+          <!-- Faceted Filter Toolbar -->
+          <div class="toolbar-filters" id="filterToolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" placeholder="Search captain, team, page title, or slug..." aria-label="Search peer fundraisers" />
+            </div>
+
+            <div class="status-seg" id="statusSegGroup" role="group" aria-label="Filter by page status">
+              <button type="button" class="status-pill-btn active" data-status="ALL">All</button>
+              <button type="button" class="status-pill-btn" data-status="ACTIVE">Active</button>
+              <button type="button" class="status-pill-btn" data-status="COMPLETED">Completed</button>
+              <button type="button" class="status-pill-btn" data-status="ARCHIVED">Archived</button>
+            </div>
+
+            <select class="filter-select" id="fundFilterSelect" aria-label="Filter by designated restricted fund">
+              <option value="ALL">All Designated Funds</option>
+            </select>
+
+            <select class="filter-select" id="sortSelect" aria-label="Sort leaderboard">
+              <option value="raised_desc">Sort: Highest Raised</option>
+              <option value="pct_desc">Sort: % of Goal Achieved</option>
+              <option value="donors_desc">Sort: Most Donors</option>
+              <option value="goal_desc">Sort: Largest Goal</option>
+            </select>
+          </div>
+
+          <!-- Active Filter Tags Bar -->
+          <div id="activeFilterTagsBar" aria-label="Active filters"></div>
+
+          <!-- View 1: Team & Captain Leaderboard Card Grid -->
+          <div class="cards-stage" id="viewLeaderboard">
+            <div class="leaderboard-grid" id="leaderboardGrid"></div>
+            <div class="empty-state" id="leaderboardEmpty" style="display:none;">
+              <div class="empty-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <h3>No peer-to-peer captain pages match these filters</h3>
+              <p>Clear your active appeal or status filters, or launch a new volunteer captain page linked to an active campaign.</p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn" id="btnEmptyClearFilters">Clear all filters</button>
+                <button type="button" class="btn primary" id="btnEmptyLaunch" style="color:#ffffff !important;">Launch Captain Page</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Campaign Appeal ROI & Linked Event Rollups -->
+          <div class="rollups-stage" id="viewRollups">
+            <div class="section-header-row" style="margin-bottom:0;">
+              <div class="section-title-wrap">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:15.5px;">Appeal Campaign P2P Yields &amp; Cost-to-Raise-a-Dollar</h3>
+                <span class="tag tag-emerald">MktCampaign + FinSupplierBill ROI</span>
+              </div>
+              <a href="#/stewardship-analytics" class="btn sm" data-route="stewardship-analytics">Full ROI Analytics →</a>
+            </div>
+            <div class="rollup-grid" id="campaignRollupGrid"></div>
+
+            <div class="section-header-row" style="margin-top:6px;margin-bottom:0;">
+              <div class="section-title-wrap">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:15.5px;">Linked Peer-to-Peer Events &amp; Quid-Pro-Quo Rules</h3>
+                <span class="tag tag-cobalt">MktEvent · IRS FMV &amp; UK Gift Aid</span>
+              </div>
+            </div>
+            <div class="events-strip" id="linkedEventsGrid"></div>
+          </div>
+
+          <!-- View 3: Public Honor Roll Paper Preview -->
+          <div class="honor-roll-stage" id="viewHonorRoll">
+            <div class="honor-paper">
+              <div class="honor-banner">
+                <div>
+                  <div class="hero-eyebrow" style="margin-bottom:4px;">Public Supporter Wall · Safe Recognition Preview</div>
+                  <div style="font-family:var(--font-display);font-size:21px;font-weight:700;" id="honorBannerTitle">Verdant Futures — 2026 Community Champions Honor Roll</div>
+                  <div style="font-size:12.5px;color:#c2cae0;margin-top:3px;">Strict NFP-023 compliance: anonymous-default champions are automatically masked for public/volunteer displays.</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag tag-amber" id="honorMaskStateTag">Viewing: Internal Names</span>
+                  <button type="button" class="btn sm" id="btnHonorToggleMask">Switch Preview Mode</button>
+                </div>
+              </div>
+              <div class="honor-list" id="honorRollList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Create / Edit Peer-to-Peer Captain Page -->
+  <div class="modal-backdrop" id="pageFormModal" role="dialog" aria-modal="true" aria-labelledby="pageFormTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="pageFormTitle">Launch Volunteer Captain Page</h3>
+          <p id="pageFormSub">Bind a constituent champion to an active campaign, optional charity event, and designated fund.</p>
+        </div>
+        <button type="button" class="btn icon-only" data-close-modal="pageFormModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="p2pPageForm">
+        <div class="modal-body">
+          <input type="hidden" id="formPageId" />
+          <div class="field">
+            <label for="formTitle">Fundraiser Page Title *</label>
+            <input type="text" id="formTitle" required placeholder="e.g., Elena's Autumn Clean Water 10K Sprint" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formTeamName">Team / Circle Name</label>
+              <input type="text" id="formTeamName" placeholder="e.g., Cascadia Trailblazers" />
+            </div>
+            <div class="field">
+              <label for="formSlug">Public Page Slug *</label>
+              <input type="text" id="formSlug" required placeholder="clean-water-sprint-2026" class="mono" />
+              <span class="field-hint">Shareable path: <span class="mono" id="formSlugPreview">/give/...</span></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formChampionId">Captain Constituent (Soft-Credit Recipient) *</label>
+              <select id="formChampionId" required></select>
+              <span class="field-hint" id="formChampionPrivacyHint"></span>
+            </div>
+            <div class="field">
+              <label for="formCampaignId">Linked Appeal Campaign (MktCampaign) *</label>
+              <select id="formCampaignId" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formFundId">Designated Fund (IndRestrictedFund) *</label>
+              <select id="formFundId" required></select>
+            </div>
+            <div class="field">
+              <label for="formEventId">Linked Charity Event (MktEvent, Optional)</label>
+              <select id="formEventId">
+                <option value="">None — Standalone Online Appeal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formGoalAmount">Goal Amount (Decimal128) *</label>
+              <input type="number" id="formGoalAmount" min="1" step="0.01" required placeholder="15000.00" />
+            </div>
+            <div class="field">
+              <label for="formCurrency">Currency</label>
+              <select id="formCurrency">
+                <option value="USD">USD ($)</option>
+                <option value="GBP">GBP (£ — UK Gift Aid Eligible)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formRaisedAmount">Raised to Date</label>
+              <input type="number" id="formRaisedAmount" min="0" step="0.01" value="0" />
+            </div>
+            <div class="field">
+              <label for="formStatus">Page Status</label>
+              <select id="formStatus">
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="ARCHIVED">ARCHIVED</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="pageFormModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSavePage" style="color:#ffffff !important;">Save Captain Page</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Quick Log P2P Gift (Hard Giver + Soft Captain Credit + FMV Math) -->
+  <div class="modal-backdrop" id="logGiftModal" role="dialog" aria-modal="true" aria-labelledby="logGiftTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="logGiftTitle">Log Peer-to-Peer Gift</h3>
+          <p id="logGiftSub">Records legal hard credit to the giver and automatic soft credit to the P2P captain without GL double-counting.</p>
+        </div>
+        <button type="button" class="btn icon-only" data-close-modal="logGiftModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="p2pGiftForm">
+        <div class="modal-body">
+          <div class="field">
+            <label for="giftPageSelect">Target P2P Captain Page *</label>
+            <select id="giftPageSelect" required></select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="giftDonorSelect">Hard-Credit Legal Giver *</label>
+              <select id="giftDonorSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="giftTenderSelect">Tender Type</label>
+              <select id="giftTenderSelect">
+                <option value="CARD_ACH">CARD_ACH (Online P2P)</option>
+                <option value="CHECK">CHECK (Offline Sponsor)</option>
+                <option value="DAF_GRANT">DAF_GRANT ($0 Tax-Deductible)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="giftGrossInput">Gross Gift Amount *</label>
+              <input type="number" id="giftGrossInput" min="1" step="0.01" value="250.00" required />
+            </div>
+            <div class="field">
+              <label for="giftFmvInput">Quid-Pro-Quo Benefit FMV (Race Kit / Dinner)</label>
+              <input type="number" id="giftFmvInput" min="0" step="0.01" value="0.00" />
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="giftAnonCheck" />
+            <label for="giftAnonCheck" style="font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;">Mask giver as "Anonymous Donor" on public P2P supporter wall</label>
+          </div>
+
+          <div class="impact-box tabular" id="giftImpactSummary"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnOpenFullGiftDrawer" style="margin-right:auto;">Open Full Gift Studio</button>
+          <button type="button" class="btn" data-close-modal="logGiftModal">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnSubmitP2PGift" style="color:#ffffff !important;">Record P2P Gift</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Custom Delete Confirmation Dialog (Zero native confirm()) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog narrow">
+      <div class="modal-head">
+        <div>
+          <h3 id="confirmTitle">Remove Captain Page</h3>
+          <p id="confirmMessage">Are you sure you want to archive and remove this peer-to-peer page?</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 1: Captain Page Quick-Inspect & Linked Gifts -->
+  <div class="drawer-backdrop" id="pageInspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="inspectorTitle">Captain Page Breakdown</h3>
+          <p id="inspectorSub">Attribution, fund routing, and verified P2P gift ledger entries.</p>
+        </div>
+        <button type="button" class="btn icon-only" data-close-drawer="pageInspectorDrawer" aria-label="Close inspector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="inspectorBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 2: Grounded P2P & Appeals AI Copilot -->
+  <div class="drawer-backdrop" id="copilotDrawer" role="dialog" aria-modal="true" aria-labelledby="copilotTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="copilotTitle">P2P &amp; Appeals Stewardship Copilot</h3>
+          <p>Grounded answers citing live captain pages, soft credits, and anonymity compliance.</p>
+        </div>
+        <button type="button" class="btn icon-only" data-close-drawer="copilotDrawer" aria-label="Close copilot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="copilot-presets">
+          <button type="button" class="preset-btn" data-prompt="Rank our peer-to-peer captains by % of goal achieved and identify who has crossed 100%.">Rank captains by % of goal achieved</button>
+          <button type="button" class="preset-btn" data-prompt="Verify which P2P pages require anonymous masking on public leaderboards and explain the NFP-023 rule.">Audit anonymous-protected pages (NFP-023)</button>
+          <button type="button" class="preset-btn" data-prompt="Calculate total captain soft credits earned and UK Gift Aid 25% uplift across GBP P2P pages.">Calculate captain soft credits &amp; UK Gift Aid 25%</button>
+          <button type="button" class="preset-btn" data-prompt="Compare cost-to-raise-a-dollar across our P2P appeal campaigns.">Compare appeal ROI &amp; cost-to-raise-a-dollar</button>
+        </div>
+        <div class="copilot-thread" id="copilotThread"></div>
+      </div>
+      <form class="copilot-input-bar" id="copilotForm">
+        <input type="text" id="copilotInput" placeholder="Ask about captains, soft credits, Gift Aid, or anonymity..." aria-label="Ask P2P Copilot" />
+        <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Authentic Preview Hydration Data (Aligned 1:1 with sample-data.json;
+      // non-zero preview IDs used only when window.rapiderApi is unavailable)
+      // =========================================================================
+      const PREVIEW_DATA = {
+        donors: [
+          { id: 'dnr-188-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', lifetimeHardCreditAmt: 14500, lifetimeSoftCreditAmt: 35000, currencyCode: 'USD', generosityScore: 94.5, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'maya.lin@pacificresearch.org', isDeleted: false },
+          { id: 'dnr-188-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', lifetimeHardCreditAmt: 145000, lifetimeSoftCreditAmt: 0, currencyCode: 'USD', generosityScore: 88, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Sophia Laurent', email: 'grants@fidelitycharitable.org', isDeleted: false },
+          { id: 'dnr-188-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', lifetimeHardCreditAmt: 425000, lifetimeSoftCreditAmt: 0, currencyCode: 'USD', generosityScore: 98, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'grants@gatesregionaledu.org', isDeleted: false },
+          { id: 'dnr-188-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', lifetimeHardCreditAmt: 28400, lifetimeSoftCreditAmt: 6200, currencyCode: 'USD', generosityScore: 91.2, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'david.alvarez@cascadia-ventures.com', isDeleted: false },
+          { id: 'dnr-188-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', lifetimeHardCreditAmt: 4800, lifetimeSoftCreditAmt: 4120, currencyCode: 'GBP', generosityScore: 86.4, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: true, ukGiftAidSignedAt: '2024-03-14', assignedGiftOfficerName: 'Sophia Laurent', email: 'e.whitmore@thames-architects.co.uk', isDeleted: false },
+          { id: 'dnr-188-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', lifetimeHardCreditAmt: 82500, lifetimeSoftCreditAmt: 0, currencyCode: 'USD', generosityScore: 89, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Sophia Laurent', email: 'csr-matching@meridiancloud.io', isDeleted: false },
+          { id: 'dnr-188-007', constituentCode: 'DNR-2026-007', donorType: 'INDIVIDUAL', displayName: 'Marcus Okafor', lifetimeHardCreditAmt: 6400, lifetimeSoftCreditAmt: 18750, currencyCode: 'USD', generosityScore: 84, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Sophia Laurent', email: 'm.okafor@meridiancloud.io', isDeleted: false },
+          { id: 'dnr-188-008', constituentCode: 'DNR-2026-008', donorType: 'INDIVIDUAL', displayName: 'Hannah Lindqvist', lifetimeHardCreditAmt: 500, lifetimeSoftCreditAmt: 0, currencyCode: 'USD', generosityScore: 72.5, retentionCohort: 'NEW_FIRST_TIME', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Sophia Laurent', email: 'hannah.lindqvist@northstarbiolabs.com', isDeleted: false },
+          { id: 'dnr-188-009', constituentCode: 'DNR-2026-009', donorType: 'INDIVIDUAL', displayName: 'Arthur Pendelton', lifetimeHardCreditAmt: 18500, lifetimeSoftCreditAmt: 1500, currencyCode: 'USD', generosityScore: 79, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'arthur.pendelton@midwestcapital.net', isDeleted: false },
+          { id: 'dnr-188-010', constituentCode: 'DNR-2026-010', donorType: 'INDIVIDUAL', displayName: 'Priya Nair', lifetimeHardCreditAmt: 4200, lifetimeSoftCreditAmt: 9400, currencyCode: 'USD', generosityScore: 68.5, retentionCohort: 'SYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Sophia Laurent', email: 'priya.nair@beaconhillmed.org', isDeleted: false },
+          { id: 'dnr-188-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', lifetimeHardCreditAmt: 115000, lifetimeSoftCreditAmt: 19800, currencyCode: 'USD', generosityScore: 96.8, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: true, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'c.beaumont@beaumont-trust.org', isDeleted: false },
+          { id: 'dnr-188-012', constituentCode: 'DNR-2026-012', donorType: 'FOUNDATION', displayName: 'Cascadia Environmental Trust', lifetimeHardCreditAmt: 75000, lifetimeSoftCreditAmt: 0, currencyCode: 'USD', generosityScore: 61, retentionCohort: 'LAPSED', isAnonymousDefault: false, ukGiftAidActive: false, ukGiftAidSignedAt: null, assignedGiftOfficerName: 'Elena Rostova', email: 'stewardship@cascadiaenvtrust.org', isDeleted: false }
+        ],
+        campaigns: [
+          { id: 'cmp-188-gala', code: 'CMP-2026-GALA', name: '2026 Autumn Harvest Benefit Gala', type: 'EVENT_GALA', status: 'ACTIVE', budget: 38000, currency: 'USD', description: 'Flagship annual benefit dinner with quid-pro-quo ticket pricing ($120 FMV) and live paddle-raise fund-a-need.', goalDefinition: 'Raise $185,000 net with cost-to-raise-a-dollar under $0.22', isDeleted: false },
+          { id: 'cmp-188-water', code: 'CMP-2026-WATER', name: 'Run for Clean Water P2P Appeal', type: 'PEER_TO_PEER', status: 'ACTIVE', budget: 14500, currency: 'USD', description: 'Community-driven 10K run and captain fundraising pages powering rural solar water purification wells.', goalDefinition: 'Raise $90,000 across 150+ P2P donors with $0.16 cost per dollar', isDeleted: false },
+          { id: 'cmp-188-ye', code: 'CMP-2026-YE', name: 'Year-End Giving & Matching Drive', type: 'DIRECT_APPEAL', status: 'ACTIVE', budget: 22000, currency: 'USD', description: 'Multi-channel Q4 Giving Tuesday and December tax-deductible appeal featuring Meridian 1:1 employer match.', goalDefinition: 'Raise $240,000 and convert 25% of first-time donors into monthly sustainers', isDeleted: false },
+          { id: 'cmp-188-lybunt', code: 'CMP-2026-LYBUNT', name: 'Spring LYBUNT Win-Back Stewardship', type: 'RETENTION', status: 'COMPLETED', budget: 6500, currency: 'USD', description: 'High-touch phone and personalized email stewardship campaign targeting LYBUNT and SYBUNT cohorts.', goalDefinition: 'Recover 38% of LYBUNT donors and lift overall retention above 62%', isDeleted: false },
+          { id: 'cmp-188-lit', code: 'CMP-2026-LIT', name: 'Regional Literacy Coalition Appeal', type: 'INSTITUTIONAL_GRANT_MATCH', status: 'ACTIVE', budget: 12000, currency: 'USD', description: 'Restricted appeal matching Gates Regional Education Initiative literacy grants across 18 rural schools.', goalDefinition: 'Secure $300,000 in multi-year literacy commitments', isDeleted: false }
+        ],
+        events: [
+          { id: 'evt-188-gala', name: '2026 Autumn Harvest Benefit Gala', type: 'IN_PERSON', status: 'COMPLETED', capacity: 350, startAt: '2026-12-12T18:00:00Z', campaignId: 'cmp-188-gala', description: 'Annual black-tie benefit dinner at Civic Conservatory. Standard ticket includes $120.00 FMV dinner and entertainment quid-pro-quo benefit.', fmvDefault: 120, isDeleted: false },
+          { id: 'evt-188-10k', name: 'Bay Area 10K Run for Clean Water', type: 'HYBRID', status: 'ACTIVE', capacity: 800, startAt: '2026-11-22T07:30:00Z', campaignId: 'cmp-188-water', description: 'Peer-to-peer charity 10K and virtual walkathon supporting rural water filtration. Registration kit includes $50.00 FMV running jersey.', fmvDefault: 50, isDeleted: false },
+          { id: 'evt-188-thames', name: 'London Thames Charity Walk', type: 'IN_PERSON', status: 'ACTIVE', capacity: 200, startAt: '2026-10-18T09:00:00Z', campaignId: 'cmp-188-water', description: 'UK supporter community walk along the Thames Path eligible for 25% HMRC Gift Aid sponsorship declarations.', fmvDefault: 0, isDeleted: false },
+          { id: 'evt-188-roundtable', name: 'Annual Major Donor Impact Roundtable', type: 'VIRTUAL', status: 'SCHEDULED', capacity: 60, startAt: '2027-01-22T17:00:00Z', campaignId: 'cmp-188-lit', description: 'Private briefing with field directors reviewing Clean Water and Literacy restricted fund impact metrics.', fmvDefault: 0, isDeleted: false }
+        ],
+        funds: [
+          { id: 'fnd-188-gen', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', availableRestrictedBalance: 172550, currencyCode: 'USD', isDeleted: false },
+          { id: 'fnd-188-wtr', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', availableRestrictedBalance: 167500, currencyCode: 'USD', isDeleted: false },
+          { id: 'fnd-188-lit', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', availableRestrictedBalance: 177000, currencyCode: 'USD', isDeleted: false },
+          { id: 'fnd-188-sch', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', availableRestrictedBalance: 105000, currencyCode: 'USD', isDeleted: false },
+          { id: 'fnd-188-emr', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', availableRestrictedBalance: 37800, currencyCode: 'USD', isDeleted: false },
+          { id: 'fnd-188-end', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', availableRestrictedBalance: 1187500, currencyCode: 'USD', isDeleted: false }
+        ],
+        peerFundraisers: [
+          { id: 'p2p-188-001', pageSlug: 'run-for-clean-water-marcus', title: 'Marcus Okafor — Bay Area 10K for Clean Water', teamName: 'Meridian Trailblazers', goalAmount: 15000, raisedAmount: 13850, donorCount: 42, currencyCode: 'USD', championDonorId: 'dnr-188-007', appealCampaignId: 'cmp-188-water', restrictedFundId: 'fnd-188-wtr', eventId: 'evt-188-10k', status: 'ACTIVE', version: 3, isDeleted: false },
+          { id: 'p2p-188-002', pageSlug: 'maya-watershed-circle-2026', title: 'Dr. Lin Clean Water Birthday Circle', teamName: 'Pacific Watershed Scientists', goalAmount: 20000, raisedAmount: 22400, donorCount: 31, currencyCode: 'USD', championDonorId: 'dnr-188-001', appealCampaignId: 'cmp-188-water', restrictedFundId: 'fnd-188-wtr', eventId: 'evt-188-10k', status: 'COMPLETED', version: 4, isDeleted: false },
+          { id: 'p2p-188-003', pageSlug: 'alvarez-books-for-all', title: 'Books & Bright Futures Fall Drive', teamName: 'Seattle Readers Guild', goalAmount: 10000, raisedAmount: 7650, donorCount: 28, currencyCode: 'USD', championDonorId: 'dnr-188-004', appealCampaignId: 'cmp-188-lit', restrictedFundId: 'fnd-188-lit', eventId: null, status: 'ACTIVE', version: 2, isDeleted: false },
+          { id: 'p2p-188-004', pageSlug: 'london-thames-charity-walk', title: 'Thames Charity Walk — Gift Aid Squad', teamName: 'London Sustainers', goalAmount: 5000, raisedAmount: 4120, donorCount: 19, currencyCode: 'GBP', championDonorId: 'dnr-188-005', appealCampaignId: 'cmp-188-water', restrictedFundId: 'fnd-188-wtr', eventId: 'evt-188-thames', status: 'ACTIVE', version: 2, isDeleted: false },
+          { id: 'p2p-188-005', pageSlug: 'priya-stem-scholars-2025', title: 'Boston STEM Scholars Climb 2025', teamName: 'Beacon Hill Climbers', goalAmount: 12000, raisedAmount: 9400, donorCount: 37, currencyCode: 'USD', championDonorId: 'dnr-188-010', appealCampaignId: 'cmp-188-ye', restrictedFundId: 'fnd-188-sch', eventId: null, status: 'ARCHIVED', version: 3, isDeleted: false },
+          { id: 'p2p-188-006', pageSlug: 'community-giving-tuesday-match-sprint', title: 'Community Giving Tuesday Match Sprint', teamName: 'Anonymous Angel Circle', goalAmount: 25000, raisedAmount: 19800, donorCount: 64, currencyCode: 'USD', championDonorId: 'dnr-188-011', appealCampaignId: 'cmp-188-ye', restrictedFundId: 'fnd-188-emr', eventId: null, status: 'ACTIVE', version: 2, isDeleted: false }
+        ],
+        gifts: [
+          { id: 'gft-188-4186', giftNumber: 'GFT-2026-04186', receivedAt: '2026-12-01T10:05:00Z', tenderType: 'CARD_ACH', grossAmount: 400, fairMarketBenefitAmount: 0, taxDeductibleAmount: 400, currencyCode: 'GBP', hardCreditDonorId: 'dnr-188-005', peerFundraiserId: 'p2p-188-004', appealCampaignId: 'cmp-188-water', eventId: 'evt-188-thames', isAnonymous: false, status: 'SETTLED', softCreditsJson: [], isDeleted: false },
+          { id: 'gft-188-4189', giftNumber: 'GFT-2026-04189', receivedAt: '2026-11-22T12:15:00Z', tenderType: 'CARD_ACH', grossAmount: 1250, fairMarketBenefitAmount: 50, taxDeductibleAmount: 1200, currencyCode: 'CAD', hardCreditDonorId: 'dnr-188-007', peerFundraiserId: 'p2p-188-001', appealCampaignId: 'cmp-188-water', eventId: 'evt-188-10k', isAnonymous: false, status: 'SETTLED', softCreditsJson: [{ donorId: 'dnr-188-007', donorName: 'Marcus Okafor', role: 'P2P_CAPTAIN', amount: 1250 }], isDeleted: false }
+        ]
+      };
+
+      // =========================================================================
+      // Reactive State
+      // =========================================================================
+      const state = {
+        peerFundraisers: [],
+        donors: [],
+        campaigns: [],
+        events: [],
+        funds: [],
+        gifts: [],
+        activeView: 'leaderboard', // 'leaderboard' | 'rollups' | 'honor-roll'
+        publicSafePreview: false,
+        filters: {
+          search: '',
+          status: 'ALL',
+          campaignId: 'ALL',
+          fundId: 'ALL',
+          sort: 'raised_desc'
+        },
+        pendingDeleteId: null,
+        usingLiveApi: false,
+        inspectedPageId: null
+      };
+
+      // =========================================================================
+      // Utility Helpers
+      // =========================================================================
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function num(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function currencySymbol(code) {
+        if (code === 'GBP') return '£';
+        if (code === 'EUR') return '€';
+        if (code === 'CAD') return 'CA$';
+        return '$';
+      }
+
+      function fmtMoney(amount, code) {
+        const c = code || 'USD';
+        const val = num(amount);
+        const formatted = val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return currencySymbol(c) + formatted;
+      }
+
+      function fmtCompact(amount, code) {
+        const val = num(amount);
+        const sym = currencySymbol(code || 'USD');
+        if (val >= 1000) {
+          return sym + (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'k';
+        }
+        return sym + val.toFixed(0);
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 64);
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'success', message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type || 'success');
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3400);
+      }
+      window.toast = toast;
+
+      function navigateTo(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate(route);
+          }
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + route + '/' + encodeURIComponent(entityId)
+          : '#/' + route;
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) { /* ignore storage errors */ }
+      }
+
+      // Lookup maps
+      function donorById(id) {
+        return state.donors.find(function (d) { return d.id === id; }) || null;
+      }
+
+      function campaignById(id) {
+        return state.campaigns.find(function (c) { return c.id === id; }) || null;
+      }
+
+      function eventById(id) {
+        return state.events.find(function (e) { return e.id === id; }) || null;
+      }
+
+      function fundById(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || null;
+      }
+
+      function isPageAnonymousProtected(page) {
+        const donor = donorById(page.championDonorId);
+        return Boolean(donor && donor.isAnonymousDefault);
+      }
+
+      function resolveCaptainDisplay(page) {
+        const donor = donorById(page.championDonorId);
+        const isAnon = Boolean(donor && donor.isAnonymousDefault);
+        if (isAnon && state.publicSafePreview) {
+          return {
+            name: 'Anonymous Donor',
+            masked: true,
+            isAnonDefault: true,
+            donor: donor
+          };
+        }
+        return {
+          name: donor ? donor.displayName : 'Assigned Captain',
+          masked: false,
+          isAnonDefault: isAnon,
+          donor: donor
+        };
+      }
+
+      function calcAttainmentPct(page) {
+        const goal = num(page.goalAmount);
+        if (goal <= 0) return 0;
+        return (num(page.raisedAmount) / goal) * 100;
+      }
+
+      // =========================================================================
+      // Data Loading (SWR-First with Preview Hydration Fallback)
+      // =========================================================================
+      async function safeFindSWR(model, fallbackArr) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(model, {});
+            const rows = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+            return { rows: rows.filter(function (r) { return r && r.isDeleted !== true; }), live: true };
+          } catch (_) {
+            return { rows: fallbackArr.slice(), live: false };
+          }
+        }
+        return { rows: fallbackArr.slice(), live: false };
+      }
+
+      async function loadAllData() {
+        const [p2pRes, donorsRes, campsRes, eventsRes, fundsRes, giftsRes] = await Promise.all([
+          safeFindSWR('IndPeerFundraiser', PREVIEW_DATA.peerFundraisers),
+          safeFindSWR('IndDonorProfile', PREVIEW_DATA.donors),
+          safeFindSWR('MktCampaign', PREVIEW_DATA.campaigns),
+          safeFindSWR('MktEvent', PREVIEW_DATA.events),
+          safeFindSWR('IndRestrictedFund', PREVIEW_DATA.funds),
+          safeFindSWR('IndGiftTransaction', PREVIEW_DATA.gifts)
+        ]);
+
+        state.usingLiveApi = p2pRes.live;
+        state.peerFundraisers = p2pRes.rows.length || p2pRes.live ? p2pRes.rows : PREVIEW_DATA.peerFundraisers.slice();
+        state.donors = donorsRes.rows.length || donorsRes.live ? donorsRes.rows : PREVIEW_DATA.donors.slice();
+        state.campaigns = campsRes.rows.length || campsRes.live ? campsRes.rows : PREVIEW_DATA.campaigns.slice();
+        state.events = eventsRes.rows.length || eventsRes.live ? eventsRes.rows : PREVIEW_DATA.events.slice();
+        state.funds = fundsRes.rows.length || fundsRes.live ? fundsRes.rows : PREVIEW_DATA.funds.slice();
+        state.gifts = giftsRes.rows.length || giftsRes.live ? giftsRes.rows : PREVIEW_DATA.gifts.slice();
+
+        const pill = document.getElementById('dataSourcePill');
+        if (pill) {
+          pill.textContent = state.usingLiveApi ? 'SWR Live' : 'Design Preview';
+        }
+
+        populateFilterDropdowns();
+        renderAll();
+      }
+
+      function populateFilterDropdowns() {
+        const fundSel = document.getElementById('fundFilterSelect');
+        if (fundSel) {
+          const cur = state.filters.fundId;
+          fundSel.innerHTML = '<option value="ALL">All Designated Funds</option>' +
+            state.funds.map(function (f) {
+              return '<option value="' + esc(f.id) + '">' + esc(f.fundCode) + ' · ' + esc(f.name) + '</option>';
+            }).join('');
+          fundSel.value = cur;
+        }
+      }
+
+      // =========================================================================
+      // Filtering & Sorting
+      // =========================================================================
+      function getFilteredPages() {
+        const f = state.filters;
+        const q = (f.search || '').trim().toLowerCase();
+
+        const filtered = state.peerFundraisers.filter(function (p) {
+          if (f.status !== 'ALL' && p.status !== f.status) return false;
+          if (f.campaignId !== 'ALL' && p.appealCampaignId !== f.campaignId) return false;
+          if (f.fundId !== 'ALL' && p.restrictedFundId !== f.fundId) return false;
+          if (q) {
+            const cap = resolveCaptainDisplay(p);
+            const camp = campaignById(p.appealCampaignId);
+            const fund = fundById(p.restrictedFundId);
+            const hay = [
+              p.title,
+              p.teamName,
+              p.pageSlug,
+              cap.name,
+              camp ? camp.name : '',
+              camp ? camp.code : '',
+              fund ? fund.name : '',
+              fund ? fund.fundCode : ''
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (f.sort === 'pct_desc') return calcAttainmentPct(b) - calcAttainmentPct(a);
+          if (f.sort === 'donors_desc') return num(b.donorCount) - num(a.donorCount);
+          if (f.sort === 'goal_desc') return num(b.goalAmount) - num(a.goalAmount);
+          return num(b.raisedAmount) - num(a.raisedAmount);
+        });
+
+        return filtered;
+      }
+
+      // =========================================================================
+      // Master Render Pipeline
+      // =========================================================================
+      function renderAll() {
+        renderPrivacyChrome();
+        renderHeroAndGovernance();
+        renderPodium();
+        renderActiveFilterTags();
+        renderLeaderboardCards();
+        renderCampaignRollups();
+        renderHonorRoll();
+      }
+
+      function renderPrivacyChrome() {
+        const on = state.publicSafePreview;
+        const banner = document.getElementById('privacyBanner');
+        const switchBtn = document.getElementById('toggleAnonymousPreview');
+        const switchBox = document.getElementById('privacySwitchBox');
+        const roleBadge = document.getElementById('roleModeBadge');
+        const switchHint = document.getElementById('privacySwitchHint');
+        const honorTag = document.getElementById('honorMaskStateTag');
+
+        if (banner) banner.classList.toggle('visible', on);
+        if (switchBtn) switchBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (switchBox) switchBox.classList.toggle('masked-on', on);
+        if (roleBadge) {
+          roleBadge.textContent = on ? 'Public / Volunteer Preview' : 'Finance View';
+          roleBadge.className = 'tag ' + (on ? 'tag-amber' : 'tag-cobalt');
+        }
+        if (switchHint) {
+          switchHint.textContent = on
+            ? 'Active: Anonymous captains are masked as "Anonymous Donor"'
+            : 'Click to preview Volunteer / Public leaderboard masking';
+        }
+        if (honorTag) {
+          honorTag.textContent = on ? 'Safe Mode: Anonymous Masked' : 'Internal View: Legal Names';
+          honorTag.className = 'tag ' + (on ? 'tag-emerald' : 'tag-amber');
+        }
+      }
+
+      function renderHeroAndGovernance() {
+        const all = state.peerFundraisers;
+        let usdRaised = 0;
+        let usdGoal = 0;
+        let gbpRaised = 0;
+        let gbpGoal = 0;
+        let totalDonors = 0;
+        let activeCount = 0;
+        let completedCount = 0;
+        let archivedCount = 0;
+        let anonPages = 0;
+
+        all.forEach(function (p) {
+          const r = num(p.raisedAmount);
+          const g = num(p.goalAmount);
+          if (p.currencyCode === 'GBP') {
+            gbpRaised += r;
+            gbpGoal += g;
+          } else {
+            usdRaised += r;
+            usdGoal += g;
+          }
+          totalDonors += num(p.donorCount);
+          if (p.status === 'ACTIVE') activeCount++;
+          else if (p.status === 'COMPLETED') completedCount++;
+          else if (p.status === 'ARCHIVED') archivedCount++;
+          if (isPageAnonymousProtected(p)) anonPages++;
+        });
+
+        const nominalRaised = usdRaised + gbpRaised;
+        const nominalGoal = usdGoal + gbpGoal;
+        const attainment = nominalGoal > 0 ? (nominalRaised / nominalGoal) * 100 : 0;
+        const ukGiftAidUplift = gbpRaised * 0.25;
+
+        const elNavBadge = document.getElementById('navActiveP2PCount');
+        if (elNavBadge) elNavBadge.textContent = String(activeCount);
+
+        const elChip = document.getElementById('pageSummaryChip');
+        if (elChip) {
+          elChip.textContent = all.length + ' Captain Pages · ' + totalDonors + ' Participating Donors';
+        }
+
+        document.getElementById('heroRaisedUsd').textContent = fmtMoney(usdRaised, 'USD');
+        const elGbp = document.getElementById('heroRaisedGbp');
+        if (elGbp) {
+          elGbp.style.display = gbpRaised > 0 ? 'inline-flex' : 'none';
+          elGbp.textContent = '+ ' + fmtMoney(gbpRaised, 'GBP') + ' GBP';
+        }
+
+        document.getElementById('heroSubline').innerHTML =
+          '<span>Combined Goal: ' + esc(fmtMoney(usdGoal, 'USD')) + (gbpGoal > 0 ? ' + ' + esc(fmtMoney(gbpGoal, 'GBP')) : '') + '</span>' +
+          '<span>·</span>' +
+          '<span>' + activeCount + ' Active · ' + completedCount + ' Completed · ' + archivedCount + ' Archived</span>';
+
+        document.getElementById('heroAttainmentPct').textContent = attainment.toFixed(1) + '%';
+        document.getElementById('heroDonorCount').textContent = String(totalDonors);
+        document.getElementById('heroActivePages').textContent = activeCount + ' / ' + all.length;
+
+        // Governance side stats
+        document.getElementById('statAnonCount').textContent = anonPages + (anonPages === 1 ? ' Page' : ' Pages');
+        document.getElementById('statAnonMeta').textContent = state.publicSafePreview
+          ? 'Masked as "Anonymous Donor"'
+          : 'Auto-masked for volunteers';
+        document.getElementById('statGiftAidVal').textContent = fmtMoney(ukGiftAidUplift, 'GBP');
+        document.getElementById('statGiftAidMeta').textContent = '25% on ' + fmtMoney(gbpRaised, 'GBP') + ' UK walk';
+
+        // Multi-segment Hero Thermometer Track
+        const byCamp = {};
+        all.forEach(function (p) {
+          const cid = p.appealCampaignId || 'other';
+          byCamp[cid] = (byCamp[cid] || 0) + num(p.raisedAmount);
+        });
+
+        const p2pCampaigns = state.campaigns.filter(function (c) {
+          return all.some(function (p) { return p.appealCampaignId === c.id; });
+        });
+
+        const segClasses = ['thermo-seg-water', 'thermo-seg-ye', 'thermo-seg-lit', 'thermo-seg-other'];
+        const dotColors = ['#10b981', '#818cf8', '#f59e0b', '#38bdf8'];
+        const track = document.getElementById('heroThermoTrack');
+        if (track) {
+          const denom = Math.max(nominalGoal, nominalRaised, 1);
+          track.innerHTML = p2pCampaigns.map(function (c, idx) {
+            const amt = byCamp[c.id] || 0;
+            const widthPct = Math.max(2, (amt / denom) * 100);
+            return '<div class="thermo-seg ' + segClasses[idx % segClasses.length] + '" style="width:' + widthPct.toFixed(1) + '%" title="' + esc(c.name) + ': ' + esc(fmtCompact(amt, 'USD')) + '"></div>';
+          }).join('');
+        }
+
+        // Campaign Quick-Filter Pills inside Hero
+        const pillsWrap = document.getElementById('campaignFilterPills');
+        if (pillsWrap) {
+          let html = '<button type="button" class="camp-pill' + (state.filters.campaignId === 'ALL' ? ' active' : '') + '" data-camp="ALL">' +
+            '<span>All Appeals</span><span class="camp-pill-count tabular">' + all.length + '</span></button>';
+          p2pCampaigns.forEach(function (c, idx) {
+            const count = all.filter(function (p) { return p.appealCampaignId === c.id; }).length;
+            const active = state.filters.campaignId === c.id;
+            const shortName = c.name.replace(' P2P Appeal', '').replace(' & Matching Drive', '').replace(' Coalition Appeal', '');
+            html += '<button type="button" class="camp-pill' + (active ? ' active' : '') + '" data-camp="' + esc(c.id) + '">' +
+              '<span class="camp-dot" style="background:' + dotColors[idx % dotColors.length] + '"></span>' +
+              '<span>' + esc(shortName) + '</span>' +
+              '<span class="camp-pill-count tabular">' + count + '</span>' +
+              '</button>';
+          });
+          pillsWrap.innerHTML = html;
+        }
+      }
+
+      function renderPodium() {
+        const stage = document.getElementById('podiumStage');
+        const scopeTag = document.getElementById('podiumScopeTag');
+        if (!stage) return;
+
+        // Top 3 from currently selected campaign (or all if campaign filter is ALL)
+        const pool = state.peerFundraisers
+          .filter(function (p) {
+            return state.filters.campaignId === 'ALL' || p.appealCampaignId === state.filters.campaignId;
+          })
+          .slice()
+          .sort(function (a, b) { return num(b.raisedAmount) - num(a.raisedAmount); });
+
+        const camp = state.filters.campaignId !== 'ALL' ? campaignById(state.filters.campaignId) : null;
+        if (scopeTag) {
+          scopeTag.textContent = (camp ? camp.code + ' · ' : 'All Appeals · ') + 'Top ' + Math.min(3, pool.length) + ' Champions';
+        }
+
+        if (pool.length === 0) {
+          stage.innerHTML = '<div class="podium-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No champion pages in this appeal yet. Launch the first captain page above.</div>';
+          return;
+        }
+
+        // Olympic visual ordering on desktop: #2 Left, #1 Center, #3 Right
+        const top3 = pool.slice(0, 3);
+        const ordered = top3.length === 3
+          ? [{ rank: 2, page: top3[1] }, { rank: 1, page: top3[0] }, { rank: 3, page: top3[2] }]
+          : top3.map(function (p, i) { return { rank: i + 1, page: p }; });
+
+        stage.innerHTML = ordered.map(function (entry) {
+          const p = entry.page;
+          const rank = entry.rank;
+          const pct = calcAttainmentPct(p);
+          const ringPct = Math.min(100, Math.max(0, pct));
+          const r = 34;
+          const circ = 2 * Math.PI * r;
+          const dashOffset = circ * (1 - ringPct / 100);
+          const strokeColor = pct >= 100 ? '#10b981' : (rank === 1 ? '#6854df' : (rank === 2 ? '#4338ca' : '#d97706'));
+          const cap = resolveCaptainDisplay(p);
+          const rankLabels = { 1: '#1 Top Champion', 2: '#2 Runner-Up', 3: '#3 Podium Leader' };
+          const statusTagClass = p.status === 'COMPLETED' ? 'tag-emerald' : (p.status === 'ARCHIVED' ? 'tag-neutral' : 'tag-primary');
+
+          const captainMarkup = cap.masked
+            ? '<span class="podium-captain" title="NFP-023: Legal constituent identity masked in Public / Volunteer Safe Preview">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+                '<span>Anonymous Donor</span>' +
+              '</span>'
+            : '<a href="#/donor-detail/' + encodeURIComponent(p.championDonorId || '') + '" class="podium-captain clickable" data-donor-link="' + esc(p.championDonorId || '') + '">' +
+                '<span>' + esc(cap.name) + '</span>' +
+              '</a>';
+
+          return '<article class="podium-card rank-' + rank + '">' +
+            '<div class="podium-top-row">' +
+              '<span class="rank-medal r' + rank + '">' + rankLabels[rank] + '</span>' +
+              '<div style="display:flex;align-items:center;gap:5px;">' +
+                (cap.isAnonDefault ? '<span class="tag tag-amber">Anon Protected</span>' : '') +
+                '<span class="tag ' + statusTagClass + '">' + esc(p.status) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="podium-body">' +
+              '<div class="radial-wrap" aria-label="' + pct.toFixed(1) + '% of goal achieved">' +
+                '<svg class="radial-svg" viewBox="0 0 80 80">' +
+                  '<circle cx="40" cy="40" r="' + r + '" fill="none" stroke="#e9ecf3" stroke-width="7"></circle>' +
+                  '<circle cx="40" cy="40" r="' + r + '" fill="none" stroke="' + strokeColor + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOffset.toFixed(1) + '"></circle>' +
+                '</svg>' +
+                '<div class="radial-center tabular">' +
+                  '<span class="radial-pct">' + pct.toFixed(0) + '%</span>' +
+                  '<span class="radial-sub">Goal</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="podium-info">' +
+                '<div class="podium-team">' + esc(p.teamName || 'Independent Champion') + '</div>' +
+                captainMarkup +
+                '<div class="podium-page-title" title="' + esc(p.title) + '">' + esc(p.title) + '</div>' +
+                '<div class="podium-amount-row tabular">' +
+                  '<span class="podium-raised">' + esc(fmtMoney(p.raisedAmount, p.currencyCode)) + '</span>' +
+                  '<span class="podium-goal">of ' + esc(fmtMoney(p.goalAmount, p.currencyCode)) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="podium-footer">' +
+              '<span class="soft-credit-note tabular">' +
+                '<span class="tag tag-cobalt">Soft Credit</span>' +
+                '<span>' + num(p.donorCount) + ' hard-credit donors</span>' +
+              '</span>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button type="button" class="btn xs" data-inspect-page="' + esc(p.id) + '">Details</button>' +
+                '<button type="button" class="btn xs primary" data-log-gift="' + esc(p.id) + '" style="color:#ffffff !important;">+ P2P Gift</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        const chips = [];
+        const f = state.filters;
+
+        if (f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: ' + f.status });
+        }
+        if (f.campaignId !== 'ALL') {
+          const c = campaignById(f.campaignId);
+          chips.push({ key: 'campaignId', label: 'Appeal: ' + (c ? c.code : f.campaignId) });
+        }
+        if (f.fundId !== 'ALL') {
+          const fund = fundById(f.fundId);
+          chips.push({ key: 'fundId', label: 'Fund: ' + (fund ? fund.fundCode : f.fundId) });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('has-filters');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('has-filters');
+        bar.innerHTML =
+          '<span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' + esc(c.label) +
+              '<button type="button" data-remove-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">&times;</button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderLeaderboardCards() {
+        const grid = document.getElementById('leaderboardGrid');
+        const empty = document.getElementById('leaderboardEmpty');
+        const countEl = document.getElementById('filteredResultCount');
+        if (!grid || !empty) return;
+
+        const rows = getFilteredPages();
+        if (countEl) {
+          countEl.textContent = 'Showing ' + rows.length + ' of ' + state.peerFundraisers.length + ' pages';
+        }
+
+        if (rows.length === 0) {
+          grid.innerHTML = '';
+          empty.style.display = 'block';
+          return;
+        }
+
+        empty.style.display = 'none';
+        grid.innerHTML = rows.map(function (p, idx) {
+          const cap = resolveCaptainDisplay(p);
+          const camp = campaignById(p.appealCampaignId);
+          const evt = eventById(p.eventId);
+          const fund = fundById(p.restrictedFundId);
+          const pct = calcAttainmentPct(p);
+          const barWidth = Math.min(100, Math.max(0, pct));
+          const avgGift = num(p.donorCount) > 0 ? num(p.raisedAmount) / num(p.donorCount) : 0;
+          const isGiftAid = p.currencyCode === 'GBP' || Boolean(cap.donor && cap.donor.ukGiftAidActive);
+          const giftAidUplift = isGiftAid ? num(p.raisedAmount) * 0.25 : 0;
+          const statusClass = p.status === 'COMPLETED' ? 'tag-emerald' : (p.status === 'ARCHIVED' ? 'tag-neutral' : 'tag-primary');
+          const pctTone = pct >= 100 ? '' : (pct >= 75 ? ' mid' : ' low');
+
+          const captainLine = cap.masked
+            ? '<span class="anon-badge-inline" title="Anonymous Default enabled — masked for public & volunteer views">' +
+                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+                'Anonymous Donor' +
+              '</span>'
+            : '<a href="#/donor-detail/' + encodeURIComponent(p.championDonorId || '') + '" class="captain-link" data-donor-link="' + esc(p.championDonorId || '') + '">' +
+                esc(cap.name) +
+              '</a>' +
+              (cap.donor ? ' <span class="mono" style="font-size:11px;color:var(--muted);">(' + esc(cap.donor.constituentCode) + ')</span>' : '');
+
+          return '<article class="p2p-card' + (cap.masked ? ' is-anon-masked' : '') + '" data-record-code="' + esc(p.pageSlug) + '">' +
+            '<div class="p2p-card-top">' +
+              '<div class="p2p-rank-team">' +
+                '<span class="rank-index tabular">#' + (idx + 1) + '</span>' +
+                '<span class="tag tag-cobalt">' + esc(p.teamName || 'Solo Captain') + '</span>' +
+                (isGiftAid ? '<span class="tag tag-emerald">UK Gift Aid +25%</span>' : '') +
+                (cap.isAnonDefault ? '<span class="tag tag-amber">Anon Default</span>' : '') +
+              '</div>' +
+              '<span class="tag ' + statusClass + '">' + esc(p.status) + '</span>' +
+            '</div>' +
+
+            '<div>' +
+              '<button type="button" class="p2p-title-btn" data-inspect-page="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
+              '<div class="p2p-captain-line">' +
+                '<span>Captain:</span>' +
+                captainLine +
+                '<span>·</span>' +
+                '<span>Soft-Credit Champion</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="canonical-chips">' +
+              (camp ? '<span class="tag tag-neutral">' + esc(camp.code) + ' · ' + esc(camp.name) + '</span>' : '') +
+              (evt ? '<span class="tag tag-teal">' + esc(evt.name) + '</span>' : '') +
+              (fund ? '<a href="#/restricted-funds" class="tag tag-primary" data-route="restricted-funds">' + esc(fund.fundCode) + ' · ' + esc(fund.name) + '</a>' : '') +
+            '</div>' +
+
+            '<div class="goal-meter-block tabular">' +
+              '<div class="goal-numbers-row">' +
+                '<div>' +
+                  '<span class="goal-raised-val">' + esc(fmtMoney(p.raisedAmount, p.currencyCode)) + '</span>' +
+                  '<span class="goal-target-val">of ' + esc(fmtMoney(p.goalAmount, p.currencyCode)) + ' goal</span>' +
+                '</div>' +
+                '<span class="goal-pct-badge' + pctTone + '">' + pct.toFixed(1) + '%</span>' +
+              '</div>' +
+              '<div class="goal-bar-track">' +
+                '<div class="goal-bar-fill' + (pct >= 100 ? ' exceeded' : '') + '" style="width:' + barWidth.toFixed(1) + '%"></div>' +
+              '</div>' +
+              '<div class="goal-sub-stats">' +
+                '<span>' + num(p.donorCount) + ' hard-credit donors · Avg ' + esc(fmtMoney(avgGift, p.currencyCode)) + '</span>' +
+                (isGiftAid
+                  ? '<span style="color:var(--emerald);font-weight:600;">+ ' + esc(fmtMoney(giftAidUplift, p.currencyCode)) + ' Gift Aid Reclaim</span>'
+                  : '<span>Zero GL double-count</span>') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="slug-row">' +
+              '<span class="slug-text">/give/' + esc(p.pageSlug) + '</span>' +
+              '<button type="button" class="btn xs" data-copy-slug="' + esc(p.pageSlug) + '">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                '<span>Copy Link</span>' +
+              '</button>' +
+            '</div>' +
+
+            '<div class="p2p-card-actions">' +
+              '<button type="button" class="btn sm emerald" data-log-gift="' + esc(p.id) + '" style="color:#ffffff !important;">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+                '<span>Log P2P Gift</span>' +
+              '</button>' +
+              '<div class="p2p-action-right">' +
+                '<button type="button" class="btn sm" data-edit-page="' + esc(p.id) + '">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+                  '<span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn icon-only danger-ghost" data-delete-page="' + esc(p.id) + '" title="Delete" aria-label="Delete">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderCampaignRollups() {
+        const grid = document.getElementById('campaignRollupGrid');
+        const evtGrid = document.getElementById('linkedEventsGrid');
+        if (!grid || !evtGrid) return;
+
+        const p2pCamps = state.campaigns.filter(function (c) {
+          return state.peerFundraisers.some(function (p) { return p.appealCampaignId === c.id; }) || c.type === 'PEER_TO_PEER';
+        });
+
+        grid.innerHTML = p2pCamps.map(function (c) {
+          const pages = state.peerFundraisers.filter(function (p) { return p.appealCampaignId === c.id; });
+          const raised = pages.reduce(function (s, p) { return s + num(p.raisedAmount); }, 0);
+          const goal = pages.reduce(function (s, p) { return s + num(p.goalAmount); }, 0);
+          const donors = pages.reduce(function (s, p) { return s + num(p.donorCount); }, 0);
+          const budget = num(c.budget);
+          const costPerDollar = raised > 0 ? budget / raised : 0;
+          const roiMultiple = budget > 0 ? raised / budget : 0;
+          const pct = goal > 0 ? Math.min(100, (raised / goal) * 100) : 0;
+
+          return '<article class="appeal-card">' +
+            '<div class="appeal-head">' +
+              '<div>' +
+                '<span class="tag tag-primary mono">' + esc(c.code) + '</span>' +
+                '<h4 class="appeal-name">' + esc(c.name) + '</h4>' +
+              '</div>' +
+              '<span class="tag ' + (c.status === 'ACTIVE' ? 'tag-emerald' : 'tag-neutral') + '">' + esc(c.status) + '</span>' +
+            '</div>' +
+            '<p class="appeal-desc">' + esc(c.description || c.objective) + '</p>' +
+            '<div class="roi-metrics-row tabular">' +
+              '<div>' +
+                '<div class="roi-cell-label">P2P Raised</div>' +
+                '<div class="roi-cell-val">' + esc(fmtCompact(raised, 'USD')) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="roi-cell-label">Budget</div>' +
+                '<div class="roi-cell-val">' + esc(fmtCompact(budget, 'USD')) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="roi-cell-label">Cost / $1</div>' +
+                '<div class="roi-cell-val" style="color:' + (costPerDollar <= 0.35 ? 'var(--emerald)' : 'var(--amber)') + ';">$' + costPerDollar.toFixed(2) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:5px;" class="tabular">' +
+                '<span>' + pages.length + ' captain pages · ' + donors + ' donors</span>' +
+                '<span>' + roiMultiple.toFixed(1) + 'x P2P yield · ' + pct.toFixed(0) + '% of goal</span>' +
+              '</div>' +
+              '<div class="goal-bar-track"><div class="goal-bar-fill' + (pct >= 100 ? ' exceeded' : '') + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="button" class="btn xs" data-filter-from-rollup="' + esc(c.id) + '">Filter Leaderboard to ' + esc(c.code) + ' →</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        const linkedEvents = state.events.filter(function (e) {
+          return state.peerFundraisers.some(function (p) { return p.eventId === e.id; }) || e.type === 'HYBRID';
+        });
+
+        evtGrid.innerHTML = linkedEvents.map(function (e) {
+          const pages = state.peerFundraisers.filter(function (p) { return p.eventId === e.id; });
+          const raised = pages.reduce(function (s, p) { return s + num(p.raisedAmount); }, 0);
+          const currency = pages[0] ? pages[0].currencyCode : 'USD';
+          return '<article class="event-card">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<strong style="font-family:var(--font-display);font-size:14.5px;color:var(--ink);">' + esc(e.name) + '</strong>' +
+              '<span class="tag tag-teal">' + esc(e.type) + ' · ' + esc(e.status) + '</span>' +
+            '</div>' +
+            '<p style="margin:0;font-size:12px;color:var(--muted);">' + esc(e.description) + '</p>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;margin-top:4px;" class="tabular">' +
+              '<span><strong>' + pages.length + '</strong> linked P2P pages · Raised <strong>' + esc(fmtMoney(raised, currency)) + '</strong></span>' +
+              '<span class="tag tag-neutral">Date: ' + esc(fmtDate(e.startAt)) + ' · Cap ' + num(e.capacity) + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderHonorRoll() {
+        const list = document.getElementById('honorRollList');
+        if (!list) return;
+        const rows = state.peerFundraisers.slice().sort(function (a, b) {
+          return num(b.raisedAmount) - num(a.raisedAmount);
+        });
+
+        list.innerHTML = rows.map(function (p, i) {
+          const cap = resolveCaptainDisplay(p);
+          const camp = campaignById(p.appealCampaignId);
+          const pct = calcAttainmentPct(p);
+          return '<div class="honor-row' + (cap.masked ? ' masked' : '') + '">' +
+            '<div class="rank-index tabular" style="text-align:center;">#' + (i + 1) + '</div>' +
+            '<div style="min-width:0;">' +
+              '<div style="font-family:var(--font-display);font-weight:700;font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                '<span>' + esc(cap.name) + '</span>' +
+                (cap.masked ? '<span class="tag tag-amber">Masked by NFP-023</span>' : (cap.isAnonDefault ? '<span class="tag tag-rose">Finance Only — Mask Before Publish</span>' : '')) +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + esc(p.teamName || 'Community Champion') + ' · ' + esc(p.title) + '</div>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);" class="tabular">' +
+              '<div>' + esc(camp ? camp.name : 'General Appeal') + '</div>' +
+              '<div class="mono" style="font-size:11px;">/give/' + esc(p.pageSlug) + '</div>' +
+            '</div>' +
+            '<div style="text-align:right;" class="tabular">' +
+              '<div style="font-family:var(--font-display);font-weight:800;font-size:15.5px;color:var(--ink);">' + esc(fmtMoney(p.raisedAmount, p.currencyCode)) + '</div>' +
+              '<div style="font-size:11.5px;color:var(--emerald);font-weight:600;">' + pct.toFixed(1) + '% · ' + num(p.donorCount) + ' donors</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // Create / Edit P2P Page Modal
+      // =========================================================================
+      function populatePageFormSelects() {
+        const champSel = document.getElementById('formChampionId');
+        const campSel = document.getElementById('formCampaignId');
+        const fundSel = document.getElementById('formFundId');
+        const evtSel = document.getElementById('formEventId');
+
+        champSel.innerHTML = state.donors.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.displayName) + ' (' + esc(d.constituentCode) + ')' + (d.isAnonymousDefault ? ' [Anonymous Default]' : '') + '</option>';
+        }).join('');
+
+        campSel.innerHTML = state.campaigns.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.code) + ' — ' + esc(c.name) + '</option>';
+        }).join('');
+
+        fundSel.innerHTML = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.fundCode) + ' — ' + esc(f.name) + '</option>';
+        }).join('');
+
+        evtSel.innerHTML = '<option value="">None — Standalone Online Appeal</option>' +
+          state.events.map(function (e) {
+            return '<option value="' + esc(e.id) + '">' + esc(e.name) + ' (' + esc(e.type) + ')</option>';
+          }).join('');
+      }
+
+      function updateChampionPrivacyHint() {
+        const id = document.getElementById('formChampionId').value;
+        const donor = donorById(id);
+        const hint = document.getElementById('formChampionPrivacyHint');
+        if (!hint) return;
+        if (donor && donor.isAnonymousDefault) {
+          hint.textContent = 'Anonymous Default active: public & volunteer views will display "Anonymous Donor".';
+          hint.style.color = '#b45309';
+        } else if (donor && donor.ukGiftAidActive) {
+          hint.textContent = 'UK Gift Aid declaration signed ' + fmtDate(donor.ukGiftAidSignedAt) + ' (+25% HMRC uplift eligible).';
+          hint.style.color = '#047857';
+        } else {
+          hint.textContent = 'Captain earns soft credit; individual givers earn legal hard credit.';
+          hint.style.color = '#6e798f';
+        }
+      }
+
+      function openPageFormModal(editId) {
+        populatePageFormSelects();
+        const isEdit = Boolean(editId);
+        const page = isEdit ? state.peerFundraisers.find(function (p) { return p.id === editId; }) : null;
+
+        document.getElementById('pageFormTitle').textContent = isEdit ? 'Edit Peer-to-Peer Captain Page' : 'Launch Volunteer Captain Page';
+        document.getElementById('btnSavePage').textContent = isEdit ? 'Save Changes' : 'Launch Captain Page';
+        document.getElementById('formPageId').value = page ? page.id : '';
+        document.getElementById('formTitle').value = page ? page.title : '';
+        document.getElementById('formTeamName').value = page ? (page.teamName || '') : '';
+        document.getElementById('formSlug').value = page ? page.pageSlug : '';
+        document.getElementById('formSlugPreview').textContent = '/give/' + (page ? page.pageSlug : '...');
+        document.getElementById('formGoalAmount').value = page ? num(page.goalAmount) : 10000;
+        document.getElementById('formRaisedAmount').value = page ? num(page.raisedAmount) : 0;
+        document.getElementById('formCurrency').value = page ? (page.currencyCode || 'USD') : 'USD';
+        document.getElementById('formStatus').value = page ? (page.status || 'ACTIVE') : 'ACTIVE';
+
+        if (page) {
+          document.getElementById('formChampionId').value = page.championDonorId || '';
+          document.getElementById('formCampaignId').value = page.appealCampaignId || '';
+          document.getElementById('formFundId').value = page.restrictedFundId || '';
+          document.getElementById('formEventId').value = page.eventId || '';
+        } else {
+          const waterCamp = state.campaigns.find(function (c) { return c.code === 'CMP-2026-WATER'; });
+          if (waterCamp) document.getElementById('formCampaignId').value = waterCamp.id;
+        }
+
+        updateChampionPrivacyHint();
+        document.getElementById('pageFormModal').classList.add('open');
+      }
+
+      async function handlePageFormSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSavePage');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+          const editId = document.getElementById('formPageId').value.trim();
+          const title = document.getElementById('formTitle').value.trim();
+          const slug = slugify(document.getElementById('formSlug').value || title);
+          const payload = {
+            title: title,
+            teamName: document.getElementById('formTeamName').value.trim(),
+            pageSlug: slug,
+            championDonorId: document.getElementById('formChampionId').value,
+            appealCampaignId: document.getElementById('formCampaignId').value,
+            restrictedFundId: document.getElementById('formFundId').value,
+            eventId: document.getElementById('formEventId').value || null,
+            goalAmount: Number(Number(document.getElementById('formGoalAmount').value || 0).toFixed(2)),
+            raisedAmount: Number(Number(document.getElementById('formRaisedAmount').value || 0).toFixed(2)),
+            currencyCode: document.getElementById('formCurrency').value,
+            status: document.getElementById('formStatus').value
+          };
+
+          if (editId) {
+            const idx = state.peerFundraisers.findIndex(function (p) { return p.id === editId; });
+            const existing = idx >= 0 ? state.peerFundraisers[idx] : {};
+            const updated = Object.assign({}, existing, payload, { version: num(existing.version) + 1 });
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.usingLiveApi) {
+              await window.rapiderApi.updateById('IndPeerFundraiser', editId, payload);
+              clearSwrCache();
+            }
+            if (idx >= 0) state.peerFundraisers[idx] = updated;
+            toast('Updated captain page "' + title + '"', 'success');
+          } else {
+            const newRec = Object.assign({
+              id: 'p2p-local-' + Date.now(),
+              donorCount: payload.raisedAmount > 0 ? 1 : 0,
+              version: 1,
+              isDeleted: false
+            }, payload);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function' && state.usingLiveApi) {
+              const created = await window.rapiderApi.create('IndPeerFundraiser', newRec);
+              clearSwrCache();
+              state.peerFundraisers.unshift(created && created.id ? created : newRec);
+            } else {
+              state.peerFundraisers.unshift(newRec);
+            }
+            toast('Launched new captain page "' + title + '"', 'success');
+          }
+
+          document.getElementById('pageFormModal').classList.remove('open');
+          renderAll();
+        } catch (err) {
+          toast('Unable to save captain page: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      // =========================================================================
+      // Log P2P Gift Modal (Hard Giver + Soft Captain + Quid-Pro-Quo FMV)
+      // =========================================================================
+      function updateGiftImpactPreview() {
+        const pageId = document.getElementById('giftPageSelect').value;
+        const donorId = document.getElementById('giftDonorSelect').value;
+        const tender = document.getElementById('giftTenderSelect').value;
+        const gross = num(document.getElementById('giftGrossInput').value);
+        const fmv = num(document.getElementById('giftFmvInput').value);
+        const page = state.peerFundraisers.find(function (p) { return p.id === pageId; });
+        const giver = donorById(donorId);
+        const cap = page ? resolveCaptainDisplay(page) : { name: '—' };
+        const fund = page ? fundById(page.restrictedFundId) : null;
+        const cur = page ? (page.currencyCode || 'USD') : 'USD';
+        const deductible = tender === 'DAF_GRANT' ? 0 : Math.max(0, gross - fmv);
+        const isGiftAid = cur === 'GBP' || Boolean(giver && giver.ukGiftAidActive);
+
+        const box = document.getElementById('giftImpactSummary');
+        if (!box) return;
+        box.innerHTML =
+          '<div class="impact-row"><span>Legal Hard Credit (Tax Receipt Owner)</span><strong>' + esc(giver ? giver.displayName : '—') + ' · ' + esc(fmtMoney(gross, cur)) + '</strong></div>' +
+          '<div class="impact-row"><span>Captain Soft Credit (Zero GL Double-Count)</span><strong style="color:var(--primary);">' + esc(cap.name) + ' · ' + esc(fmtMoney(gross, cur)) + '</strong></div>' +
+          '<div class="impact-row"><span>Designated Fund (100% Conservation)</span><strong>' + esc(fund ? fund.fundCode + ' · ' + fund.name : 'General Fund') + '</strong></div>' +
+          '<div class="impact-row" style="padding-top:6px;border-top:1px solid var(--border);">' +
+            '<span>Net Tax-Deductible Amount ' + (tender === 'DAF_GRANT' ? '(IRS DAF Rule)' : '(Gross − FMV)') + '</span>' +
+            '<strong style="color:' + (tender === 'DAF_GRANT' ? 'var(--amber)' : 'var(--emerald)') + ';">' + esc(fmtMoney(deductible, cur)) + '</strong>' +
+          '</div>' +
+          (isGiftAid && deductible > 0
+            ? '<div class="impact-row"><span>UK HMRC Gift Aid +25% Reclaim</span><strong style="color:var(--emerald);">+ ' + esc(fmtMoney(deductible * 0.25, cur)) + '</strong></div>'
+            : '');
+      }
+
+      function openLogGiftModal(preselectedPageId) {
+        const pageSel = document.getElementById('giftPageSelect');
+        const donorSel = document.getElementById('giftDonorSelect');
+
+        pageSel.innerHTML = state.peerFundraisers.map(function (p) {
+          const cap = resolveCaptainDisplay(p);
+          return '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (Captain: ' + esc(cap.name) + ')</option>';
+        }).join('');
+
+        donorSel.innerHTML = state.donors.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.displayName) + ' (' + esc(d.constituentCode) + ')</option>';
+        }).join('');
+
+        if (preselectedPageId) {
+          pageSel.value = preselectedPageId;
+        }
+
+        const selectedPage = state.peerFundraisers.find(function (p) { return p.id === pageSel.value; });
+        const evt = selectedPage ? eventById(selectedPage.eventId) : null;
+        document.getElementById('giftFmvInput').value = evt && evt.fmvDefault ? Number(evt.fmvDefault).toFixed(2) : '0.00';
+        document.getElementById('giftGrossInput').value = '250.00';
+        document.getElementById('giftTenderSelect').value = 'CARD_ACH';
+        document.getElementById('giftAnonCheck').checked = false;
+
+        updateGiftImpactPreview();
+        document.getElementById('logGiftModal').classList.add('open');
+      }
+
+      async function handleLogGiftSubmit(e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitP2PGift');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Recording...';
+
+        try {
+          const pageId = document.getElementById('giftPageSelect').value;
+          const donorId = document.getElementById('giftDonorSelect').value;
+          const tender = document.getElementById('giftTenderSelect').value;
+          const gross = Number(Number(document.getElementById('giftGrossInput').value || 0).toFixed(2));
+          const fmv = Number(Number(document.getElementById('giftFmvInput').value || 0).toFixed(2));
+          const isAnon = document.getElementById('giftAnonCheck').checked;
+          const page = state.peerFundraisers.find(function (p) { return p.id === pageId; });
+          if (!page) throw new Error('Selected captain page not found.');
+
+          const fund = fundById(page.restrictedFundId);
+          const captain = donorById(page.championDonorId);
+          const deductible = tender === 'DAF_GRANT' ? 0 : Math.max(0, Number((gross - fmv).toFixed(2)));
+          const giftNum = 'GFT-2026-' + String(4191 + state.gifts.length);
+
+          const giftPayload = {
+            giftNumber: giftNum,
+            receivedAt: new Date().toISOString(),
+            tenderType: tender,
+            grossAmount: gross,
+            fairMarketBenefitAmount: fmv,
+            taxDeductibleAmount: deductible,
+            currencyCode: page.currencyCode || 'USD',
+            hardCreditDonorId: donorId,
+            peerFundraiserId: page.id,
+            appealCampaignId: page.appealCampaignId,
+            eventId: page.eventId || null,
+            fundAllocationsJson: fund ? [{ fundId: fund.id, fundCode: fund.fundCode, fundName: fund.name, amount: gross, percentage: 100 }] : [],
+            softCreditsJson: captain ? [{ donorId: captain.id, donorName: captain.displayName, role: 'P2P_CAPTAIN', amount: gross }] : [],
+            tributeType: 'NONE',
+            isAnonymous: isAnon,
+            acknowledgmentStatus: 'UNACKNOWLEDGED',
+            glPostingStatus: 'POSTED_TO_GL',
+            status: 'SETTLED',
+            version: 1,
+            isDeleted: false
+          };
+
+          const newRaised = Number((num(page.raisedAmount) + gross).toFixed(2));
+          const newDonorCount = num(page.donorCount) + 1;
+
+          if (window.rapiderApi && state.usingLiveApi) {
+            if (typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('IndGiftTransaction', giftPayload);
+            }
+            if (typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndPeerFundraiser', page.id, {
+                raisedAmount: newRaised,
+                donorCount: newDonorCount
+              });
+            }
+            clearSwrCache();
+          }
+
+          page.raisedAmount = newRaised;
+          page.donorCount = newDonorCount;
+          state.gifts.unshift(Object.assign({ id: 'gft-local-' + Date.now() }, giftPayload));
+
+          document.getElementById('logGiftModal').classList.remove('open');
+          toast('Recorded ' + giftNum + ' (' + fmtMoney(gross, page.currencyCode) + ') — captain soft credit updated!', 'success');
+          renderAll();
+          if (state.inspectedPageId === page.id) openPageInspector(page.id);
+        } catch (err) {
+          toast('Failed to record P2P gift: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      }
+
+      // =========================================================================
+      // Delete Confirmation Flow (#rapiderConfirmOkBtn)
+      // =========================================================================
+      function openDeleteConfirm(pageId) {
+        const page = state.peerFundraisers.find(function (p) { return p.id === pageId; });
+        if (!page) return;
+        state.pendingDeleteId = pageId;
+        document.getElementById('confirmTitle').textContent = 'Delete "' + page.title + '"?';
+        document.getElementById('confirmMessage').textContent =
+          'This removes the peer-to-peer page (/give/' + page.pageSlug + ') from active leaderboards. Existing settled gifts remain preserved in the Gift & DAF Ledger.';
+        document.getElementById('rapiderConfirmModal').classList.add('open');
+      }
+
+      async function confirmDeletePage() {
+        const id = state.pendingDeleteId;
+        if (!id) return;
+        const btn = document.getElementById('rapiderConfirmOkBtn');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Deleting...';
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && state.usingLiveApi) {
+            await window.rapiderApi.deleteById('IndPeerFundraiser', id);
+            clearSwrCache();
+          }
+          state.peerFundraisers = state.peerFundraisers.filter(function (p) { return p.id !== id; });
+          document.getElementById('rapiderConfirmModal').classList.remove('open');
+          toast('Peer-to-peer captain page removed.', 'success');
+          renderAll();
+        } catch (err) {
+          toast('Could not delete page: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+          state.pendingDeleteId = null;
+        }
+      }
+
+      // =========================================================================
+      // Captain Page Slide-Over Inspector
+      // =========================================================================
+      function openPageInspector(pageId) {
+        const page = state.peerFundraisers.find(function (p) { return p.id === pageId; });
+        if (!page) return;
+        state.inspectedPageId = pageId;
+        const cap = resolveCaptainDisplay(page);
+        const camp = campaignById(page.appealCampaignId);
+        const evt = eventById(page.eventId);
+        const fund = fundById(page.restrictedFundId);
+        const pct = calcAttainmentPct(page);
+        const linkedGifts = state.gifts.filter(function (g) { return g.peerFundraiserId === page.id; });
+
+        document.getElementById('inspectorTitle').textContent = page.title;
+        document.getElementById('inspectorSub').textContent = '/give/' + page.pageSlug + ' · ' + (page.teamName || 'Solo Captain');
+
+        const body = document.getElementById('inspectorBody');
+        body.innerHTML =
+          '<div class="impact-box tabular">' +
+            '<div class="impact-row"><span>Captain Recognition (' + (state.publicSafePreview ? 'Public Preview' : 'Finance View') + ')</span><strong>' + esc(cap.name) + '</strong></div>' +
+            '<div class="impact-row"><span>Raised / Goal</span><strong>' + esc(fmtMoney(page.raisedAmount, page.currencyCode)) + ' / ' + esc(fmtMoney(page.goalAmount, page.currencyCode)) + ' (' + pct.toFixed(1) + '%)</strong></div>' +
+            '<div class="impact-row"><span>Participating Donors</span><strong>' + num(page.donorCount) + ' hard-credit givers</strong></div>' +
+            '<div class="impact-row"><span>Appeal Campaign</span><strong>' + esc(camp ? camp.code + ' · ' + camp.name : '—') + '</strong></div>' +
+            '<div class="impact-row"><span>Designated Fund</span><strong>' + esc(fund ? fund.fundCode + ' · ' + fund.name : '—') + '</strong></div>' +
+            (evt ? '<div class="impact-row"><span>Linked Event</span><strong>' + esc(evt.name) + '</strong></div>' : '') +
+          '</div>' +
+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn sm emerald" data-log-gift="' + esc(page.id) + '" style="color:#ffffff !important;">+ Log P2P Gift</button>' +
+            '<button type="button" class="btn sm" data-copy-slug="' + esc(page.pageSlug) + '">Copy Shareable Slug</button>' +
+            (!cap.masked && page.championDonorId
+              ? '<a href="#/donor-detail/' + encodeURIComponent(page.championDonorId) + '" class="btn sm" data-donor-link="' + esc(page.championDonorId) + '">Open Captain 360 →</a>'
+              : '<span class="tag tag-amber">Profile link masked in Public Preview</span>') +
+          '</div>' +
+
+          '<div>' +
+            '<h4 style="margin:6px 0 8px;font-family:var(--font-display);font-size:14px;">Verified Linked P2P Gifts (' + linkedGifts.length + ')</h4>' +
+            (linkedGifts.length === 0
+              ? '<div style="padding:14px;border:1px dashed var(--border-strong);border-radius:10px;font-size:12.5px;color:var(--muted);">Summary rollup synced from online giving portal. Click "+ Log P2P Gift" to record a new itemized gift into the ledger.</div>'
+              : linkedGifts.map(function (g) {
+                  const giver = donorById(g.hardCreditDonorId);
+                  const giverLabel = (g.isAnonymous && state.publicSafePreview) ? 'Anonymous Donor' : (giver ? giver.displayName : 'Supporter');
+                  return '<div style="padding:11px 13px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;" class="tabular">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                      '<span class="mono" style="font-size:12px;font-weight:700;color:var(--primary);">' + esc(g.giftNumber) + '</span>' +
+                      '<strong>' + esc(fmtMoney(g.grossAmount, g.currencyCode)) + '</strong>' +
+                    '</div>' +
+                    '<div style="font-size:12px;color:var(--muted);margin-top:3px;">Hard Credit: ' + esc(giverLabel) + ' · Deductible: ' + esc(fmtMoney(g.taxDeductibleAmount, g.currencyCode)) + (num(g.fairMarketBenefitAmount) > 0 ? ' (−' + esc(fmtMoney(g.fairMarketBenefitAmount, g.currencyCode)) + ' FMV)' : '') + '</div>' +
+                  '</div>';
+                }).join('')) +
+          '</div>';
+
+        document.getElementById('pageInspectorDrawer').classList.add('open');
+      }
+
+      // =========================================================================
+      // Grounded AI P2P & Appeals Copilot
+      // =========================================================================
+      function buildGroundedCopilotReply(prompt) {
+        const q = prompt.toLowerCase();
+        const ranked = state.peerFundraisers.slice().sort(function (a, b) {
+          return calcAttainmentPct(b) - calcAttainmentPct(a);
+        });
+
+        if (q.includes('anon') || q.includes('mask') || q.includes('nfp-023') || q.includes('privacy')) {
+          const protectedPages = state.peerFundraisers.filter(isPageAnonymousProtected);
+          if (protectedPages.length === 0) {
+            return 'All active peer-to-peer pages currently belong to constituents with public recognition enabled (0 anonymous-default captains).';
+          }
+          return '<strong>NFP-023 Anonymous Masking Audit:</strong> Found <strong>' + protectedPages.length + '</strong> page(s) requiring strict public/volunteer masking:<br><br>' +
+            protectedPages.map(function (p) {
+              const cap = resolveCaptainDisplay(p);
+              return '• <strong>' + esc(p.title) + '</strong> (<span class="mono">/give/' + esc(p.pageSlug) + '</span>) — Team: ' + esc(p.teamName) + ', Raised: <strong>' + esc(fmtMoney(p.raisedAmount, p.currencyCode)) + '</strong> across ' + num(p.donorCount) + ' donors. Display identity in current mode: <strong>' + esc(cap.name) + '</strong>.';
+            }).join('<br>') +
+            '<br><br><em>Policy:</em> Toggle <strong>Public / Volunteer Safe Preview</strong> on to verify that legal names never render on public honor rolls or volunteer exports.';
+        }
+
+        if (q.includes('gift aid') || q.includes('soft credit') || q.includes('uk')) {
+          const usdSoft = state.peerFundraisers.filter(function (p) { return p.currencyCode !== 'GBP'; }).reduce(function (s, p) { return s + num(p.raisedAmount); }, 0);
+          const gbpSoft = state.peerFundraisers.filter(function (p) { return p.currencyCode === 'GBP'; }).reduce(function (s, p) { return s + num(p.raisedAmount); }, 0);
+          const giftAid = gbpSoft * 0.25;
+          return '<strong>Captain Soft-Credit &amp; UK Gift Aid Summary:</strong><br><br>' +
+            '• Total P2P Captain Soft Credits: <strong>' + esc(fmtMoney(usdSoft, 'USD')) + '</strong> + <strong>' + esc(fmtMoney(gbpSoft, 'GBP')) + '</strong> (zero GL revenue double-counting — legal hard credits belong strictly to individual givers).<br>' +
+            '• UK Gift Aid 25% Basic-Rate Reclaim Potential: <strong>' + esc(fmtMoney(giftAid, 'GBP')) + '</strong> on GBP P2P pages led by Eleanor Whitmore (valid HMRC declaration signed Mar 14, 2024).';
+        }
+
+        if (q.includes('roi') || q.includes('cost') || q.includes('campaign')) {
+          const lines = state.campaigns.filter(function (c) {
+            return state.peerFundraisers.some(function (p) { return p.appealCampaignId === c.id; });
+          }).map(function (c) {
+            const pages = state.peerFundraisers.filter(function (p) { return p.appealCampaignId === c.id; });
+            const raised = pages.reduce(function (s, p) { return s + num(p.raisedAmount); }, 0);
+            const cpd = raised > 0 ? num(c.budget) / raised : 0;
+            return '• <strong>' + esc(c.code) + ' (' + esc(c.name) + ')</strong>: ' + pages.length + ' pages raised <strong>' + esc(fmtMoney(raised, 'USD')) + '</strong> vs. ' + esc(fmtMoney(c.budget, 'USD')) + ' budget → <strong>$' + cpd.toFixed(2) + '</strong> cost-to-raise-a-dollar.';
+          });
+          return '<strong>Appeal Campaign P2P ROI Breakdown:</strong><br><br>' + lines.join('<br>');
+        }
+
+        // Default: Ranked by % of goal achieved
+        return '<strong>Peer-to-Peer Captains Ranked by % of Goal Achieved:</strong><br><br>' +
+          ranked.map(function (p, i) {
+            const cap = resolveCaptainDisplay(p);
+            const pct = calcAttainmentPct(p);
+            return (i + 1) + '. <strong>' + esc(cap.name) + '</strong> (' + esc(p.teamName || 'Solo') + ') — <strong>' + pct.toFixed(1) + '%</strong> (' + esc(fmtMoney(p.raisedAmount, p.currencyCode)) + ' / ' + esc(fmtMoney(p.goalAmount, p.currencyCode)) + ', ' + num(p.donorCount) + ' donors, ' + esc(p.status) + ')';
+          }).join('<br>') +
+          '<br><br><em>Highlight:</em> Dr. Maya Lin has exceeded 100% goal attainment (112.0%), while Marcus Okafor is only $1,150.00 away from crossing 100%.';
+      }
+
+      function sendCopilotQuery(promptText) {
+        const clean = String(promptText || '').trim();
+        if (!clean) return;
+        const thread = document.getElementById('copilotThread');
+        if (!thread) return;
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'copilot-msg user';
+        userMsg.textContent = clean;
+        thread.appendChild(userMsg);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'nonprofit-donor-and-fundraising-management',
+            route: 'peer-fundraisers',
+            prompt: clean,
+            publicSafePreview: state.publicSafePreview
+          });
+        }
+
+        const replyMsg = document.createElement('div');
+        replyMsg.className = 'copilot-msg assistant';
+        replyMsg.innerHTML = buildGroundedCopilotReply(clean);
+        thread.appendChild(replyMsg);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      // =========================================================================
+      // Event Wiring
+      // =========================================================================
+      function clearAllFilters() {
+        state.filters.search = '';
+        state.filters.status = 'ALL';
+        state.filters.campaignId = 'ALL';
+        state.filters.fundId = 'ALL';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('fundFilterSelect').value = 'ALL';
+        document.querySelectorAll('#statusSegGroup .status-pill-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.status === 'ALL');
+        });
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          const isActive = btn.dataset.view === viewName;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        document.getElementById('viewLeaderboard').style.display = viewName === 'leaderboard' ? 'block' : 'none';
+        document.getElementById('filterToolbar').style.display = viewName === 'leaderboard' ? 'flex' : 'none';
+        document.getElementById('viewRollups').classList.toggle('active', viewName === 'rollups');
+        document.getElementById('viewHonorRoll').classList.toggle('active', viewName === 'honor-roll');
+      }
+
+      function togglePrivacyPreview(forceVal) {
+        state.publicSafePreview = typeof forceVal === 'boolean' ? forceVal : !state.publicSafePreview;
+        renderAll();
+        toast(
+          state.publicSafePreview
+            ? 'Public / Volunteer Safe Preview ON — anonymous captains masked.'
+            : 'Returned to Internal Finance View.',
+          state.publicSafePreview ? 'warning' : 'info'
+        );
+      }
+
+      function bindEvents() {
+        // Mobile sidebar menu
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Sidebar & Route navigation
+        document.addEventListener('click', function (e) {
+          const routeLink = e.target.closest('a[data-route]');
+          if (routeLink) {
+            e.preventDefault();
+            navigateTo(routeLink.dataset.route);
+            return;
+          }
+          const donorLink = e.target.closest('a[data-donor-link]');
+          if (donorLink) {
+            e.preventDefault();
+            navigateTo('donor-detail', donorLink.dataset.donorLink);
+            return;
+          }
+        });
+
+        // Header & Privacy actions
+        document.getElementById('toggleAnonymousPreview').addEventListener('click', function () { togglePrivacyPreview(); });
+        document.getElementById('btnExitPublicPreview').addEventListener('click', function () { togglePrivacyPreview(false); });
+        document.getElementById('btnHonorToggleMask').addEventListener('click', function () { togglePrivacyPreview(); });
+        document.getElementById('btnLaunchPage').addEventListener('click', function () { openPageFormModal(null); });
+        document.getElementById('btnEmptyLaunch').addEventListener('click', function () { openPageFormModal(null); });
+        document.getElementById('btnHeaderLogGift').addEventListener('click', function () { openLogGiftModal(null); });
+        document.getElementById('btnOpenCopilot').addEventListener('click', function () {
+          document.getElementById('copilotDrawer').classList.add('open');
+          const thread = document.getElementById('copilotThread');
+          if (thread && thread.children.length === 0) {
+            sendCopilotQuery('Rank our peer-to-peer captains by % of goal achieved and identify who has crossed 100%.');
+          }
+        });
+
+        // View tabs
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () { switchView(btn.dataset.view); });
+        });
+
+        // Campaign quick pills inside Hero
+        document.getElementById('campaignFilterPills').addEventListener('click', function (e) {
+          const pill = e.target.closest('.camp-pill');
+          if (!pill) return;
+          state.filters.campaignId = pill.dataset.camp || 'ALL';
+          renderAll();
+        });
+
+        // Search, Status, Fund, Sort filters
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          renderActiveFilterTags();
+          renderLeaderboardCards();
+        });
+
+        document.getElementById('statusSegGroup').addEventListener('click', function (e) {
+          const btn = e.target.closest('.status-pill-btn');
+          if (!btn) return;
+          state.filters.status = btn.dataset.status || 'ALL';
+          document.querySelectorAll('#statusSegGroup .status-pill-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderActiveFilterTags();
+          renderLeaderboardCards();
+        });
+
+        document.getElementById('fundFilterSelect').addEventListener('change', function (e) {
+          state.filters.fundId = e.target.value;
+          renderActiveFilterTags();
+          renderLeaderboardCards();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', function (e) {
+          state.filters.sort = e.target.value;
+          renderLeaderboardCards();
+        });
+
+        document.getElementById('btnEmptyClearFilters').addEventListener('click', clearAllFilters);
+
+        // Active Filter Tags Bar dismiss / clear all
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.id === 'btnClearAllFilters') {
+            clearAllFilters();
+            return;
+          }
+          const rm = e.target.closest('[data-remove-filter]');
+          if (!rm) return;
+          const k = rm.dataset.removeFilter;
+          if (k === 'search') {
+            state.filters.search = '';
+            document.getElementById('searchInput').value = '';
+          } else if (k === 'status') {
+            state.filters.status = 'ALL';
+            document.querySelectorAll('#statusSegGroup .status-pill-btn').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.status === 'ALL');
+            });
+          } else if (k === 'campaignId') {
+            state.filters.campaignId = 'ALL';
+          } else if (k === 'fundId') {
+            state.filters.fundId = 'ALL';
+            document.getElementById('fundFilterSelect').value = 'ALL';
+          }
+          renderAll();
+        });
+
+        // Delegated card, podium, rollup, and inspector actions
+        document.addEventListener('click', function (e) {
+          const copyBtn = e.target.closest('[data-copy-slug]');
+          if (copyBtn) {
+            const url = 'https://give.verdantfutures.org/give/' + copyBtn.dataset.copySlug;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).catch(function () {});
+            }
+            toast('Copied shareable link: /give/' + copyBtn.dataset.copySlug, 'success');
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-page]');
+          if (editBtn) {
+            openPageFormModal(editBtn.dataset.editPage);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-page]');
+          if (delBtn) {
+            openDeleteConfirm(delBtn.dataset.deletePage);
+            return;
+          }
+
+          const logBtn = e.target.closest('[data-log-gift]');
+          if (logBtn) {
+            openLogGiftModal(logBtn.dataset.logGift);
+            return;
+          }
+
+          const inspBtn = e.target.closest('[data-inspect-page]');
+          if (inspBtn) {
+            openPageInspector(inspBtn.dataset.inspectPage);
+            return;
+          }
+
+          const rollupBtn = e.target.closest('[data-filter-from-rollup]');
+          if (rollupBtn) {
+            state.filters.campaignId = rollupBtn.dataset.filterFromRollup;
+            switchView('leaderboard');
+            renderAll();
+            return;
+          }
+
+          const closeModal = e.target.closest('[data-close-modal]');
+          if (closeModal) {
+            document.getElementById(closeModal.dataset.closeModal).classList.remove('open');
+            return;
+          }
+
+          const closeDrawer = e.target.closest('[data-close-drawer]');
+          if (closeDrawer) {
+            document.getElementById(closeDrawer.dataset.closeDrawer).classList.remove('open');
+            return;
+          }
+        });
+
+        // Backdrop click closes modal/drawer
+        ['pageFormModal', 'logGiftModal', 'rapiderConfirmModal'].forEach(function (id) {
+          const el = document.getElementById(id);
+          el.addEventListener('click', function (e) {
+            if (e.target === el) el.classList.remove('open');
+          });
+        });
+
+        ['pageInspectorDrawer', 'copilotDrawer'].forEach(function (id) {
+          const el = document.getElementById(id);
+          el.addEventListener('click', function (e) {
+            if (e.target === el) el.classList.remove('open');
+          });
+        });
+
+        // Escape key closes open overlays
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open, .drawer-backdrop.open').forEach(function (el) {
+              el.classList.remove('open');
+            });
+          }
+        });
+
+        // Page Form bindings
+        document.getElementById('formTitle').addEventListener('input', function (e) {
+          if (!document.getElementById('formPageId').value) {
+            const s = slugify(e.target.value);
+            document.getElementById('formSlug').value = s;
+            document.getElementById('formSlugPreview').textContent = '/give/' + (s || '...');
+          }
+        });
+        document.getElementById('formSlug').addEventListener('input', function (e) {
+          document.getElementById('formSlugPreview').textContent = '/give/' + (slugify(e.target.value) || '...');
+        });
+        document.getElementById('formChampionId').addEventListener('change', updateChampionPrivacyHint);
+        document.getElementById('p2pPageForm').addEventListener('submit', handlePageFormSubmit);
+
+        // Log Gift Form bindings
+        ['giftPageSelect', 'giftDonorSelect', 'giftTenderSelect', 'giftGrossInput', 'giftFmvInput'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateGiftImpactPreview);
+          document.getElementById(id).addEventListener('change', updateGiftImpactPreview);
+        });
+        document.getElementById('giftPageSelect').addEventListener('change', function (e) {
+          const page = state.peerFundraisers.find(function (p) { return p.id === e.target.value; });
+          const evt = page ? eventById(page.eventId) : null;
+          document.getElementById('giftFmvInput').value = evt && evt.fmvDefault ? Number(evt.fmvDefault).toFixed(2) : '0.00';
+          updateGiftImpactPreview();
+        });
+        document.getElementById('p2pGiftForm').addEventListener('submit', handleLogGiftSubmit);
+
+        document.getElementById('btnOpenFullGiftDrawer').addEventListener('click', function () {
+          const pageId = document.getElementById('giftPageSelect').value;
+          const page = state.peerFundraisers.find(function (p) { return p.id === pageId; });
+          document.getElementById('logGiftModal').classList.remove('open');
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            window.rapiderApi.showPageDrawer({
+              route: 'gift-drawer',
+              title: 'Record Gift / DAF / Stock',
+              placement: 'right',
+              width: '560px',
+              payload: {
+                peerFundraiserId: page ? page.id : null,
+                softCreditDonorId: page ? page.championDonorId : null,
+                appealCampaignId: page ? page.appealCampaignId : null,
+                restrictedFundId: page ? page.restrictedFundId : null,
+                eventId: page ? page.eventId : null
+              }
+            });
+          } else {
+            navigateTo('gifts');
+          }
+        });
+
+        // Confirm modal buttons
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          document.getElementById('rapiderConfirmModal').classList.remove('open');
+          state.pendingDeleteId = null;
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', confirmDeletePage);
+
+        // Copilot presets & form
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sendCopilotQuery(btn.dataset.prompt);
+          });
+        });
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('copilotInput');
+          sendCopilotQuery(input.value);
+          input.value = '';
+        });
+      }
+
+      // Bootstrap
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
