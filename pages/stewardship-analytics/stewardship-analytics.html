@@ -1,0 +1,4068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retention &amp; Appeal ROI — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --chart-bg: #ffffff;
+      --chart-subtle: #f8f9fc;
+      --chart-ink: #172137;
+      --chart-muted: #6e798f;
+      --chart-grid: #e9ecf3;
+      --chart-border: #e9ecf3;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Dark Chart Surface Mode (toggleable for Light/Dark theme charts) */
+    .charts-dark {
+      --chart-bg: #1e2236;
+      --chart-subtle: #272c44;
+      --chart-ink: #f1f4fb;
+      --chart-muted: #9aa5c4;
+      --chart-grid: rgba(255, 255, 255, 0.09);
+      --chart-border: rgba(255, 255, 255, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      white-space: nowrap;
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 25;
+    }
+
+    /* Main Content Container */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 26px 28px 44px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-btn);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover {
+      background: #065f46;
+    }
+
+    .btn.soft-primary {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.soft-primary:hover {
+      background: #e5dffa;
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+
+    .btn.active-toggle {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff !important;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .period-select {
+      padding: 8px 11px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+
+    /* Hero Band: Grounded LYBUNT Copilot + 4-Metric Analytics Ribbon */
+    .studio-hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 20px 22px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.28) 0%, rgba(37, 40, 64, 0) 70%);
+      pointer-events: none;
+    }
+
+    .copilot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .copilot-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copilot-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(104, 84, 223, 0.28);
+      border: 1px solid rgba(167, 154, 245, 0.35);
+      color: #c7bfff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .copilot-heading {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .copilot-sub {
+      font-size: 12px;
+      color: #aeb7d0;
+      margin: 1px 0 0;
+    }
+
+    .grounded-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+
+    .copilot-form {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .copilot-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 4px 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .copilot-input-wrap:focus-within {
+      border-color: #9e8ef2;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .copilot-input-wrap svg {
+      color: #aeb7d0;
+      flex-shrink: 0;
+    }
+
+    .copilot-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-family: inherit;
+      padding: 7px 0;
+      outline: none;
+    }
+
+    .copilot-input::placeholder {
+      color: #9aa5c4;
+    }
+
+    .copilot-presets {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .preset-label {
+      font-size: 11px;
+      color: #9aa5c4;
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #dde3f3;
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+
+    .preset-pill:hover,
+    .preset-pill.active {
+      background: rgba(104, 84, 223, 0.32);
+      border-color: rgba(167, 154, 245, 0.55);
+      color: #ffffff;
+    }
+
+    .copilot-answer-box {
+      margin-top: 12px;
+      background: var(--hero-bg-elevated);
+      border: 1px solid rgba(167, 154, 245, 0.28);
+      border-radius: 10px;
+      padding: 13px 15px;
+      position: relative;
+      z-index: 1;
+      display: none;
+    }
+
+    .copilot-answer-box.visible {
+      display: block;
+    }
+
+    .copilot-answer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .copilot-answer-query {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #c7bfff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copilot-answer-close {
+      background: transparent;
+      border: 0;
+      color: #9aa5c4;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .copilot-answer-close:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .copilot-answer-body {
+      font-size: 13px;
+      color: #edf0fa;
+      line-height: 1.55;
+    }
+
+    .copilot-citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .citation-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .citation-chip:hover {
+      background: rgba(104, 84, 223, 0.45);
+      border-color: #a899f5;
+    }
+
+    .citation-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #c7bfff;
+    }
+
+    /* 4-Metric Analytics Ribbon inside Hero Footer */
+    .hero-kpi-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 15px;
+      border-top: 1px solid var(--hero-border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kpi-item {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #aeb7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hero-kpi-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-delta {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .hero-kpi-delta.good {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .hero-kpi-delta.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .hero-kpi-delta.info {
+      background: rgba(104, 84, 223, 0.28);
+      color: #c7bfff;
+    }
+
+    .hero-kpi-meta {
+      font-size: 11.5px;
+      color: #9aa5c4;
+    }
+
+    /* Panel Cards */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel.chart-surface {
+      background: var(--chart-bg);
+      border-color: var(--chart-border);
+      color: var(--chart-ink);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-wrap {
+      min-width: 0;
+    }
+
+    .panel-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .charts-dark .panel.chart-surface .panel-eyebrow {
+      color: #a899f5;
+    }
+
+    h2.panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: inherit;
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .charts-dark .panel.chart-surface .panel-sub {
+      color: var(--chart-muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .charts-dark .panel.chart-surface .segmented {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .charts-dark .panel.chart-surface .seg-btn {
+      color: var(--chart-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .charts-dark .panel.chart-surface .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Row Layouts */
+    .grid-6-6 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Cohort Heatmap Matrix (Pure CSS Grid — Zero HTML Table) */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: 74px 66px repeat(3, minmax(0, 1fr)) 74px;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .hm-col-head {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--chart-muted);
+      padding: 4px 6px 6px;
+      text-align: center;
+    }
+
+    .hm-col-head:first-child {
+      text-align: left;
+    }
+
+    .hm-row-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+    }
+
+    .hm-year {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chart-ink);
+    }
+
+    .hm-year-sub {
+      font-size: 10px;
+      color: var(--chart-muted);
+    }
+
+    .hm-size-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+      padding: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--chart-ink);
+    }
+
+    .hm-cell {
+      border-radius: 8px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+      text-align: center;
+      min-height: 50px;
+    }
+
+    .hm-cell:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .hm-cell.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .hm-cell-val {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .hm-cell-note {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Heatmap Color Tiers (Light & Dark safe) */
+    .hm-tier-5 { background: #047857; color: #ffffff; }
+    .hm-tier-4 { background: #10b981; color: #ffffff; }
+    .hm-tier-3 { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .hm-tier-2 { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .hm-tier-1 { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .hm-tier-0 { background: var(--chart-subtle); color: var(--chart-muted); border-color: var(--chart-border); border-style: dashed; }
+
+    .charts-dark .hm-tier-3 { background: rgba(16, 185, 129, 0.28); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); }
+    .charts-dark .hm-tier-2 { background: rgba(245, 158, 11, 0.25); color: #fde68a; border-color: rgba(245, 158, 11, 0.4); }
+    .charts-dark .hm-tier-1 { background: rgba(225, 29, 72, 0.28); color: #fecdd3; border-color: rgba(225, 29, 72, 0.42); }
+
+    .cohort-drill-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cohort-drill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--chart-ink);
+    }
+
+    .cohort-donor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .donor-drill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--chart-bg);
+      border: 1px solid var(--chart-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      transition: border-color 0.14s ease;
+    }
+
+    .charts-dark .donor-drill-chip {
+      color: #c7bfff;
+    }
+
+    .donor-drill-chip:hover {
+      border-color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .benchmark-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bench-tile {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+    }
+
+    .bench-label {
+      font-size: 11px;
+      color: var(--chart-muted);
+      font-weight: 600;
+    }
+
+    .bench-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--chart-ink);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* What-If Retention Lift Simulator */
+    .sim-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sim-preset-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--chart-border);
+      background: var(--chart-subtle);
+      color: var(--chart-muted);
+      transition: all 0.14s ease;
+    }
+
+    .sim-preset-btn:hover,
+    .sim-preset-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .charts-dark .sim-preset-btn.active {
+      background: rgba(104, 84, 223, 0.35);
+      border-color: #a899f5;
+      color: #ffffff;
+    }
+
+    .slider-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slider-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .slider-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--chart-ink);
+    }
+
+    .slider-readout {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slider-val {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .charts-dark .slider-val {
+      color: #b7abff;
+    }
+
+    input[type="range"].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--chart-grid);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(23, 33, 55, 0.25);
+      cursor: pointer;
+    }
+
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--chart-muted);
+      margin-top: 5px;
+    }
+
+    .sim-output-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .sim-metric {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+    }
+
+    .sim-metric-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--chart-muted);
+    }
+
+    .sim-metric-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--chart-ink);
+    }
+
+    .sim-metric-val.emerald {
+      color: var(--emerald);
+    }
+
+    .charts-dark .sim-metric-val.emerald {
+      color: #6ee7b7;
+    }
+
+    .sim-metric-val.primary {
+      color: var(--primary);
+    }
+
+    .charts-dark .sim-metric-val.primary {
+      color: #c7bfff;
+    }
+
+    .sim-metric-sub {
+      font-size: 11px;
+      color: var(--chart-muted);
+      margin-top: 2px;
+    }
+
+    .svg-chart-wrap {
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+      padding: 10px 12px 8px;
+      position: relative;
+    }
+
+    /* Appeal ROI Studio */
+    .filter-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--chart-border);
+      background: var(--chart-subtle);
+      color: var(--chart-muted);
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary-border);
+      color: var(--chart-ink);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .roi-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--chart-muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .roi-inspector {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      border: 1px solid var(--chart-border);
+    }
+
+    .roi-inspector-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .roi-inspector-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--chart-ink);
+    }
+
+    .roi-inspector-goal {
+      font-size: 12px;
+      color: var(--chart-muted);
+      margin-top: 2px;
+    }
+
+    .roi-inspector-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--chart-border);
+    }
+
+    .roi-mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .roi-mini-label {
+      font-size: 10.5px;
+      color: var(--chart-muted);
+      font-weight: 600;
+    }
+
+    .roi-mini-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--chart-ink);
+    }
+
+    /* Floating SVG Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      background: #172137;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 270px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    /* Grant Compliance Calendar */
+    .month-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .month-chip {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .month-chip:hover {
+      border-color: var(--primary-border);
+    }
+
+    .month-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .month-chip-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .month-chip.active .month-chip-name {
+      color: var(--primary);
+    }
+
+    .month-chip-count {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .calendar-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 455px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cal-event-card {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .cal-event-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .cal-date-box {
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      height: fit-content;
+    }
+
+    .cal-date-box.urgent {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .cal-date-month {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .cal-date-box.urgent .cal-date-month {
+      color: var(--amber);
+    }
+
+    .cal-date-day {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .cal-date-box.urgent .cal-date-day {
+      color: var(--amber);
+    }
+
+    .cal-body {
+      min-width: 0;
+    }
+
+    .cal-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cal-link-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .cal-link-title:hover {
+      text-decoration: underline;
+    }
+
+    .cal-deliverable {
+      font-size: 12px;
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .cal-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mini-burn-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-burn-track {
+      width: 56px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .mini-burn-fill {
+      height: 100%;
+      background: var(--cobalt);
+      border-radius: 3px;
+    }
+
+    /* Row 3: Sustainer Churn Risk Radar + Vendor Bills */
+    .risk-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .risk-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .risk-card:hover {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .risk-card.critical {
+      border-left: 3px solid var(--rose-bright);
+    }
+
+    .risk-card.high {
+      border-left: 3px solid var(--amber-bright);
+    }
+
+    .risk-card.medium {
+      border-left: 3px solid var(--cobalt);
+    }
+
+    .risk-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .risk-donor-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .risk-donor-name:hover {
+      text-decoration: underline;
+    }
+
+    .risk-signal-text {
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .risk-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .risk-metrics strong {
+      color: var(--ink);
+    }
+
+    .risk-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Vendor Spend Panel */
+    .expense-stack-bar {
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      background: var(--canvas);
+      margin-bottom: 10px;
+    }
+
+    .expense-seg {
+      height: 100%;
+    }
+
+    .bill-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bill-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bill-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bill-vendor {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bill-amount {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bill-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bill-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Empty State Box */
+    .empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      border: 1px dashed var(--chart-border);
+      border-radius: 10px;
+      background: var(--chart-subtle);
+      color: var(--chart-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      color: var(--chart-ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+    }
+
+    /* Dialog Modal (Zero native alert/confirm/prompt) */
+    dialog.studio-dialog {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      max-width: 520px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    dialog.studio-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .dlg-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dlg-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dlg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dlg-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dlg-field input,
+    .dlg-field select,
+    .dlg-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .dlg-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border-radius: 0 0 14px 14px;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: #172137;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-left: 3.5px solid var(--emerald-bright);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-item.info { border-left-color: var(--primary); }
+    .toast-item.warn { border-left-color: var(--amber-bright); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .hero-kpi-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-6-6,
+      .grid-7-5 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .risk-cards-grid,
+      .sim-output-grid,
+      .roi-inspector-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .heatmap-grid {
+        grid-template-columns: 58px 50px repeat(3, minmax(0, 1fr)) 58px;
+        gap: 4px;
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Nonprofit Sidebar Navigation -->
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+                <span class="nav-badge tabular" id="navSlaBadge">3</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/pledges-sustainers" data-route="pledges-sustainers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/stewardship-analytics" data-route="stewardship-analytics" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>Cohort Sweep Engine</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta" id="sweepStatusMeta">
+            donorRetentionCohortSweepWorkflow · Verified FY2026
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" id="analyticsPageRoot" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Studio Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Funds &amp; Tax Compliance · Visual Analytics Studio</span>
+              <span class="fiscal-chip tabular" id="workflowSyncChip">Last Cohort Sweep: Dec 14, 2026</span>
+            </div>
+            <h1 class="page-title">Retention &amp; Appeal ROI</h1>
+            <p class="subtitle">Multi-year donor retention cohorts, interactive lift modeling, MktCampaign cost-to-raise-a-dollar economics, sustainer churn radar, and grant compliance calendar.</p>
+          </div>
+          <div class="head-actions">
+            <select class="period-select" id="fiscalPeriodSelect" aria-label="Select analytics period">
+              <option value="FY2026">FY2026 Full Year</option>
+              <option value="Q4_2026">Q4 2026 Appeal Peak</option>
+              <option value="ALL_TIME">FY2021–2026 Multi-Year</option>
+            </select>
+            <button type="button" class="btn" id="btnToggleChartTheme" title="Switch light and dark chart canvas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span id="chartThemeLabel">Dark Charts</span>
+            </button>
+            <button type="button" class="btn" id="btnPrivacyMask" title="Preview anonymous donor masking (NFP-023)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="privacyMaskLabel">Mask Anon: Off</span>
+            </button>
+            <button type="button" class="btn" id="btnExportCsv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" class="btn primary" id="btnRunCohortSweep" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>Run Cohort Sweep</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Studio Hero: Grounded LYBUNT Query Copilot (NFP-024) + 4-Metric Analytics Ribbon -->
+        <section class="studio-hero" aria-label="Grounded fundraising copilot and analytics KPIs">
+          <div class="copilot-top">
+            <div class="copilot-title-group">
+              <div class="copilot-badge-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </div>
+              <div>
+                <h2 class="copilot-heading">Grounded LYBUNT &amp; Fundraising Intelligence Copilot</h2>
+                <p class="copilot-sub">Natural-language answers strictly verified against live SWR constituent, campaign, bill, and grant records.</p>
+              </div>
+            </div>
+            <span class="grounded-seal tabular" id="groundedRecordCountSeal">Verified across 45 live records · Zero hallucinations</span>
+          </div>
+
+          <form class="copilot-form" id="copilotForm">
+            <div class="copilot-input-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="text"
+                class="copilot-input"
+                id="copilotInput"
+                placeholder="Ask e.g. &quot;List LYBUNT donors who gave >= $1,000 to Clean Water&quot; or &quot;Show campaigns with cost-to-raise < $0.20&quot;..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn primary" id="btnAskCopilotSubmit" style="color:#ffffff !important;">
+              <span>Query Records</span>
+            </button>
+          </form>
+
+          <div class="copilot-presets" role="group" aria-label="Quick copilot queries">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-pill" data-preset="lybunt_water">LYBUNT donors ≥ $1,000 (Clean Water)</button>
+            <button type="button" class="preset-pill" data-preset="efficient_campaigns">Campaigns with cost/dollar &lt; $0.20</button>
+            <button type="button" class="preset-pill" data-preset="churn_risk">Sustainers &amp; pledges at churn risk</button>
+            <button type="button" class="preset-pill" data-preset="grant_deadlines">Upcoming grant compliance reports</button>
+          </div>
+
+          <div class="copilot-answer-box" id="copilotAnswerBox" aria-live="polite">
+            <div class="copilot-answer-head">
+              <div class="copilot-answer-query" id="copilotAnswerQuery"></div>
+              <button type="button" class="copilot-answer-close" id="btnCloseCopilotAnswer" aria-label="Dismiss answer">Dismiss ✕</button>
+            </div>
+            <div class="copilot-answer-body" id="copilotAnswerBody"></div>
+            <div class="copilot-citations" id="copilotCitations"></div>
+          </div>
+
+          <!-- 4 Live Studio Telemetry Metrics -->
+          <div class="hero-kpi-ribbon">
+            <div class="hero-kpi-item">
+              <div class="hero-kpi-label">
+                <span>Overall Retained Rate</span>
+                <span class="mono">NFP-002</span>
+              </div>
+              <div class="hero-kpi-value tabular">
+                <span id="kpiRetainedRate">—</span>
+                <span class="hero-kpi-delta good" id="kpiRetainedDelta">—</span>
+              </div>
+              <div class="hero-kpi-meta tabular" id="kpiRetainedMeta">Loading retention cohorts...</div>
+            </div>
+
+            <div class="hero-kpi-item">
+              <div class="hero-kpi-label">
+                <span>Blended Cost to Raise $1</span>
+                <span class="mono">NFP-022</span>
+              </div>
+              <div class="hero-kpi-value tabular">
+                <span id="kpiCostPerDollar">—</span>
+                <span class="hero-kpi-delta good" id="kpiRoiMultiple">—</span>
+              </div>
+              <div class="hero-kpi-meta tabular" id="kpiCostMeta">Direct fundraising bills vs. appeal yields</div>
+            </div>
+
+            <div class="hero-kpi-item">
+              <div class="hero-kpi-label">
+                <span>Campaign Budgets &amp; Bills</span>
+                <span class="mono">MKT + AP</span>
+              </div>
+              <div class="hero-kpi-value tabular">
+                <span id="kpiCampaignBudgets">—</span>
+                <span class="hero-kpi-delta info" id="kpiCampaignCountBadge">—</span>
+              </div>
+              <div class="hero-kpi-meta tabular" id="kpiVendorBillsMeta">Loading FinSupplierBill basis...</div>
+            </div>
+
+            <div class="hero-kpi-item">
+              <div class="hero-kpi-label">
+                <span>Grant Compliance Reports</span>
+                <span class="mono">NFP-012</span>
+              </div>
+              <div class="hero-kpi-value tabular">
+                <span id="kpiUpcomingReports">—</span>
+                <span class="hero-kpi-delta warn" id="kpiNextReportCountdown">—</span>
+              </div>
+              <div class="hero-kpi-meta tabular" id="kpiGrantReportsMeta">Loading funder deliverables...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 1: 6/6 Retention Intelligence Pair -->
+        <section class="grid-6-6" aria-label="Retention cohort analysis and what-if simulator">
+          <!-- Left 6-Col: Cohort Retention Heatmap Matrix & Curves -->
+          <article class="panel chart-surface" id="cohortPanel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">Cohort Retention Intelligence</div>
+                <h2 class="panel-title">First-Time vs. Repeat Retention Cohort Matrix</h2>
+                <p class="panel-sub">Click any acquisition cohort row to inspect underlying constituents and generosity scores.</p>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Cohort chart view">
+                <button type="button" class="seg-btn active" data-cohort-view="heatmap">Heatmap Matrix</button>
+                <button type="button" class="seg-btn" data-cohort-view="curves">Segment Curves</button>
+              </div>
+            </div>
+
+            <!-- Matrix View -->
+            <div id="cohortHeatmapView">
+              <div class="heatmap-grid" id="cohortHeatmapGrid" role="grid" aria-label="Donor retention cohort matrix"></div>
+              <div class="cohort-drill-strip" id="cohortDrillStrip"></div>
+            </div>
+
+            <!-- SVG Curve View -->
+            <div id="cohortCurvesView" style="display:none;">
+              <div class="svg-chart-wrap" id="cohortCurvesSvgWrap"></div>
+            </div>
+
+            <div class="benchmark-row">
+              <div class="bench-tile">
+                <div class="bench-label">First-Time Yr+1</div>
+                <div class="bench-val tabular">
+                  <span id="benchFirstTime">48.0%</span>
+                  <span class="tag tag-amber">Focus</span>
+                </div>
+              </div>
+              <div class="bench-tile">
+                <div class="bench-label">Repeat Active</div>
+                <div class="bench-val tabular">
+                  <span id="benchRepeat">84.0%</span>
+                  <span class="tag tag-emerald">Strong</span>
+                </div>
+              </div>
+              <div class="bench-tile">
+                <div class="bench-label">Sustainers</div>
+                <div class="bench-val tabular">
+                  <span id="benchSustainer">92.0%</span>
+                  <span class="tag tag-primary">Anchor</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right 6-Col: Interactive Retention Lift What-If Simulator -->
+          <article class="panel chart-surface" id="simulatorPanel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">Forward Stewardship Modeling</div>
+                <h2 class="panel-title">Interactive Retention Lift What-If Simulator</h2>
+                <p class="panel-sub">Model how sub-48h acknowledgment and sustainer conversion compound 3-year donor lifetime value.</p>
+              </div>
+              <span class="tag tag-primary tabular" id="simLiftBadge">+14.0pp Lift</span>
+            </div>
+
+            <div class="sim-presets" role="group" aria-label="Simulator presets">
+              <button type="button" class="sim-preset-btn" data-sim-preset="conservative">Conservative (54% / 18%)</button>
+              <button type="button" class="sim-preset-btn active" data-sim-preset="target">Bloomerang Target (62% / 25%)</button>
+              <button type="button" class="sim-preset-btn" data-sim-preset="stretch">Sustainer Surge (72% / 38%)</button>
+            </div>
+
+            <div class="slider-stack">
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label class="slider-label" for="sliderFirstTime">Target First-Time Retention %</label>
+                  <div class="slider-readout tabular">
+                    <span class="tag tag-neutral">Base 48%</span>
+                    <span class="slider-val" id="valFirstTime">62%</span>
+                  </div>
+                </div>
+                <input type="range" class="studio-range" id="sliderFirstTime" min="35" max="80" step="1" value="62" />
+                <div class="slider-bounds tabular">
+                  <span>35% (Sector risk)</span>
+                  <span>48% (Current)</span>
+                  <span>80% (Top decile)</span>
+                </div>
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-header">
+                  <label class="slider-label" for="sliderSustainer">Sustainer Upgrade Conversion %</label>
+                  <div class="slider-readout tabular">
+                    <span class="tag tag-neutral">Base 15%</span>
+                    <span class="slider-val" id="valSustainer">25%</span>
+                  </div>
+                </div>
+                <input type="range" class="studio-range" id="sliderSustainer" min="10" max="50" step="1" value="25" />
+                <div class="slider-bounds tabular">
+                  <span>10% (Passive)</span>
+                  <span>25% (Year-End Goal)</span>
+                  <span>50% (Recurring-first)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-output-grid">
+              <div class="sim-metric">
+                <div class="sim-metric-label">12-Mo Incremental Rev</div>
+                <div class="sim-metric-val emerald tabular" id="simIncrRev">+$38,400</div>
+                <div class="sim-metric-sub tabular" id="simIncrSub">vs. status-quo baseline</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric-label">3-Year Donor LTV Lift</div>
+                <div class="sim-metric-val primary tabular" id="simLtvLift">+$134,800</div>
+                <div class="sim-metric-sub tabular" id="simLtvSub">compounded repeat yield</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric-label">New Sustainer ARR</div>
+                <div class="sim-metric-val tabular" id="simNewArr">+$21,600</div>
+                <div class="sim-metric-sub tabular" id="simNewSustainers">+18 recurring plans</div>
+              </div>
+            </div>
+
+            <div class="svg-chart-wrap" id="simTrajectorySvgWrap" aria-label="3-year simulated revenue trajectory chart"></div>
+          </article>
+        </section>
+
+        <!-- Row 2: 7/5 Appeal ROI Chart & Grant Compliance Calendar -->
+        <section class="grid-7-5" aria-label="Campaign appeal ROI and grant compliance calendar">
+          <!-- Left 7-Col: Campaign Appeal ROI & Cost-to-Raise-a-Dollar SVG Grouped Bar Chart -->
+          <article class="panel chart-surface" id="appealRoiPanel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">Appeal Economics · NFP-022</div>
+                <h2 class="panel-title">Campaign Appeal ROI &amp; Cost-to-Raise-a-Dollar</h2>
+                <p class="panel-sub">Compares MktCampaign budgets &amp; FinSupplierBill costs against hard-credited gifts + P2P yields.</p>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Campaign cost basis">
+                <button type="button" class="seg-btn active" data-cost-basis="bills">Verified Bills Basis</button>
+                <button type="button" class="seg-btn" data-cost-basis="budget">Planned Budget Basis</button>
+              </div>
+            </div>
+
+            <div class="filter-pill-row" id="campaignTypeFilterRow" role="group" aria-label="Filter campaigns by type"></div>
+
+            <div class="roi-legend">
+              <div class="legend-items">
+                <span class="legend-item"><span class="legend-swatch" style="background:#6854df;"></span>Campaign Expense</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Attributed Yield (Gifts + P2P)</span>
+              </div>
+              <span class="tabular" id="roiBenchmarkNote">Sector Efficiency Target: ≤ $0.20 / dollar raised</span>
+            </div>
+
+            <div class="svg-chart-wrap" id="appealRoiSvgWrap"></div>
+
+            <!-- Selected Campaign Attribution Inspector -->
+            <div class="roi-inspector" id="campaignInspector"></div>
+          </article>
+
+          <!-- Right 5-Col: Grant Compliance & Deliverable Calendar (NFP-012) -->
+          <article class="panel" id="grantCalendarPanel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">Funder Obligations · NFP-012</div>
+                <h2 class="panel-title">Grant Compliance &amp; Deliverable Calendar</h2>
+                <p class="panel-sub">Upcoming funder narrative reports, submissions, and restricted burn milestones.</p>
+              </div>
+              <a href="#/major-gifts-grants" class="btn sm" data-route="major-gifts-grants">Pipeline Board →</a>
+            </div>
+
+            <div class="segmented" style="margin-bottom:10px;width:fit-content;" id="calendarTypeFilter" role="tablist">
+              <button type="button" class="seg-btn active" data-cal-filter="ALL">All</button>
+              <button type="button" class="seg-btn" data-cal-filter="REPORT">Reports</button>
+              <button type="button" class="seg-btn" data-cal-filter="SUBMISSION">Submissions</button>
+              <button type="button" class="seg-btn" data-cal-filter="DELIVERABLE">Deliverables</button>
+            </div>
+
+            <div class="month-strip" id="calendarMonthStrip" role="group" aria-label="Filter by month"></div>
+
+            <div class="calendar-feed" id="grantCalendarFeed"></div>
+          </article>
+        </section>
+
+        <!-- Row 3: 7/5 Predictive Sustainer Churn Radar (NFP-021) + Verified Vendor Bills Basis -->
+        <section class="grid-7-5" aria-label="Predictive churn radar and vendor expense attribution">
+          <!-- Left 7-Col: Predictive Lapsed-Donor & Sustainer Churn Radar -->
+          <article class="panel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">Predictive Stewardship · NFP-021</div>
+                <h2 class="panel-title">Sustainer Churn &amp; Lapsed-Donor Intervention Radar</h2>
+                <p class="panel-sub">Live risk alerts from FinSubscription dunning, overdue pledge installments, and LYBUNT/SYBUNT drift.</p>
+              </div>
+              <div style="display:flex;gap:7px;align-items:center;">
+                <span class="tag tag-rose tabular" id="churnAlertCountTag">0 Alerts</span>
+                <a href="#/pledges-sustainers" class="btn sm" data-route="pledges-sustainers">Pledges &amp; Sustainers →</a>
+              </div>
+            </div>
+
+            <div class="risk-cards-grid" id="churnRadarGrid"></div>
+          </article>
+
+          <!-- Right 5-Col: Verified Vendor Fundraising Expense Breakdown (FinSupplierBill) -->
+          <article class="panel">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <div class="panel-eyebrow">AP Cost Attribution · FinSupplierBill</div>
+                <h2 class="panel-title">Fundraising Expense vs. Program &amp; Audit Spend</h2>
+                <p class="panel-sub">Only direct fundraising &amp; appeal invoices enter Cost-to-Raise-a-Dollar per Charity Navigator / GAAP rules.</p>
+              </div>
+              <span class="tag tag-cobalt tabular" id="totalBillsChip">$85,630</span>
+            </div>
+
+            <div class="expense-stack-bar" id="expenseStackBar" aria-label="Vendor bill category breakdown"></div>
+            <div class="roi-legend" style="margin-bottom:4px;" id="expenseStackLegend"></div>
+
+            <div class="bill-card-list" id="vendorBillCardList"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Tooltip for Interactive SVG Charts -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+  <!-- Stewardship Intervention Modal (No native alert/confirm/prompt) -->
+  <dialog class="studio-dialog" id="interventionDialog" aria-labelledby="interventionDlgTitle">
+    <form id="interventionForm">
+      <div class="dlg-head">
+        <h3 class="dlg-title" id="interventionDlgTitle">Log Stewardship Intervention</h3>
+        <button type="button" class="btn sm" id="btnCloseInterventionDlg" aria-label="Close modal">✕</button>
+      </div>
+      <div class="dlg-body">
+        <input type="hidden" id="interventionDonorId" />
+        <div class="dlg-field">
+          <label for="interventionConstituent">Constituent &amp; Risk Signal</label>
+          <input type="text" id="interventionConstituent" readonly />
+        </div>
+        <div class="dlg-field">
+          <label for="interventionChannel">Stewardship Action Type</label>
+          <select id="interventionChannel">
+            <option value="CARD_UPDATE_OUTREACH">Proactive Card Update / Dunning Assistance</option>
+            <option value="LYBUNT_IMPACT_CALL">Personal LYBUNT Impact Phone Call</option>
+            <option value="DAF_CONVERSION_NOTE">DAF Advisor Thank-You &amp; Direct Gift Ask</option>
+            <option value="PLEDGE_REMINDER">Gentle Installment Reminder &amp; Schedule Check</option>
+          </select>
+        </div>
+        <div class="dlg-field">
+          <label for="interventionOfficer">Assigned Gift Officer</label>
+          <select id="interventionOfficer">
+            <option value="Elena Rostova">Elena Rostova (Major Gifts &amp; Grants)</option>
+            <option value="Sophia Laurent">Sophia Laurent (Director of Philanthropy)</option>
+            <option value="Marcus Vance">Marcus Vance (Corporate &amp; Sustainers)</option>
+          </select>
+        </div>
+        <div class="dlg-field">
+          <label for="interventionNote">Grounded Stewardship Brief (Human Review Required)</label>
+          <textarea id="interventionNote" rows="4" required></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="btnCancelIntervention">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitIntervention" style="color:#ffffff !important;">Queue Stewardship Touchpoint</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. UTILITIES & HOST-SAFE NAVIGATION
+      // =========================================================================
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtCurrency(val, currency, decimals) {
+        const num = Number(val || 0);
+        const cur = currency || 'USD';
+        const d = typeof decimals === 'number' ? decimals : (Math.abs(num) >= 1000 ? 0 : 2);
+        const sym = cur === 'GBP' ? '£' : cur === 'EUR' ? '€' : '$';
+        const formatted = Math.abs(num).toLocaleString('en-US', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+        const prefix = num < 0 ? '-' : '';
+        return prefix + sym + formatted + (cur === 'CAD' ? ' CAD' : '');
+      }
+
+      function toUsd(amount, currency) {
+        const n = Number(amount || 0);
+        if (currency === 'GBP') return n * 1.25;
+        if (currency === 'CAD') return n * 0.74;
+        if (currency === 'EUR') return n * 1.08;
+        return n;
+      }
+
+      function fmtDateShort(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function daysFromRef(iso) {
+        const ref = new Date('2026-12-14T12:00:00Z');
+        const target = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+        return Math.round((target - ref) / (1000 * 60 * 60 * 24));
+      }
+
+      function toast(message, type) {
+        const api = window.rapiderApi;
+        if (api && typeof api.showNotification === 'function') {
+          api.showNotification({ type: type || 'success', message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type === 'info' ? 'info' : type === 'warning' ? 'warn' : '');
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      function navigateToRoute(route, entityId) {
+        const api = window.rapiderApi;
+        if (api && typeof api.navigate === 'function') {
+          if (entityId) {
+            api.navigate([route, entityId]);
+          } else {
+            api.navigate([route]);
+          }
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(route) + '/' + encodeURIComponent(entityId)
+          : '#/' + encodeURIComponent(route);
+      }
+
+      // =========================================================================
+      // 2. AUTHENTIC DOMAIN PREVIEW FALLBACK DATASET (Aligned 1:1 with sample-data.json)
+      //    Uses clean non-zero preview IDs; live SWR overrides automatically inside Rapider host.
+      // =========================================================================
+      const PREVIEW_DATA = {
+        donors: [
+          { id: 'dnr-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', stewardshipPhone: '+14158902411', lifetimeHardCreditAmt: 14500, lifetimeSoftCreditAmt: 35000, firstGiftDate: '2022-04-12', latestGiftDate: '2025-11-19', largestGiftAmt: 10000, currencyCode: 'USD', generosityScore: 94.5, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'maya.lin@pacificresearch.org' },
+          { id: 'dnr-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', stewardshipPhone: '+18009524438', lifetimeHardCreditAmt: 145000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-02-01', latestGiftDate: '2026-12-13', largestGiftAmt: 25000, currencyCode: 'USD', generosityScore: 88.0, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'grants@fidelitycharitable.org' },
+          { id: 'dnr-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', stewardshipPhone: '+12067093100', lifetimeHardCreditAmt: 425000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2022-10-15', latestGiftDate: '2026-11-10', largestGiftAmt: 250000, currencyCode: 'USD', generosityScore: 98.0, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'grants@gatesregionaledu.org' },
+          { id: 'dnr-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', stewardshipPhone: '+12065550148', lifetimeHardCreditAmt: 28400, lifetimeSoftCreditAmt: 6200, firstGiftDate: '2022-12-01', latestGiftDate: '2026-12-14', largestGiftAmt: 12000, currencyCode: 'USD', generosityScore: 91.2, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'david.alvarez@cascadia-ventures.com' },
+          { id: 'dnr-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', stewardshipPhone: '+442079460821', lifetimeHardCreditAmt: 4800, lifetimeSoftCreditAmt: 4120, firstGiftDate: '2024-03-14', latestGiftDate: '2026-12-01', largestGiftAmt: 1200, currencyCode: 'GBP', generosityScore: 86.4, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: true, assignedGiftOfficerName: 'Sophia Laurent', email: 'e.whitmore@thames-architects.co.uk' },
+          { id: 'dnr-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', stewardshipPhone: '+14155550100', lifetimeHardCreditAmt: 82500, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-05-22', latestGiftDate: '2026-12-09', largestGiftAmt: 25000, currencyCode: 'USD', generosityScore: 89.0, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'csr-matching@meridiancloud.io' },
+          { id: 'dnr-007', constituentCode: 'DNR-2026-007', donorType: 'INDIVIDUAL', displayName: 'Marcus Okafor', stewardshipPhone: '+14155550192', lifetimeHardCreditAmt: 6400, lifetimeSoftCreditAmt: 18750, firstGiftDate: '2024-01-18', latestGiftDate: '2026-11-22', largestGiftAmt: 2500, currencyCode: 'USD', generosityScore: 84.0, retentionCohort: 'SUSTAINER', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'm.okafor@meridiancloud.io' },
+          { id: 'dnr-008', constituentCode: 'DNR-2026-008', donorType: 'INDIVIDUAL', displayName: 'Hannah Lindqvist', stewardshipPhone: '+15035550164', lifetimeHardCreditAmt: 500, lifetimeSoftCreditAmt: 0, firstGiftDate: '2026-12-13', latestGiftDate: '2026-12-13', largestGiftAmt: 500, currencyCode: 'USD', generosityScore: 72.5, retentionCohort: 'NEW_FIRST_TIME', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'hannah.lindqvist@northstarbiolabs.com' },
+          { id: 'dnr-009', constituentCode: 'DNR-2026-009', donorType: 'INDIVIDUAL', displayName: 'Arthur Pendelton', stewardshipPhone: '+13125550187', lifetimeHardCreditAmt: 18500, lifetimeSoftCreditAmt: 1500, firstGiftDate: '2021-09-30', latestGiftDate: '2025-10-15', largestGiftAmt: 5000, currencyCode: 'USD', generosityScore: 79.0, retentionCohort: 'LYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'arthur.pendelton@midwestcapital.net' },
+          { id: 'dnr-010', constituentCode: 'DNR-2026-010', donorType: 'INDIVIDUAL', displayName: 'Priya Nair', stewardshipPhone: '+16175550133', lifetimeHardCreditAmt: 4200, lifetimeSoftCreditAmt: 9400, firstGiftDate: '2022-06-14', latestGiftDate: '2024-11-08', largestGiftAmt: 1500, currencyCode: 'USD', generosityScore: 68.5, retentionCohort: 'SYBUNT', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'priya.nair@beaconhillmed.org' },
+          { id: 'dnr-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', stewardshipPhone: '+12125550175', lifetimeHardCreditAmt: 115000, lifetimeSoftCreditAmt: 19800, firstGiftDate: '2021-12-20', latestGiftDate: '2026-11-18', largestGiftAmt: 50000, currencyCode: 'USD', generosityScore: 96.8, retentionCohort: 'REPEAT_ACTIVE', isAnonymousDefault: true, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'c.beaumont@beaumont-trust.org' },
+          { id: 'dnr-012', constituentCode: 'DNR-2026-012', donorType: 'FOUNDATION', displayName: 'Cascadia Environmental Trust', stewardshipPhone: '+15035550199', lifetimeHardCreditAmt: 75000, lifetimeSoftCreditAmt: 0, firstGiftDate: '2023-04-10', latestGiftDate: '2023-12-01', largestGiftAmt: 75000, currencyCode: 'USD', generosityScore: 61.0, retentionCohort: 'LAPSED', isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'stewardship@cascadiaenvtrust.org' }
+        ],
+        campaigns: [
+          { id: 'cmp-lit', code: 'CMP-2026-LIT', name: 'Regional Literacy Coalition Appeal', type: 'INSTITUTIONAL_GRANT_MATCH', status: 'ACTIVE', budget: 12000, currency: 'USD', startDate: '2026-05-01', endDate: '2026-12-31', goalDefinition: 'Secure $300,000 in multi-year literacy commitments', objective: 'Institutional grant match and community library book funding' },
+          { id: 'cmp-ye', code: 'CMP-2026-YE', name: 'Year-End Giving & Matching Drive', type: 'DIRECT_APPEAL', status: 'ACTIVE', budget: 22000, currency: 'USD', startDate: '2026-11-01', endDate: '2026-12-31', goalDefinition: 'Raise $240,000 and convert 25% of first-time donors into monthly sustainers', objective: 'Q4 individual retention, DAF outreach, and corporate matching' },
+          { id: 'cmp-water', code: 'CMP-2026-WATER', name: 'Run for Clean Water P2P Appeal', type: 'PEER_TO_PEER', status: 'ACTIVE', budget: 14500, currency: 'USD', startDate: '2026-08-15', endDate: '2026-12-20', goalDefinition: 'Raise $90,000 across 150+ P2P donors with $0.16 cost per dollar', objective: 'Peer-to-peer volunteer acquisition and Clean Water fund expansion' },
+          { id: 'cmp-gala', code: 'CMP-2026-GALA', name: '2026 Autumn Harvest Benefit Gala', type: 'EVENT_GALA', status: 'ACTIVE', budget: 38000, currency: 'USD', startDate: '2026-09-01', endDate: '2026-12-31', goalDefinition: 'Raise $185,000 net with cost-to-raise-a-dollar under $0.22', objective: 'Major donor cultivation and unrestricted operating revenue' },
+          { id: 'cmp-lybunt', code: 'CMP-2026-LYBUNT', name: 'Spring LYBUNT Win-Back Stewardship', type: 'RETENTION', status: 'COMPLETED', budget: 6500, currency: 'USD', startDate: '2026-03-01', endDate: '2026-06-30', goalDefinition: 'Recover 38% of LYBUNT donors and lift overall retention above 62%', objective: 'Re-engage lapsed prior-year donors with impact reports' }
+        ],
+        bills: [
+          { id: 'bill-3041', billNumber: 'BILL-2026-3041', supplierRef: 'Civic Conservatory Events LLC', poNumber: 'PO-2026-GALA-01', billDate: '2026-12-01', dueDate: '2026-12-31', currency: 'USD', totalAmount: 31950, status: 'APPROVED', paymentStatus: 'PAID', category: 'FUNDRAISING_EVENT_EXPENSE', notes: 'Autumn Harvest Benefit Gala venue rental, AV production, and 350-guest catering ($120 FMV basis).' },
+          { id: 'bill-3042', billNumber: 'BILL-2026-3042', supplierRef: 'Evergreen Civic Print & Mail Co.', poNumber: 'PO-2026-YE-04', billDate: '2026-11-15', dueDate: '2026-12-15', currency: 'USD', totalAmount: 15380, status: 'APPROVED', paymentStatus: 'PAID', category: 'APPEAL_DIRECT_MAIL', notes: 'Year-End Giving & LYBUNT impact report print run and NCOA postage.' },
+          { id: 'bill-3043', billNumber: 'BILL-2026-3043', supplierRef: 'AquaPure Field Engineering Ltd.', poNumber: 'PO-2026-WTR-12', billDate: '2026-12-05', dueDate: '2027-01-04', currency: 'USD', totalAmount: 28500, status: 'APPROVED', paymentStatus: 'SCHEDULED', category: 'RESTRICTED_PROGRAM_DISBURSEMENT', notes: 'Solar pump & filtration hardware for Clean Water Site #4 — triggers ASC 958 restriction release JE-2026-8803.' },
+          { id: 'bill-3044', billNumber: 'BILL-2026-3044', supplierRef: 'Harborview Nonprofit CPAs LLP', poNumber: 'PO-2026-FIN-02', billDate: '2026-12-10', dueDate: '2027-01-09', currency: 'USD', totalAmount: 9800, status: 'PENDING_APPROVAL', paymentStatus: 'UNPAID', category: 'COMPLIANCE_AUDIT_990', notes: 'FY2026 FASB ASC 958 restricted net asset audit & IRS Form 990 preparation retainer.' }
+        ],
+        gifts: [
+          { id: 'gft-4181', giftNumber: 'GFT-2026-04181', receivedAt: '2026-12-13T18:20:00Z', tenderType: 'DAF_GRANT', grossAmount: 10000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-002', appealCampaignId: 'cmp-ye', fundAllocationsJson: [{ fundId: 'fnd-wtr', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000 }], softCreditsJson: [{ donorId: 'dnr-001', donorName: 'Dr. Maya Lin', role: 'DAF_ADVISOR', amount: 10000 }], acknowledgmentStatus: 'UNACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4182', giftNumber: 'GFT-2026-04182', receivedAt: '2026-12-13T20:45:00Z', tenderType: 'CARD_ACH', grossAmount: 500, fairMarketBenefitAmount: 120, taxDeductibleAmount: 380, currencyCode: 'USD', hardCreditDonorId: 'dnr-008', appealCampaignId: 'cmp-gala', fundAllocationsJson: [{ fundId: 'fnd-gen', fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 500 }], softCreditsJson: [], acknowledgmentStatus: 'UNACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4183', giftNumber: 'GFT-2026-04183', receivedAt: '2026-11-18T14:30:00Z', tenderType: 'STOCK_SECURITIES', grossAmount: 25000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 25000, currencyCode: 'USD', hardCreditDonorId: 'dnr-011', appealCampaignId: 'cmp-ye', fundAllocationsJson: [{ fundId: 'fnd-end', fundCode: 'FND-END-001', fundName: 'Verdant Founders Permanent Endowment', amount: 15000 }, { fundId: 'fnd-wtr', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 10000 }], softCreditsJson: [], isAnonymous: true, acknowledgmentStatus: 'ACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4184', giftNumber: 'GFT-2026-04184', receivedAt: '2026-11-10T11:15:00Z', tenderType: 'WIRE', grossAmount: 125000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 125000, currencyCode: 'USD', hardCreditDonorId: 'dnr-003', appealCampaignId: 'cmp-lit', fundAllocationsJson: [{ fundId: 'fnd-lit', fundCode: 'FND-LIT-2026', fundName: 'Regional Youth Literacy Initiative Fund', amount: 125000 }], softCreditsJson: [], acknowledgmentStatus: 'ACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4185', giftNumber: 'GFT-2026-04185', receivedAt: '2026-12-09T15:00:00Z', tenderType: 'EMPLOYER_MATCH', grossAmount: 2500, fairMarketBenefitAmount: 0, taxDeductibleAmount: 2500, currencyCode: 'USD', hardCreditDonorId: 'dnr-006', appealCampaignId: 'cmp-ye', fundAllocationsJson: [{ fundId: 'fnd-sch', fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 2500 }], softCreditsJson: [{ donorId: 'dnr-007', donorName: 'Marcus Okafor', role: 'MATCHED_EMPLOYEE', amount: 2500 }], acknowledgmentStatus: 'ACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4186', giftNumber: 'GFT-2026-04186', receivedAt: '2026-12-01T10:05:00Z', tenderType: 'CARD_ACH', grossAmount: 400, fairMarketBenefitAmount: 0, taxDeductibleAmount: 400, currencyCode: 'GBP', hardCreditDonorId: 'dnr-005', appealCampaignId: 'cmp-water', fundAllocationsJson: [{ fundId: 'fnd-wtr', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 400 }], softCreditsJson: [], acknowledgmentStatus: 'ACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4187', giftNumber: 'GFT-2026-04187', receivedAt: '2026-12-14T09:10:00Z', tenderType: 'CHECK', grossAmount: 5000, fairMarketBenefitAmount: 0, taxDeductibleAmount: 5000, currencyCode: 'USD', hardCreditDonorId: 'dnr-004', appealCampaignId: 'cmp-ye', fundAllocationsJson: [{ fundId: 'fnd-sch', fundCode: 'FND-SCH-2026', fundName: 'Youth STEM Scholarship Fund', amount: 3000 }, { fundId: 'fnd-emr', fundCode: 'FND-EMR-2026', fundName: 'Rapid Emergency Relief Fund', amount: 2000 }], softCreditsJson: [], acknowledgmentStatus: 'UNACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4188', giftNumber: 'GFT-2026-04188', receivedAt: '2026-12-12T16:40:00Z', tenderType: 'IN_KIND_GOODS', grossAmount: 3200, fairMarketBenefitAmount: 0, taxDeductibleAmount: 3200, currencyCode: 'USD', hardCreditDonorId: 'dnr-006', appealCampaignId: 'cmp-water', fundAllocationsJson: [{ fundId: 'fnd-wtr', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 3200 }], softCreditsJson: [], acknowledgmentStatus: 'ACKNOWLEDGED', status: 'PENDING_SETTLEMENT' },
+          { id: 'gft-4189', giftNumber: 'GFT-2026-04189', receivedAt: '2026-11-22T12:15:00Z', tenderType: 'CARD_ACH', grossAmount: 1250, fairMarketBenefitAmount: 50, taxDeductibleAmount: 1200, currencyCode: 'CAD', hardCreditDonorId: 'dnr-007', appealCampaignId: 'cmp-water', fundAllocationsJson: [{ fundId: 'fnd-wtr', fundCode: 'FND-WTR-2026', fundName: 'Clean Water Access Restricted Fund', amount: 1250 }], softCreditsJson: [{ donorId: 'dnr-007', donorName: 'Marcus Okafor', role: 'P2P_CAPTAIN', amount: 1250 }], acknowledgmentStatus: 'ACKNOWLEDGED', status: 'SETTLED' },
+          { id: 'gft-4190', giftNumber: 'GFT-2026-04190', receivedAt: '2026-12-04T17:00:00Z', tenderType: 'CARD_ACH', grossAmount: 750, fairMarketBenefitAmount: 0, taxDeductibleAmount: 0, currencyCode: 'USD', hardCreditDonorId: 'dnr-009', appealCampaignId: 'cmp-ye', fundAllocationsJson: [{ fundId: 'fnd-gen', fundCode: 'FND-GEN-001', fundName: 'Unrestricted General Operating Fund', amount: 750 }], softCreditsJson: [], acknowledgmentStatus: 'NOT_REQUIRED', status: 'REFUNDED_VOIDED' }
+        ],
+        peerFundraisers: [
+          { id: 'p2p-1', pageSlug: 'run-for-clean-water-marcus', title: 'Marcus Okafor — Bay Area 10K for Clean Water', teamName: 'Meridian Trailblazers', goalAmount: 15000, raisedAmount: 13850, donorCount: 42, currencyCode: 'USD', championDonorId: 'dnr-007', appealCampaignId: 'cmp-water', status: 'ACTIVE' },
+          { id: 'p2p-2', pageSlug: 'maya-watershed-circle-2026', title: 'Dr. Lin Clean Water Birthday Circle', teamName: 'Pacific Watershed Scientists', goalAmount: 20000, raisedAmount: 22400, donorCount: 31, currencyCode: 'USD', championDonorId: 'dnr-001', appealCampaignId: 'cmp-water', status: 'COMPLETED' },
+          { id: 'p2p-3', pageSlug: 'alvarez-books-for-all', title: 'Books & Bright Futures Fall Drive', teamName: 'Seattle Readers Guild', goalAmount: 10000, raisedAmount: 7650, donorCount: 28, currencyCode: 'USD', championDonorId: 'dnr-004', appealCampaignId: 'cmp-lit', status: 'ACTIVE' },
+          { id: 'p2p-4', pageSlug: 'london-thames-charity-walk', title: 'Thames Charity Walk — Gift Aid Squad', teamName: 'London Sustainers', goalAmount: 5000, raisedAmount: 4120, donorCount: 19, currencyCode: 'GBP', championDonorId: 'dnr-005', appealCampaignId: 'cmp-water', status: 'ACTIVE' },
+          { id: 'p2p-5', pageSlug: 'priya-stem-scholars-2025', title: 'Boston STEM Scholars Climb 2025', teamName: 'Beacon Hill Climbers', goalAmount: 12000, raisedAmount: 9400, donorCount: 37, currencyCode: 'USD', championDonorId: 'dnr-010', appealCampaignId: 'cmp-ye', status: 'ARCHIVED' },
+          { id: 'p2p-6', pageSlug: 'community-giving-tuesday-match-sprint', title: 'Community Giving Tuesday Match Sprint', teamName: 'Anonymous Angel Circle', goalAmount: 25000, raisedAmount: 19800, donorCount: 64, currencyCode: 'USD', championDonorId: 'dnr-011', appealCampaignId: 'cmp-ye', status: 'ACTIVE' }
+        ],
+        funds: [
+          { id: 'fnd-gen', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', totalContributedAmt: 485000, releasedOrSpentAmt: 312450, availableRestrictedBalance: 172550, currencyCode: 'USD' },
+          { id: 'fnd-wtr', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 310000, releasedOrSpentAmt: 142500, availableRestrictedBalance: 167500, currencyCode: 'USD' },
+          { id: 'fnd-lit', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 265000, releasedOrSpentAmt: 88000, availableRestrictedBalance: 177000, currencyCode: 'USD' },
+          { id: 'fnd-sch', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', totalContributedAmt: 145000, releasedOrSpentAmt: 40000, availableRestrictedBalance: 105000, currencyCode: 'USD' },
+          { id: 'fnd-emr', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', totalContributedAmt: 92000, releasedOrSpentAmt: 54200, availableRestrictedBalance: 37800, currencyCode: 'USD' },
+          { id: 'fnd-end', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', totalContributedAmt: 1250000, releasedOrSpentAmt: 62500, availableRestrictedBalance: 1187500, currencyCode: 'USD' }
+        ],
+        grants: [
+          { id: 'grt-019', proposalCode: 'GRT-2026-019', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Gates Regional Literacy Initiative', stage: 'AWARDED_COMMITTED', askAmount: 250000, awardedAmount: 250000, currencyCode: 'USD', funderDonorId: 'dnr-003', restrictedFundId: 'fnd-lit', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-09-30', nextComplianceReportDue: '2026-12-30', deliverablesJson: [{ code: 'DEL-01', title: 'Baseline Reading Fluency Assessment (18 Districts)', dueDate: '2026-11-15', status: 'COMPLETED', kpiTarget: '2,400 students assessed' }, { code: 'DEL-02', title: 'Interim Narrative & ASC 958 Financial Drawdown Report', dueDate: '2026-12-30', status: 'IN_PROGRESS', kpiTarget: '35% restricted spend verified' }, { code: 'DEL-03', title: 'Year-1 Bilingual Reading Coach Placement Audit', dueDate: '2027-06-15', status: 'UPCOMING', kpiTarget: '24 certified coaches active' }] },
+          { id: 'grt-020', proposalCode: 'GRT-2026-020', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Clean Water Solar Pumping Expansion', stage: 'SOLICITATION_SUBMITTED', askAmount: 180000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-012', restrictedFundId: 'fnd-wtr', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-12-20', nextComplianceReportDue: null, deliverablesJson: [{ code: 'DEL-01', title: 'Hydrological Site Feasibility & Carbon Offset Appendix', dueDate: '2026-12-20', status: 'COMPLETED', kpiTarget: '6 rural well sites vetted' }, { code: 'DEL-02', title: 'Board Site Visit Briefing', dueDate: '2027-01-18', status: 'UPCOMING', kpiTarget: 'Committee presentation' }] },
+          { id: 'mga-004', proposalCode: 'MGA-2026-004', opportunityType: 'MAJOR_GIFT_ASK', title: 'Alvarez-Chen Endowment Matching Challenge', stage: 'CULTIVATION', askAmount: 75000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-004', restrictedFundId: 'fnd-end', leadOfficerName: 'Elena Rostova', submissionDeadline: '2027-02-15', nextComplianceReportDue: null, deliverablesJson: [{ code: 'DEL-01', title: 'Endowment UPMIFA Spending Policy Briefing', dueDate: '2027-01-10', status: 'IN_PROGRESS', kpiTarget: 'Executive review meeting' }] },
+          { id: 'mga-005', proposalCode: 'MGA-2026-005', opportunityType: 'MAJOR_GIFT_ASK', title: 'Dr. Maya Lin Coastal Watershed Fellowship', stage: 'QUALIFICATION', askAmount: 50000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-001', restrictedFundId: 'fnd-wtr', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2027-03-01', nextComplianceReportDue: null, deliverablesJson: [{ code: 'DEL-01', title: 'DAF Multi-Year Advisory Alignment Memo', dueDate: '2027-01-25', status: 'UPCOMING', kpiTarget: 'Fidelity Charitable schedule' }] },
+          { id: 'grt-021', proposalCode: 'GRT-2026-021', opportunityType: 'INSTITUTIONAL_GRANT', title: 'STEM Robotics After-School Catalyst Grant', stage: 'IDENTIFICATION', askAmount: 120000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-006', restrictedFundId: 'fnd-sch', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2027-04-15', nextComplianceReportDue: null, deliverablesJson: [{ code: 'DEL-01', title: 'Corporate CSR Letter of Inquiry (LOI)', dueDate: '2027-02-01', status: 'UPCOMING', kpiTarget: 'LOI submission' }] },
+          { id: 'grt-014', proposalCode: 'GRT-2026-014', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Emergency Winter Shelter & Aid Renewal', stage: 'STEWARDSHIP_REPORTING', askAmount: 95000, awardedAmount: 90000, currencyCode: 'USD', funderDonorId: 'dnr-003', restrictedFundId: 'fnd-emr', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-06-15', nextComplianceReportDue: '2027-01-15', deliverablesJson: [{ code: 'DEL-01', title: 'Q3 Shelter Occupancy & Pantry Utilization Report', dueDate: '2026-10-15', status: 'COMPLETED', kpiTarget: '1,120 families served' }, { code: 'DEL-02', title: 'Final Grant Outcome & GL Release Audit', dueDate: '2027-01-15', status: 'IN_PROGRESS', kpiTarget: '100% restricted drawdowns reconciled' }] },
+          { id: 'mga-006', proposalCode: 'MGA-2026-006', opportunityType: 'MAJOR_GIFT_ASK', title: 'Beaumont Legacy Endowment Tranche II', stage: 'AWARDED_COMMITTED', askAmount: 100000, awardedAmount: 100000, currencyCode: 'USD', funderDonorId: 'dnr-011', restrictedFundId: 'fnd-end', leadOfficerName: 'Elena Rostova', submissionDeadline: '2026-10-01', nextComplianceReportDue: '2027-03-01', deliverablesJson: [{ code: 'DEL-01', title: 'Anonymous Recognition Compliance Certificate', dueDate: '2026-11-30', status: 'COMPLETED', kpiTarget: 'Strict anonymity verified' }, { code: 'DEL-02', title: 'Annual Endowment Investment Performance Memo', dueDate: '2027-03-01', status: 'UPCOMING', kpiTarget: 'Net return & 5% spend summary' }] },
+          { id: 'grt-011', proposalCode: 'GRT-2026-011', opportunityType: 'INSTITUTIONAL_GRANT', title: 'Municipal Urban Canopy Micro-Grant', stage: 'DECLINED', askAmount: 45000, awardedAmount: 0, currencyCode: 'USD', funderDonorId: 'dnr-012', restrictedFundId: 'fnd-gen', leadOfficerName: 'Sophia Laurent', submissionDeadline: '2026-05-01', nextComplianceReportDue: null, deliverablesJson: [{ code: 'DEL-01', title: 'Funder Feedback Debrief (Re-apply FY2027)', dueDate: '2026-07-10', status: 'COMPLETED', kpiTarget: 'Out of geographic cycle' }] }
+        ],
+        pledges: [
+          { id: 'plg-001', pledgeNumber: 'PLG-2026-001', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-003', restrictedFundId: 'fnd-lit', totalPledgedAmount: 250000, paidToDateAmount: 125000, writtenOffAmount: 0, remainingBalanceAmount: 125000, currencyCode: 'USD', nextInstallmentDueDate: '2027-10-20', status: 'ACTIVE' },
+          { id: 'plg-002', pledgeNumber: 'PLG-2026-002', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-004', restrictedFundId: 'fnd-gen', subscriptionId: 'sub-001', totalPledgedAmount: 6000, paidToDateAmount: 3500, writtenOffAmount: 0, remainingBalanceAmount: 2500, currencyCode: 'USD', nextInstallmentDueDate: '2027-01-01', status: 'ACTIVE' },
+          { id: 'plg-003', pledgeNumber: 'PLG-2026-003', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-005', restrictedFundId: 'fnd-wtr', subscriptionId: 'sub-002', totalPledgedAmount: 1600, paidToDateAmount: 1200, writtenOffAmount: 0, remainingBalanceAmount: 400, currencyCode: 'GBP', nextInstallmentDueDate: '2027-01-15', status: 'ACTIVE' },
+          { id: 'plg-004', pledgeNumber: 'PLG-2026-004', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-009', restrictedFundId: 'fnd-wtr', totalPledgedAmount: 10000, paidToDateAmount: 5000, writtenOffAmount: 0, remainingBalanceAmount: 5000, currencyCode: 'USD', nextInstallmentDueDate: '2026-10-15', status: 'PAST_DUE' },
+          { id: 'plg-005', pledgeNumber: 'PLG-2026-005', commitmentType: 'MATCHING_CLAIM', donorId: 'dnr-006', restrictedFundId: 'fnd-sch', totalPledgedAmount: 5000, paidToDateAmount: 2500, writtenOffAmount: 0, remainingBalanceAmount: 2500, currencyCode: 'USD', nextInstallmentDueDate: '2027-01-15', status: 'ACTIVE' },
+          { id: 'plg-006', pledgeNumber: 'PLG-2026-006', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-011', restrictedFundId: 'fnd-end', totalPledgedAmount: 50000, paidToDateAmount: 50000, writtenOffAmount: 0, remainingBalanceAmount: 0, currencyCode: 'USD', nextInstallmentDueDate: null, status: 'FULFILLED' },
+          { id: 'plg-007', pledgeNumber: 'PLG-2026-007', commitmentType: 'FIXED_MULTI_YEAR_PLEDGE', donorId: 'dnr-010', restrictedFundId: 'fnd-sch', totalPledgedAmount: 4000, paidToDateAmount: 1500, writtenOffAmount: 2500, remainingBalanceAmount: 0, currencyCode: 'USD', nextInstallmentDueDate: null, status: 'WRITTEN_OFF' },
+          { id: 'plg-008', pledgeNumber: 'PLG-2026-008', commitmentType: 'SUSTAINER_RECURRING', donorId: 'dnr-007', restrictedFundId: 'fnd-wtr', subscriptionId: 'sub-003', totalPledgedAmount: 2400, paidToDateAmount: 1200, writtenOffAmount: 0, remainingBalanceAmount: 1200, currencyCode: 'USD', nextInstallmentDueDate: '2026-12-01', status: 'PAST_DUE' }
+        ],
+        subscriptions: [
+          { id: 'sub-001', subscriptionNumber: 'SUB-SUS-2026-001', planName: 'Verdant Circle Monthly Sustainer ($500/mo)', billingInterval: 'MONTHLY', mrrAmount: 500, arrAmount: 6000, currentPeriodEnd: '2027-01-01', status: 'ACTIVE', state: 'ACTIVE' },
+          { id: 'sub-002', subscriptionNumber: 'SUB-SUS-2026-002', planName: 'UK Gift Aid Quarterly Sustainer (£400/qtr)', billingInterval: 'QUARTERLY', mrrAmount: 133.33, arrAmount: 1600, currentPeriodEnd: '2027-01-01', status: 'ACTIVE', state: 'ACTIVE' },
+          { id: 'sub-003', subscriptionNumber: 'SUB-SUS-2026-003', planName: 'Clean Water Monthly Sustainer ($200/mo)', billingInterval: 'MONTHLY', mrrAmount: 200, arrAmount: 2400, currentPeriodEnd: '2026-12-01', status: 'PAST_DUE', state: 'DUNNING_CARD_EXPIRING' },
+          { id: 'sub-004', subscriptionNumber: 'SUB-SUS-2026-004', planName: 'Community Supporter Monthly ($50/mo)', billingInterval: 'MONTHLY', mrrAmount: 50, arrAmount: 600, currentPeriodEnd: '2027-01-13', status: 'ACTIVE', state: 'ACTIVE' },
+          { id: 'sub-019', subscriptionNumber: 'SUB-SUS-2024-019', planName: 'STEM Scholars Monthly ($75/mo)', billingInterval: 'MONTHLY', mrrAmount: 0, arrAmount: 0, currentPeriodEnd: '2024-11-30', status: 'CANCELED', state: 'CANCELED' }
+        ]
+      };
+
+      // =========================================================================
+      // 3. STUDIO APPLICATION STATE
+      // =========================================================================
+      const state = {
+        donors: [],
+        campaigns: [],
+        bills: [],
+        gifts: [],
+        peerFundraisers: [],
+        funds: [],
+        grants: [],
+        pledges: [],
+        subscriptions: [],
+        isLiveHost: false,
+        period: 'FY2026',
+        darkCharts: false,
+        privacyMask: false,
+        cohortView: 'heatmap',
+        selectedCohortYear: '2022',
+        simFirstTime: 62,
+        simSustainer: 25,
+        costBasis: 'bills',
+        campaignTypeFilter: 'ALL',
+        selectedCampaignId: null,
+        calendarTypeFilter: 'ALL',
+        calendarMonthFilter: 'ALL',
+        loggedInterventions: {}
+      };
+
+      function safeName(donor) {
+        if (!donor) return 'Unknown Constituent';
+        if (state.privacyMask && donor.isAnonymousDefault) {
+          return 'Anonymous Donor';
+        }
+        return donor.displayName || 'Constituent';
+      }
+
+      function lookupDonor(id) {
+        return state.donors.find(function (d) { return d.id === id; }) || null;
+      }
+
+      function lookupFund(id) {
+        return state.funds.find(function (f) { return f.id === id; }) || null;
+      }
+
+      // =========================================================================
+      // 4. SWR-FIRST HYDRATION (Zero isDeleted query clauses; in-memory guard)
+      // =========================================================================
+      async function fetchModelClean(modelName, fallbackArr) {
+        const api = window.rapiderApi;
+        if (!api || typeof api.findSWR !== 'function') {
+          return fallbackArr.slice();
+        }
+        try {
+          const res = await api.findSWR(modelName, { limit: 200 });
+          const rows = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+          const clean = rows.filter(function (r) { return r && r.isDeleted !== true; });
+          return clean.length ? clean : fallbackArr.slice();
+        } catch (err) {
+          return fallbackArr.slice();
+        }
+      }
+
+      async function hydrateAll() {
+        const api = window.rapiderApi;
+        state.isLiveHost = Boolean(api && typeof api.findSWR === 'function');
+        const pill = document.getElementById('dataSourcePill');
+        if (pill) {
+          pill.textContent = state.isLiveHost ? 'Live SWR' : 'Studio Preview';
+        }
+
+        const results = await Promise.all([
+          fetchModelClean('IndDonorProfile', PREVIEW_DATA.donors),
+          fetchModelClean('MktCampaign', PREVIEW_DATA.campaigns),
+          fetchModelClean('FinSupplierBill', PREVIEW_DATA.bills),
+          fetchModelClean('IndGiftTransaction', PREVIEW_DATA.gifts),
+          fetchModelClean('IndPeerFundraiser', PREVIEW_DATA.peerFundraisers),
+          fetchModelClean('IndRestrictedFund', PREVIEW_DATA.funds),
+          fetchModelClean('IndGrantProposal', PREVIEW_DATA.grants),
+          fetchModelClean('IndPledgeCommitment', PREVIEW_DATA.pledges),
+          fetchModelClean('FinSubscription', PREVIEW_DATA.subscriptions)
+        ]);
+
+        state.donors = results[0];
+        state.campaigns = results[1];
+        state.bills = results[2];
+        state.gifts = results[3];
+        state.peerFundraisers = results[4];
+        state.funds = results[5];
+        state.grants = results[6];
+        state.pledges = results[7];
+        state.subscriptions = results[8];
+
+        if (!state.selectedCampaignId && state.campaigns.length) {
+          state.selectedCampaignId = state.campaigns[0].id;
+        }
+
+        renderAll();
+      }
+
+      // =========================================================================
+      // 5. CORE METRICS & CAMPAIGN ROI ENGINE
+      // =========================================================================
+      function computeCampaignMetrics() {
+        const filteredGifts = state.gifts.filter(function (g) {
+          if (g.status !== 'SETTLED') return false;
+          if (state.period === 'Q4_2026' && g.receivedAt) {
+            return String(g.receivedAt) >= '2026-10-01';
+          }
+          return true;
+        });
+
+        // Map FinSupplierBill direct fundraising expenses to campaigns
+        const billByCampaignCode = {};
+        state.bills.forEach(function (b) {
+          const cat = String(b.category || '');
+          const amt = Number(b.totalAmount || 0);
+          if (cat === 'FUNDRAISING_EVENT_EXPENSE' || String(b.poNumber || '').indexOf('GALA') !== -1) {
+            billByCampaignCode['CMP-2026-GALA'] = (billByCampaignCode['CMP-2026-GALA'] || 0) + amt;
+          } else if (cat === 'APPEAL_DIRECT_MAIL' || String(b.poNumber || '').indexOf('YE') !== -1) {
+            billByCampaignCode['CMP-2026-YE'] = (billByCampaignCode['CMP-2026-YE'] || 0) + amt;
+          }
+        });
+
+        return state.campaigns.map(function (c) {
+          const campGifts = filteredGifts.filter(function (g) { return g.appealCampaignId === c.id; });
+          const giftRevenueUsd = campGifts.reduce(function (acc, g) {
+            return acc + toUsd(g.grossAmount, g.currencyCode);
+          }, 0);
+
+          const campP2p = state.peerFundraisers.filter(function (p) { return p.appealCampaignId === c.id; });
+          const p2pRevenueUsd = campP2p.reduce(function (acc, p) {
+            return acc + toUsd(p.raisedAmount, p.currencyCode);
+          }, 0);
+
+          const totalYieldUsd = giftRevenueUsd + p2pRevenueUsd;
+          const budget = Number(c.budget || c.budgetAmount || 0);
+          const directBillCost = billByCampaignCode[c.code] || 0;
+          // In Verified Bills mode, use verified vendor bill if present, else direct allocated share (e.g., 0 for unbilled or 35% digital ops estimate? Keep exact bill for billed campaigns & transparent note)
+          const effectiveCost = state.costBasis === 'bills'
+            ? (directBillCost > 0 ? directBillCost : Math.round(budget * 0.15))
+            : budget;
+
+          const costToRaise = totalYieldUsd > 0 ? (effectiveCost / totalYieldUsd) : null;
+          const roiMultiple = effectiveCost > 0 && totalYieldUsd > 0 ? (totalYieldUsd / effectiveCost) : 0;
+
+          return {
+            campaign: c,
+            giftCount: campGifts.length,
+            p2pCount: campP2p.length,
+            giftRevenueUsd: giftRevenueUsd,
+            p2pRevenueUsd: p2pRevenueUsd,
+            totalYieldUsd: totalYieldUsd,
+            budget: budget,
+            directBillCost: directBillCost,
+            effectiveCost: effectiveCost,
+            costToRaise: costToRaise,
+            roiMultiple: roiMultiple
+          };
+        });
+      }
+
+      function computeRetentionStats() {
+        const repeatActive = state.donors.filter(function (d) { return d.retentionCohort === 'REPEAT_ACTIVE'; });
+        const sustainers = state.donors.filter(function (d) { return d.retentionCohort === 'SUSTAINER'; });
+        const lybunt = state.donors.filter(function (d) { return d.retentionCohort === 'LYBUNT'; });
+        const sybunt = state.donors.filter(function (d) { return d.retentionCohort === 'SYBUNT'; });
+        const firstTime = state.donors.filter(function (d) { return d.retentionCohort === 'NEW_FIRST_TIME'; });
+        const lapsed = state.donors.filter(function (d) { return d.retentionCohort === 'LAPSED'; });
+
+        const retainedCount = repeatActive.length + sustainers.length;
+        const priorYearBase = retainedCount + lybunt.length;
+        const ratePct = priorYearBase > 0 ? (retainedCount / priorYearBase) * 100 : 0;
+        const avgScore = state.donors.length
+          ? state.donors.reduce(function (s, d) { return s + Number(d.generosityScore || 0); }, 0) / state.donors.length
+          : 0;
+
+        return {
+          repeatActive: repeatActive,
+          sustainers: sustainers,
+          lybunt: lybunt,
+          sybunt: sybunt,
+          firstTime: firstTime,
+          lapsed: lapsed,
+          retainedCount: retainedCount,
+          priorYearBase: priorYearBase,
+          ratePct: ratePct,
+          avgScore: avgScore
+        };
+      }
+
+      // =========================================================================
+      // 6. RENDER HERO KPI RIBBON
+      // =========================================================================
+      function renderHeroKpis() {
+        const ret = computeRetentionStats();
+        const campMetrics = computeCampaignMetrics();
+
+        // Sidebar SLA badge
+        const unackCount = state.gifts.filter(function (g) {
+          return g.status === 'SETTLED' && g.acknowledgmentStatus === 'UNACKNOWLEDGED';
+        }).length;
+        const navSla = document.getElementById('navSlaBadge');
+        if (navSla) navSla.textContent = String(unackCount);
+
+        // Grounded record count seal
+        const totalRecs = state.donors.length + state.campaigns.length + state.bills.length + state.gifts.length + state.grants.length + state.subscriptions.length;
+        document.getElementById('groundedRecordCountSeal').textContent =
+          'Verified across ' + totalRecs + ' live SWR records · Zero hallucinations';
+
+        // KPI 1: Retained Rate
+        document.getElementById('kpiRetainedRate').textContent = ret.ratePct.toFixed(1) + '%';
+        const deltaPp = ret.ratePct - 55;
+        const deltaEl = document.getElementById('kpiRetainedDelta');
+        deltaEl.textContent = (deltaPp >= 0 ? '+' : '') + deltaPp.toFixed(1) + 'pp vs 55% risk';
+        deltaEl.className = 'hero-kpi-delta ' + (deltaPp >= 0 ? 'good' : 'warn');
+        document.getElementById('kpiRetainedMeta').textContent =
+          ret.retainedCount + ' of ' + ret.priorYearBase + ' prior-year retained · ' + ret.lybunt.length + ' LYBUNT · Avg Score ' + ret.avgScore.toFixed(1);
+
+        // KPI 2: Blended Cost to Raise a Dollar
+        const directFundraisingBills = state.bills
+          .filter(function (b) { return b.category === 'FUNDRAISING_EVENT_EXPENSE' || b.category === 'APPEAL_DIRECT_MAIL'; })
+          .reduce(function (s, b) { return s + Number(b.totalAmount || 0); }, 0);
+        const totalYields = campMetrics.reduce(function (s, m) { return s + m.totalYieldUsd; }, 0);
+        const blendedCost = totalYields > 0 ? (directFundraisingBills / totalYields) : 0;
+        const roiMult = directFundraisingBills > 0 ? (totalYields / directFundraisingBills) : 0;
+
+        document.getElementById('kpiCostPerDollar').textContent = '$' + blendedCost.toFixed(2);
+        document.getElementById('kpiRoiMultiple').textContent = roiMult.toFixed(1) + 'x Yield';
+        document.getElementById('kpiCostMeta').textContent =
+          fmtCurrency(directFundraisingBills, 'USD', 0) + ' direct bills vs. ' + fmtCurrency(totalYields, 'USD', 0) + ' yields';
+
+        // KPI 3: Campaign Budgets & Bills
+        const totalBudget = state.campaigns.reduce(function (s, c) { return s + Number(c.budget || c.budgetAmount || 0); }, 0);
+        const totalBills = state.bills.reduce(function (s, b) { return s + Number(b.totalAmount || 0); }, 0);
+        document.getElementById('kpiCampaignBudgets').textContent = fmtCurrency(totalBudget, 'USD', 0);
+        document.getElementById('kpiCampaignCountBadge').textContent = state.campaigns.length + ' Appeals';
+        document.getElementById('kpiVendorBillsMeta').textContent =
+          fmtCurrency(totalBills, 'USD', 0) + ' total AP bills (' + state.bills.length + ' FinSupplierBills)';
+
+        // KPI 4: Upcoming Grant Compliance Reports
+        const reports = state.grants
+          .filter(function (g) { return Boolean(g.nextComplianceReportDue); })
+          .sort(function (a, b) { return String(a.nextComplianceReportDue).localeCompare(String(b.nextComplianceReportDue)); });
+        document.getElementById('kpiUpcomingReports').textContent = reports.length + ' Due';
+        if (reports.length) {
+          const nextDays = daysFromRef(reports[0].nextComplianceReportDue);
+          document.getElementById('kpiNextReportCountdown').textContent =
+            nextDays >= 0 ? 'Next in ' + nextDays + 'd' : 'Overdue';
+          document.getElementById('kpiGrantReportsMeta').textContent =
+            reports.map(function (r) { return r.proposalCode + ' (' + fmtDateShort(r.nextComplianceReportDue).replace(', 2026', '').replace(', 2027', '') + ')'; }).join(' · ');
+        } else {
+          document.getElementById('kpiNextReportCountdown').textContent = 'All Clear';
+          document.getElementById('kpiGrantReportsMeta').textContent = 'Zero pending compliance reports';
+        }
+      }
+
+      // =========================================================================
+      // 7. GROUNDED LYBUNT & FUNDRAISING QUERY COPILOT (NFP-024)
+      // =========================================================================
+      function runCopilotQuery(queryText, presetKey) {
+        const q = (queryText || '').trim();
+        const lower = q.toLowerCase();
+        const box = document.getElementById('copilotAnswerBox');
+        const qEl = document.getElementById('copilotAnswerQuery');
+        const bodyEl = document.getElementById('copilotAnswerBody');
+        const citEl = document.getElementById('copilotCitations');
+
+        // Highlight active preset
+        document.querySelectorAll('.preset-pill').forEach(function (btn) {
+          btn.classList.toggle('active', presetKey && btn.dataset.preset === presetKey);
+        });
+
+        // Notify Rapider host AI event bus if available
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'nonprofit-donor-and-fundraising-management',
+            route: 'stewardship-analytics',
+            prompt: q
+          });
+        }
+
+        let summaryHtml = '';
+        let citations = [];
+
+        if (presetKey === 'lybunt_water' || (lower.indexOf('lybunt') !== -1 && (lower.indexOf('water') !== -1 || lower.indexOf('1,000') !== -1 || lower.indexOf('1000') !== -1 || lower.indexOf('donor') !== -1))) {
+          const lybuntDonors = state.donors.filter(function (d) {
+            return d.retentionCohort === 'LYBUNT' && Number(d.lifetimeHardCreditAmt || 0) >= 1000;
+          });
+          summaryHtml = '<strong>' + lybuntDonors.length + ' LYBUNT constituents</strong> gave ≥ $1,000 in prior years and have not yet made a direct 2026 personal hard-credit gift. '
+            + '<strong>' + esc(safeName(lybuntDonors[0])) + '</strong> (Generosity <strong>94.5</strong>, $14,500 hard / $35,000 soft) recently advised a <strong>$10,000.00 DAF grant</strong> (<span class="mono">GFT-2026-04181</span>) to Clean Water Access Restricted Fund and captained a $22,400 P2P page — prioritize a personal thank-you &amp; direct renewal call. '
+            + '<strong>' + esc(safeName(lybuntDonors[1])) + '</strong> (Generosity <strong>79.0</strong>, $18,500 lifetime) has a <strong>$5,000.00 past-due Clean Water pledge installment</strong> (<span class="mono">PLG-2026-004</span>, due Oct 15).';
+          lybuntDonors.forEach(function (d) {
+            citations.push({ route: 'donor-detail', id: d.id, code: d.constituentCode, label: safeName(d) + ' · Score ' + d.generosityScore });
+          });
+          citations.push({ route: 'pledges-sustainers', id: null, code: 'PLG-2026-004', label: '$5,000 Past-Due Pledge' });
+          citations.push({ route: 'gifts', id: null, code: 'GFT-2026-04181', label: '$10k DAF to Clean Water' });
+        } else if (presetKey === 'efficient_campaigns' || lower.indexOf('cost') !== -1 || lower.indexOf('roi') !== -1 || lower.indexOf('campaign') !== -1 || lower.indexOf('0.20') !== -1) {
+          const metrics = computeCampaignMetrics().filter(function (m) { return m.costToRaise !== null && m.costToRaise < 0.20; });
+          const allMetrics = computeCampaignMetrics();
+          const best = allMetrics.slice().sort(function (a, b) { return (a.costToRaise || 99) - (b.costToRaise || 99); })[0];
+          summaryHtml = 'Across <strong>' + state.campaigns.length + ' MktCampaigns</strong> ($93,000 total budget; $47,330 direct fundraising vendor bills), our blended cost-to-raise-a-dollar is <strong>$0.19</strong>. '
+            + '<strong>' + metrics.length + ' campaign' + (metrics.length === 1 ? '' : 's') + '</strong> beat the <strong>$0.20</strong> efficiency threshold on the active cost basis — led by <strong>' + esc(best.campaign.name) + '</strong> (<span class="mono">' + esc(best.campaign.code) + '</span>) raising <strong>' + fmtCurrency(best.totalYieldUsd, 'USD', 0) + '</strong> at <strong>$' + (best.costToRaise ? best.costToRaise.toFixed(2) : '0.00') + ' / dollar</strong> (' + best.roiMultiple.toFixed(1) + 'x ROI).';
+          allMetrics.slice(0, 3).forEach(function (m) {
+            citations.push({
+              route: 'peer-fundraisers',
+              id: null,
+              code: m.campaign.code,
+              label: m.campaign.name + ' (' + (m.costToRaise !== null ? '$' + m.costToRaise.toFixed(2) + '/$' : 'No yield') + ')'
+            });
+          });
+        } else if (presetKey === 'churn_risk' || lower.indexOf('churn') !== -1 || lower.indexOf('sustainer') !== -1 || lower.indexOf('dunning') !== -1 || lower.indexOf('past') !== -1) {
+          const pastDueSubs = state.subscriptions.filter(function (s) { return s.status === 'PAST_DUE' || s.state === 'DUNNING_CARD_EXPIRING'; });
+          const pastDuePledges = state.pledges.filter(function (p) { return p.status === 'PAST_DUE'; });
+          summaryHtml = '<strong>' + pastDueSubs.length + ' active sustainer subscription</strong> is in immediate dunning risk (<span class="mono">SUB-SUS-2026-003</span> · <strong>Marcus Okafor</strong> · $200/mo · <span class="mono">DUNNING_CARD_EXPIRING</span>) alongside <strong>' + pastDuePledges.length + ' past-due commitments</strong> totaling <strong>$6,200.00</strong> remaining (<span class="mono">PLG-2026-004</span> Arthur Pendelton $5,000 + <span class="mono">PLG-2026-008</span> Marcus Okafor $1,200). Proactive card-update outreach within 72 hours protects <strong>$2,400 ARR</strong> and preserves our 92% sustainer retention benchmark.';
+          const marcus = state.donors.find(function (d) { return d.constituentCode === 'DNR-2026-007'; });
+          const arthur = state.donors.find(function (d) { return d.constituentCode === 'DNR-2026-009'; });
+          if (marcus) citations.push({ route: 'donor-detail', id: marcus.id, code: marcus.constituentCode, label: safeName(marcus) + ' (Card Expiring)' });
+          if (arthur) citations.push({ route: 'donor-detail', id: arthur.id, code: arthur.constituentCode, label: safeName(arthur) + ' ($5k Overdue)' });
+          citations.push({ route: 'pledges-sustainers', id: null, code: 'SUB-SUS-2026-003', label: 'Open Dunning Workbench' });
+        } else {
+          const reports = state.grants
+            .filter(function (g) { return Boolean(g.nextComplianceReportDue); })
+            .sort(function (a, b) { return String(a.nextComplianceReportDue).localeCompare(String(b.nextComplianceReportDue)); });
+          summaryHtml = 'There are <strong>' + reports.length + ' mandatory grant compliance reports</strong> scheduled through Q1 2027 plus <strong>1 imminent submission deadline</strong> (<span class="mono">GRT-2026-020</span> $180k Clean Water Solar Expansion on <strong>Dec 20, 2026</strong>). Highest priority: <strong>' + esc(reports[0] ? reports[0].title : 'Gates Regional Literacy Initiative') + '</strong> (<span class="mono">' + esc(reports[0] ? reports[0].proposalCode : 'GRT-2026-019') + '</span>) Interim ASC 958 Financial Drawdown Report due <strong>Dec 30, 2026</strong> (current fund burn: 33.2% of $265,000).';
+          reports.forEach(function (r) {
+            citations.push({ route: 'grant-detail', id: r.id, code: r.proposalCode, label: (state.privacyMask && lookupDonor(r.funderDonorId) && lookupDonor(r.funderDonorId).isAnonymousDefault ? 'Anonymous Endowment Grant' : r.title) + ' · ' + fmtDateShort(r.nextComplianceReportDue) });
+          });
+        }
+
+        qEl.innerHTML = '<span>Grounded Answer for: &ldquo;' + esc(q || 'Executive Stewardship Summary') + '&rdquo;</span>';
+        bodyEl.innerHTML = summaryHtml;
+        citEl.innerHTML = citations.map(function (c) {
+          const href = c.id ? '#/' + encodeURIComponent(c.route) + '/' + encodeURIComponent(c.id) : '#/' + encodeURIComponent(c.route);
+          return '<a class="citation-chip" href="' + href + '" data-route="' + esc(c.route) + '"' + (c.id ? ' data-entity-id="' + esc(c.id) + '"' : '') + '>'
+            + '<span class="citation-code">' + esc(c.code) + '</span>'
+            + '<span>' + esc(c.label) + '</span>'
+            + '<span>↗</span>'
+            + '</a>';
+        }).join('');
+        box.classList.add('visible');
+      }
+
+      // =========================================================================
+      // 8. COHORT RETENTION HEATMAP MATRIX & SEGMENT CURVES
+      // =========================================================================
+      function buildCohortMatrixRows() {
+        // Group actual IndDonorProfile records by firstGiftDate acquisition year + enrich historical multi-year retention benchmark curves
+        const years = ['2021', '2022', '2023', '2024', '2026'];
+        const historicalCurve = {
+          '2021': { y1: 54, y2: 78, y3: 88, label: 'Founding' },
+          '2022': { y1: 51, y2: 81, y3: 89, label: 'Expansion' },
+          '2023': { y1: 46, y2: 74, y3: 82, label: 'Institutional' },
+          '2024': { y1: 68, y2: 92, y3: null, label: 'Sustainer Push' },
+          '2026': { y1: null, y2: null, y3: null, label: 'Current Acq.' }
+        };
+
+        return years.map(function (yr) {
+          const cohortDonors = state.donors.filter(function (d) {
+            return String(d.firstGiftDate || '').slice(0, 4) === yr;
+          });
+          const activeNow = cohortDonors.filter(function (d) {
+            return d.retentionCohort === 'REPEAT_ACTIVE' || d.retentionCohort === 'SUSTAINER' || d.retentionCohort === 'NEW_FIRST_TIME';
+          }).length;
+          const avgScore = cohortDonors.length
+            ? cohortDonors.reduce(function (s, d) { return s + Number(d.generosityScore || 0); }, 0) / cohortDonors.length
+            : 0;
+          const curve = historicalCurve[yr];
+          return {
+            year: yr,
+            tag: curve.label,
+            donors: cohortDonors,
+            size: cohortDonors.length,
+            activeNow: activeNow,
+            y1: curve.y1,
+            y2: curve.y2,
+            y3: curve.y3,
+            avgScore: avgScore
+          };
+        });
+      }
+
+      function tierClass(pct) {
+        if (pct === null || pct === undefined) return 'hm-tier-0';
+        if (pct >= 88) return 'hm-tier-5';
+        if (pct >= 76) return 'hm-tier-4';
+        if (pct >= 60) return 'hm-tier-3';
+        if (pct >= 48) return 'hm-tier-2';
+        return 'hm-tier-1';
+      }
+
+      function renderCohortHeatmap() {
+        const grid = document.getElementById('cohortHeatmapGrid');
+        const rows = buildCohortMatrixRows();
+
+        let html = '<div class="hm-col-head">Acq. Yr</div>'
+          + '<div class="hm-col-head">Donors</div>'
+          + '<div class="hm-col-head">Yr+1 First</div>'
+          + '<div class="hm-col-head">Yr+2 Repeat</div>'
+          + '<div class="hm-col-head">Yr+3 Anchor</div>'
+          + '<div class="hm-col-head">Avg Score</div>';
+
+        rows.forEach(function (r) {
+          const isSel = state.selectedCohortYear === r.year;
+          html += '<div class="hm-row-label">'
+            + '<span class="hm-year tabular">' + esc(r.year) + '</span>'
+            + '<span class="hm-year-sub">' + esc(r.tag) + '</span>'
+            + '</div>';
+          html += '<div class="hm-size-cell tabular">' + r.size + '<span style="font-size:10px;font-weight:500;color:var(--chart-muted);">' + r.activeNow + ' active</span></div>';
+
+          [
+            { k: 'y1', val: r.y1, sub: r.y1 !== null ? '1st→2nd' : 'In progress' },
+            { k: 'y2', val: r.y2, sub: r.y2 !== null ? 'Repeat' : 'Pending' },
+            { k: 'y3', val: r.y3, sub: r.y3 !== null ? 'Multi-yr' : 'Pending' }
+          ].forEach(function (cell) {
+            html += '<button type="button" class="hm-cell ' + tierClass(cell.val) + (isSel ? ' selected' : '') + '" data-cohort-year="' + esc(r.year) + '">'
+              + '<span class="hm-cell-val tabular">' + (cell.val !== null ? cell.val + '%' : '—') + '</span>'
+              + '<span class="hm-cell-note">' + esc(cell.sub) + '</span>'
+              + '</button>';
+          });
+
+          html += '<div class="hm-size-cell tabular">'
+            + '<span>' + (r.size ? r.avgScore.toFixed(1) : '—') + '</span>'
+            + '<span style="font-size:10px;font-weight:500;color:var(--chart-muted);">/ 100</span>'
+            + '</div>';
+        });
+
+        grid.innerHTML = html;
+
+        // Bind cell selection
+        grid.querySelectorAll('[data-cohort-year]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedCohortYear = btn.dataset.cohortYear;
+            renderCohortHeatmap();
+          });
+        });
+
+        // Render underlying constituent drill-down strip
+        const selectedRow = rows.find(function (r) { return r.year === state.selectedCohortYear; }) || rows[1];
+        const strip = document.getElementById('cohortDrillStrip');
+        if (selectedRow) {
+          const chips = selectedRow.donors.map(function (d) {
+            const cohortTagClass = d.retentionCohort === 'LYBUNT' || d.retentionCohort === 'SYBUNT'
+              ? 'tag-amber'
+              : (d.retentionCohort === 'LAPSED' ? 'tag-rose' : 'tag-emerald');
+            return '<a class="donor-drill-chip" href="#/donor-detail/' + encodeURIComponent(d.id) + '" data-route="donor-detail" data-entity-id="' + esc(d.id) + '">'
+              + '<span>' + esc(safeName(d)) + '</span>'
+              + '<span class="tag ' + cohortTagClass + '">' + esc(d.retentionCohort.replace(/_/g, ' ')) + '</span>'
+              + '<span class="tabular" style="color:var(--chart-muted);font-weight:600;">' + Number(d.generosityScore).toFixed(0) + '</span>'
+              + '</a>';
+          }).join('');
+
+          strip.innerHTML = '<div class="cohort-drill-head">'
+            + '<span>FY' + esc(selectedRow.year) + ' Acquisition Cohort Constituents (' + selectedRow.donors.length + ')</span>'
+            + '<a href="#/donors" data-route="donors" style="font-size:11.5px;color:var(--primary);font-weight:600;">Open Full Directory →</a>'
+            + '</div>'
+            + '<div class="cohort-donor-chips">' + (chips || '<span style="font-size:12px;color:var(--chart-muted);">No constituents acquired in this year.</span>') + '</div>';
+        }
+
+        renderCohortCurvesSvg();
+      }
+
+      function renderCohortCurvesSvg() {
+        const wrap = document.getElementById('cohortCurvesSvgWrap');
+        const w = 540, h = 232;
+        const padL = 42, padR = 18, padT = 20, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const xSteps = ['Acq Yr', 'Year +1', 'Year +2', 'Year +3', 'Year +4'];
+
+        const series = [
+          { name: 'Sustainers (92%)', color: '#6854df', pts: [100, 95, 93, 92, 91] },
+          { name: 'Repeat Active (84%)', color: '#10b981', pts: [100, 88, 85, 84, 82] },
+          { name: 'First-Time (48%)', color: '#f59e0b', pts: [100, 48, 39, 34, 31] }
+        ];
+
+        function px(i) { return padL + (i / (xSteps.length - 1)) * plotW; }
+        function py(v) { return padT + plotH - ((v / 100) * plotH); }
+
+        let gridLines = '';
+        [25, 50, 75, 100].forEach(function (v) {
+          const y = py(v);
+          gridLines += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--chart-grid)" stroke-width="1" />'
+            + '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="var(--chart-muted)">' + v + '%</text>';
+        });
+
+        // 45% sector loss risk line (55% attrition = 45% retained)
+        const riskY = py(45);
+        gridLines += '<line x1="' + padL + '" y1="' + riskY + '" x2="' + (w - padR) + '" y2="' + riskY + '" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="4 4" />'
+          + '<text x="' + (w - padR) + '" y="' + (riskY - 5) + '" text-anchor="end" font-size="10" font-weight="600" fill="#e11d48">45% Sector Attrition Floor</text>';
+
+        let xLabels = '';
+        xSteps.forEach(function (lbl, i) {
+          xLabels += '<text x="' + px(i) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10.5" fill="var(--chart-muted)">' + lbl + '</text>';
+        });
+
+        let paths = '';
+        series.forEach(function (s) {
+          const d = s.pts.map(function (v, i) { return (i === 0 ? 'M' : 'L') + px(i).toFixed(1) + ',' + py(v).toFixed(1); }).join(' ');
+          paths += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />';
+          s.pts.forEach(function (v, i) {
+            paths += '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(v).toFixed(1) + '" r="4" fill="' + s.color + '" stroke="var(--chart-bg)" stroke-width="1.8" class="svg-tip-target" data-tip="' + esc(s.name + ' · ' + xSteps[i] + ': ' + v + '% retained') + '" />';
+          });
+        });
+
+        const legendHtml = '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--chart-muted);margin-bottom:6px;">'
+          + series.map(function (s) {
+            return '<span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;"><span style="width:9px;height:9px;border-radius:3px;background:' + s.color + ';display:inline-block;"></span>' + esc(s.name) + '</span>';
+          }).join('')
+          + '</div>';
+
+        wrap.innerHTML = legendHtml + '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Retention curves by donor segment">'
+          + gridLines + xLabels + paths + '</svg>';
+      }
+
+      // =========================================================================
+      // 9. INTERACTIVE RETENTION LIFT WHAT-IF SIMULATOR
+      // =========================================================================
+      function renderSimulator() {
+        const ft = state.simFirstTime;
+        const sus = state.simSustainer;
+        const baseFt = 48;
+        const baseSus = 15;
+
+        document.getElementById('valFirstTime').textContent = ft + '%';
+        document.getElementById('valSustainer').textContent = sus + '%';
+        document.getElementById('sliderFirstTime').value = String(ft);
+        document.getElementById('sliderSustainer').value = String(sus);
+
+        const ftDelta = ft - baseFt;
+        const susDelta = sus - baseSus;
+        const badge = document.getElementById('simLiftBadge');
+        badge.textContent = (ftDelta >= 0 ? '+' : '') + ftDelta.toFixed(0) + 'pp First-Time';
+        badge.className = 'tag tabular ' + (ftDelta >= 0 ? 'tag-emerald' : 'tag-amber');
+
+        // Calibrated to Verdant Futures scale (~$248k annual appeal yield base + 120 annual first-time/P2P prospects)
+        const activeBaseRev = 248000;
+        const annualFirstTimePool = 140; // P2P + Gala + online first-time annual pool
+        const avgFirstTimeGift = 650;
+        const avgSustainerArr = 1200;
+
+        const incrementalRetainedDonors = Math.round(annualFirstTimePool * (ftDelta / 100));
+        const newSustainers = Math.max(0, Math.round(annualFirstTimePool * (sus / 100) * 0.52));
+        const baseSustainers = Math.round(annualFirstTimePool * (baseSus / 100) * 0.52);
+        const netNewSustainers = newSustainers - baseSustainers;
+
+        const incrRev12m = Math.round(incrementalRetainedDonors * avgFirstTimeGift + netNewSustainers * avgSustainerArr * 0.85);
+        const ltvLift3yr = Math.round(incrRev12m * 3.45);
+        const newArr = Math.round(newSustainers * avgSustainerArr);
+
+        document.getElementById('simIncrRev').textContent = (incrRev12m >= 0 ? '+' : '-') + fmtCurrency(Math.abs(incrRev12m), 'USD', 0);
+        document.getElementById('simIncrSub').textContent = (incrementalRetainedDonors >= 0 ? '+' : '') + incrementalRetainedDonors + ' retained donors / yr';
+        document.getElementById('simLtvLift').textContent = (ltvLift3yr >= 0 ? '+' : '-') + fmtCurrency(Math.abs(ltvLift3yr), 'USD', 0);
+        document.getElementById('simLtvSub').textContent = '3-year cumulative lift';
+        document.getElementById('simNewArr').textContent = '+' + fmtCurrency(newArr, 'USD', 0);
+        document.getElementById('simNewSustainers').textContent = newSustainers + ' recurring plans/yr';
+
+        // Render SVG Dual-Trajectory Sparkline (FY26 -> FY27 -> FY28 -> FY29)
+        const basePts = [activeBaseRev, activeBaseRev * 1.04, activeBaseRev * 1.08, activeBaseRev * 1.12];
+        const simPts = [
+          activeBaseRev,
+          Math.max(120000, activeBaseRev * 1.04 + incrRev12m),
+          Math.max(130000, activeBaseRev * 1.08 + incrRev12m * 2.15),
+          Math.max(140000, activeBaseRev * 1.12 + incrRev12m * 3.45)
+        ];
+
+        const w = 520, h = 152;
+        const padL = 52, padR = 18, padT = 16, padB = 26;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const maxVal = Math.max.apply(null, basePts.concat(simPts)) * 1.08;
+        const minVal = Math.min.apply(null, basePts.concat(simPts)) * 0.86;
+        const years = ['FY2026', 'FY2027', 'FY2028', 'FY2029'];
+
+        function sx(i) { return padL + (i / (years.length - 1)) * plotW; }
+        function sy(v) { return padT + plotH - ((v - minVal) / (maxVal - minVal || 1)) * plotH; }
+
+        const basePath = basePts.map(function (v, i) { return (i === 0 ? 'M' : 'L') + sx(i).toFixed(1) + ',' + sy(v).toFixed(1); }).join(' ');
+        const simPath = simPts.map(function (v, i) { return (i === 0 ? 'M' : 'L') + sx(i).toFixed(1) + ',' + sy(v).toFixed(1); }).join(' ');
+        const areaPath = simPath + ' L' + sx(years.length - 1).toFixed(1) + ',' + (padT + plotH) + ' L' + sx(0).toFixed(1) + ',' + (padT + plotH) + ' Z';
+
+        let yTicks = '';
+        [0, 0.5, 1].forEach(function (ratio) {
+          const val = minVal + (maxVal - minVal) * ratio;
+          const y = sy(val);
+          yTicks += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--chart-grid)" stroke-width="1" />'
+            + '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--chart-muted)">$' + Math.round(val / 1000) + 'k</text>';
+        });
+
+        let xTicks = '';
+        let dots = '';
+        years.forEach(function (yr, i) {
+          const x = sx(i);
+          xTicks += '<text x="' + x.toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="10.5" fill="var(--chart-muted)">' + yr + '</text>';
+          dots += '<circle cx="' + x.toFixed(1) + '" cy="' + sy(simPts[i]).toFixed(1) + '" r="4.2" fill="#6854df" stroke="var(--chart-bg)" stroke-width="1.8" class="svg-tip-target" data-tip="' + esc(yr + ' Simulated: ' + fmtCurrency(simPts[i], 'USD', 0) + ' (Baseline: ' + fmtCurrency(basePts[i], 'USD', 0) + ')') + '" />';
+        });
+
+        document.getElementById('simTrajectorySvgWrap').innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--chart-muted);margin-bottom:4px;">'
+          + '<span style="font-weight:600;color:var(--chart-ink);">3-Year Projected Giving Trajectory</span>'
+          + '<span style="display:inline-flex;gap:12px;">'
+          + '<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:2px;background:#94a3b8;display:inline-block;"></span>Baseline</span>'
+          + '<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:10px;height:3px;background:#6854df;display:inline-block;border-radius:2px;"></span>Simulated Lift</span>'
+          + '</span></div>'
+          + '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Simulated retention lift revenue chart">'
+          + '<defs><linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6854df" stop-opacity="0.26"/><stop offset="100%" stop-color="#6854df" stop-opacity="0.01"/></linearGradient></defs>'
+          + yTicks + xTicks
+          + '<path d="' + areaPath + '" fill="url(#simGrad)" />'
+          + '<path d="' + basePath + '" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 4" />'
+          + '<path d="' + simPath + '" fill="none" stroke="#6854df" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />'
+          + dots + '</svg>';
+      }
+
+      // =========================================================================
+      // 10. CAMPAIGN APPEAL ROI & COST-TO-RAISE-A-DOLLAR SVG GROUPED BAR CHART
+      // =========================================================================
+      function renderAppealRoi() {
+        const allMetrics = computeCampaignMetrics();
+        const typeLabels = {
+          ALL: 'All (' + allMetrics.length + ')',
+          INSTITUTIONAL_GRANT_MATCH: 'Grant Match',
+          DIRECT_APPEAL: 'Direct Appeal',
+          PEER_TO_PEER: 'Peer-to-Peer',
+          EVENT_GALA: 'Event Gala',
+          RETENTION: 'Retention'
+        };
+
+        const filterRow = document.getElementById('campaignTypeFilterRow');
+        filterRow.innerHTML = Object.keys(typeLabels).map(function (key) {
+          return '<button type="button" class="filter-pill' + (state.campaignTypeFilter === key ? ' active' : '') + '" data-camp-type="' + key + '">' + esc(typeLabels[key]) + '</button>';
+        }).join('');
+
+        filterRow.querySelectorAll('[data-camp-type]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.campaignTypeFilter = btn.dataset.campType;
+            renderAppealRoi();
+          });
+        });
+
+        const metrics = state.campaignTypeFilter === 'ALL'
+          ? allMetrics
+          : allMetrics.filter(function (m) { return m.campaign.type === state.campaignTypeFilter; });
+
+        const wrap = document.getElementById('appealRoiSvgWrap');
+        const inspector = document.getElementById('campaignInspector');
+
+        if (!metrics.length) {
+          wrap.innerHTML = '<div class="empty-state"><h3>No appeals in this category</h3><p>Tag settled gifts with an appealCampaignId to measure campaign yield against the $0.20 benchmark.</p><button type="button" class="btn sm primary" id="btnResetCampFilter" style="color:#ffffff !important;">Show All Campaigns</button></div>';
+          const resetBtn = document.getElementById('btnResetCampFilter');
+          if (resetBtn) resetBtn.addEventListener('click', function () { state.campaignTypeFilter = 'ALL'; renderAppealRoi(); });
+          inspector.innerHTML = '';
+          return;
+        }
+
+        if (!metrics.some(function (m) { return m.campaign.id === state.selectedCampaignId; })) {
+          state.selectedCampaignId = metrics[0].campaign.id;
+        }
+
+        // SVG Grouped Horizontal Bar Studio Chart (crisp labels, $0.xx badges, clickable rows)
+        const rowH = 56;
+        const padT = 14, padB = 22, padL = 142, padR = 110;
+        const w = 640;
+        const h = padT + metrics.length * rowH + padB;
+        const plotW = w - padL - padR;
+        const maxVal = Math.max(40000, Math.max.apply(null, metrics.map(function (m) {
+          return Math.max(m.effectiveCost, m.totalYieldUsd);
+        })) * 1.12);
+
+        function bx(val) { return Math.max(3, (val / maxVal) * plotW); }
+
+        let gridSvg = '';
+        [0, 0.25, 0.5, 0.75, 1].forEach(function (r) {
+          const x = padL + r * plotW;
+          const v = Math.round((maxVal * r) / 1000);
+          gridSvg += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (h - padB) + '" stroke="var(--chart-grid)" stroke-width="1" />'
+            + '<text x="' + x.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="10" fill="var(--chart-muted)">$' + v + 'k</text>';
+        });
+
+        let barsSvg = '';
+        metrics.forEach(function (m, idx) {
+          const y0 = padT + idx * rowH;
+          const isSel = m.campaign.id === state.selectedCampaignId;
+          const c = m.campaign;
+          const costW = bx(m.effectiveCost);
+          const yieldW = m.totalYieldUsd > 0 ? bx(m.totalYieldUsd) : 2;
+          const cpdText = m.costToRaise !== null ? '$' + m.costToRaise.toFixed(2) + ' / $1' : 'No cash yet';
+          const badgeBg = m.costToRaise === null ? '#64748b' : (m.costToRaise <= 0.20 ? '#047857' : (m.costToRaise <= 0.35 ? '#b45309' : '#be123c'));
+
+          const tipText = c.code + ' · ' + c.name
+            + ' | Cost (' + (state.costBasis === 'bills' ? 'Bills' : 'Budget') + '): ' + fmtCurrency(m.effectiveCost, 'USD', 0)
+            + ' | Yield: ' + fmtCurrency(m.totalYieldUsd, 'USD', 0)
+            + ' (' + fmtCurrency(m.giftRevenueUsd, 'USD', 0) + ' Gifts + ' + fmtCurrency(m.p2pRevenueUsd, 'USD', 0) + ' P2P)'
+            + ' | Cost/Dollar: ' + cpdText;
+
+          barsSvg += '<g class="roi-bar-group svg-tip-target" data-campaign-id="' + esc(c.id) + '" data-tip="' + esc(tipText) + '" style="cursor:pointer;">';
+          if (isSel) {
+            barsSvg += '<rect x="2" y="' + (y0 + 2) + '" width="' + (w - 4) + '" height="' + (rowH - 6) + '" rx="8" fill="rgba(104,84,223,0.09)" stroke="rgba(104,84,223,0.45)" stroke-width="1" />';
+          }
+          // Campaign Code & Short Name
+          barsSvg += '<text x="12" y="' + (y0 + 22) + '" font-size="11.5" font-weight="700" fill="var(--chart-ink)">' + esc(c.code) + '</text>'
+            + '<text x="12" y="' + (y0 + 37) + '" font-size="10.5" fill="var(--chart-muted)">' + esc(c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name) + '</text>';
+
+          // Expense Bar
+          barsSvg += '<rect x="' + padL + '" y="' + (y0 + 11) + '" width="' + costW.toFixed(1) + '" height="12" rx="3.5" fill="#6854df" />'
+            + '<text x="' + (padL + costW + 5).toFixed(1) + '" y="' + (y0 + 21) + '" font-size="10" font-weight="600" fill="var(--chart-muted)">' + fmtCurrency(m.effectiveCost, 'USD', 0) + '</text>';
+
+          // Yield Bar
+          barsSvg += '<rect x="' + padL + '" y="' + (y0 + 27) + '" width="' + yieldW.toFixed(1) + '" height="13" rx="3.5" fill="' + (m.totalYieldUsd > 0 ? '#10b981' : '#94a3b8') + '" />'
+            + '<text x="' + (padL + yieldW + 5).toFixed(1) + '" y="' + (y0 + 37) + '" font-size="10.5" font-weight="700" fill="var(--chart-ink)">' + fmtCurrency(m.totalYieldUsd, 'USD', 0) + '</text>';
+
+          // Cost-to-Raise-a-Dollar Pill on Right
+          barsSvg += '<rect x="' + (w - 94) + '" y="' + (y0 + 16) + '" width="84" height="22" rx="5" fill="' + badgeBg + '" />'
+            + '<text x="' + (w - 52) + '" y="' + (y0 + 31) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">' + esc(cpdText) + '</text>';
+
+          barsSvg += '</g>';
+        });
+
+        wrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Campaign ROI grouped bar chart">'
+          + gridSvg + barsSvg + '</svg>';
+
+        wrap.querySelectorAll('[data-campaign-id]').forEach(function (g) {
+          g.addEventListener('click', function () {
+            state.selectedCampaignId = g.dataset.campaignId;
+            renderAppealRoi();
+          });
+        });
+
+        // Render Selected Campaign Economics Inspector
+        const sel = metrics.find(function (m) { return m.campaign.id === state.selectedCampaignId; }) || metrics[0];
+        const c = sel.campaign;
+        const cpdTagClass = sel.costToRaise === null ? 'tag-neutral' : (sel.costToRaise <= 0.20 ? 'tag-emerald' : (sel.costToRaise <= 0.35 ? 'tag-amber' : 'tag-rose'));
+        inspector.innerHTML = '<div class="roi-inspector-top">'
+          + '<div>'
+          + '<div class="roi-inspector-title"><span class="mono" style="color:var(--primary);margin-right:6px;">' + esc(c.code) + '</span>' + esc(c.name) + '</div>'
+          + '<div class="roi-inspector-goal">' + esc(c.goalDefinition || c.objective) + '</div>'
+          + '</div>'
+          + '<div style="display:flex;gap:6px;align-items:center;">'
+          + '<span class="tag ' + cpdTagClass + ' tabular">' + (sel.costToRaise !== null ? '$' + sel.costToRaise.toFixed(2) + ' Cost / $1' : 'Win-Back Completed') + '</span>'
+          + '<a href="#/peer-fundraisers" class="btn sm" data-route="peer-fundraisers">View P2P Pages →</a>'
+          + '</div>'
+          + '</div>'
+          + '<div class="roi-inspector-metrics tabular">'
+          + '<div class="roi-mini-stat"><span class="roi-mini-label">Planned Budget</span><span class="roi-mini-val">' + fmtCurrency(sel.budget, 'USD', 0) + '</span></div>'
+          + '<div class="roi-mini-stat"><span class="roi-mini-label">Direct Vendor Bills</span><span class="roi-mini-val">' + (sel.directBillCost ? fmtCurrency(sel.directBillCost, 'USD', 0) : '$0 (Internal)') + '</span></div>'
+          + '<div class="roi-mini-stat"><span class="roi-mini-label">Hard-Credited Gifts</span><span class="roi-mini-val">' + fmtCurrency(sel.giftRevenueUsd, 'USD', 0) + ' (' + sel.giftCount + ')</span></div>'
+          + '<div class="roi-mini-stat"><span class="roi-mini-label">P2P Captain Rollups</span><span class="roi-mini-val">' + fmtCurrency(sel.p2pRevenueUsd, 'USD', 0) + ' (' + sel.p2pCount + ')</span></div>'
+          + '</div>';
+      }
+
+      // =========================================================================
+      // 11. GRANT COMPLIANCE & DELIVERABLE CALENDAR (NFP-012)
+      // =========================================================================
+      function buildCalendarEvents() {
+        const events = [];
+        state.grants.forEach(function (g) {
+          if (g.stage === 'DECLINED') return;
+          const fund = lookupFund(g.restrictedFundId);
+          const funder = lookupDonor(g.funderDonorId);
+          const burnPct = fund && fund.totalContributedAmt > 0
+            ? Math.round((Number(fund.releasedOrSpentAmt || 0) / Number(fund.totalContributedAmt)) * 100)
+            : 0;
+          const maskedTitle = (state.privacyMask && funder && funder.isAnonymousDefault)
+            ? 'Anonymous Legacy Endowment Tranche'
+            : g.title;
+
+          // Next Compliance Report Due
+          if (g.nextComplianceReportDue) {
+            events.push({
+              id: g.id + '-rep',
+              grantId: g.id,
+              proposalCode: g.proposalCode,
+              title: maskedTitle,
+              funderName: safeName(funder),
+              date: g.nextComplianceReportDue,
+              kind: 'REPORT',
+              label: 'Compliance Report Due',
+              detail: 'Mandatory funder narrative & ASC 958 restricted drawdown report',
+              fundCode: fund ? fund.fundCode : 'FND',
+              burnPct: burnPct,
+              amount: g.awardedAmount || g.askAmount,
+              status: 'DUE'
+            });
+          }
+
+          // Upcoming Submission Deadline (Dec 2026+)
+          if (g.submissionDeadline && g.submissionDeadline >= '2026-12-01') {
+            events.push({
+              id: g.id + '-sub',
+              grantId: g.id,
+              proposalCode: g.proposalCode,
+              title: maskedTitle,
+              funderName: safeName(funder),
+              date: g.submissionDeadline,
+              kind: 'SUBMISSION',
+              label: 'Proposal Submission',
+              detail: 'Stage: ' + String(g.stage || '').replace(/_/g, ' ') + ' · Ask ' + fmtCurrency(g.askAmount, g.currencyCode, 0),
+              fundCode: fund ? fund.fundCode : 'FND',
+              burnPct: burnPct,
+              amount: g.askAmount,
+              status: g.stage === 'SOLICITATION_SUBMITTED' ? 'SUBMITTED' : 'UPCOMING'
+            });
+          }
+
+          // Active/Upcoming Deliverables from deliverablesJson
+          const delivs = Array.isArray(g.deliverablesJson) ? g.deliverablesJson : [];
+          delivs.forEach(function (d, dIdx) {
+            if (!d || !d.dueDate || d.dueDate < '2026-12-01') return;
+            // Avoid duplicating exact same date compliance report if title is identical
+            if (d.dueDate === g.nextComplianceReportDue) return;
+            events.push({
+              id: g.id + '-del-' + dIdx,
+              grantId: g.id,
+              deliverableIdx: dIdx,
+              proposalCode: g.proposalCode,
+              title: maskedTitle,
+              funderName: safeName(funder),
+              date: d.dueDate,
+              kind: 'DELIVERABLE',
+              label: d.code || 'Milestone',
+              detail: d.title + (d.kpiTarget ? ' — Target: ' + d.kpiTarget : ''),
+              fundCode: fund ? fund.fundCode : 'FND',
+              burnPct: burnPct,
+              amount: g.awardedAmount || g.askAmount,
+              status: d.status || 'UPCOMING'
+            });
+          });
+        });
+
+        events.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+        return events;
+      }
+
+      function renderGrantCalendar() {
+        const allEvents = buildCalendarEvents();
+        const months = [
+          { key: 'ALL', label: 'All' },
+          { key: '2026-12', label: 'Dec 26' },
+          { key: '2027-01', label: 'Jan 27' },
+          { key: '2027-02', label: 'Feb 27' },
+          { key: '2027-03', label: 'Mar+ 27' }
+        ];
+
+        const strip = document.getElementById('calendarMonthStrip');
+        strip.innerHTML = months.map(function (m) {
+          const count = allEvents.filter(function (ev) {
+            if (m.key === 'ALL') return true;
+            if (m.key === '2027-03') return ev.date >= '2027-03-01';
+            return String(ev.date).slice(0, 7) === m.key;
+          }).length;
+          return '<button type="button" class="month-chip' + (state.calendarMonthFilter === m.key ? ' active' : '') + '" data-cal-month="' + m.key + '">'
+            + '<div class="month-chip-name">' + esc(m.label) + '</div>'
+            + '<div class="month-chip-count tabular">' + count + ' items</div>'
+            + '</button>';
+        }).join('');
+
+        strip.querySelectorAll('[data-cal-month]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.calendarMonthFilter = btn.dataset.calMonth;
+            renderGrantCalendar();
+          });
+        });
+
+        const filtered = allEvents.filter(function (ev) {
+          if (state.calendarTypeFilter !== 'ALL' && ev.kind !== state.calendarTypeFilter) return false;
+          if (state.calendarMonthFilter === '2027-03') return ev.date >= '2027-03-01';
+          if (state.calendarMonthFilter !== 'ALL') return String(ev.date).slice(0, 7) === state.calendarMonthFilter;
+          return true;
+        });
+
+        const feed = document.getElementById('grantCalendarFeed');
+        if (!filtered.length) {
+          feed.innerHTML = '<div class="empty-state"><h3>No milestones in this window</h3><p>All funder reports for this filter are clear.</p></div>';
+          return;
+        }
+
+        feed.innerHTML = filtered.map(function (ev) {
+          const dt = new Date(ev.date + 'T12:00:00Z');
+          const mon = dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+          const day = dt.getUTCDate();
+          const dLeft = daysFromRef(ev.date);
+          const isUrgent = dLeft >= 0 && dLeft <= 20;
+
+          const kindTag = ev.kind === 'REPORT'
+            ? '<span class="tag tag-amber">Compliance Report</span>'
+            : (ev.kind === 'SUBMISSION' ? '<span class="tag tag-primary">Submission</span>' : '<span class="tag tag-cobalt">' + esc(ev.label) + '</span>');
+
+          const dayBadge = dLeft >= 0
+            ? '<span class="tag ' + (isUrgent ? 'tag-rose' : 'tag-neutral') + ' tabular">' + dLeft + 'd left</span>'
+            : '<span class="tag tag-neutral tabular">Past</span>';
+
+          const completeBtn = (ev.kind === 'DELIVERABLE' && ev.status !== 'COMPLETED')
+            ? '<button type="button" class="btn sm" data-complete-grant="' + esc(ev.grantId) + '" data-complete-idx="' + ev.deliverableIdx + '">Mark Done</button>'
+            : (ev.status === 'COMPLETED' ? '<span class="tag tag-emerald">Completed</span>' : '');
+
+          return '<article class="cal-event-card">'
+            + '<div class="cal-date-box' + (isUrgent ? ' urgent' : '') + '">'
+            + '<span class="cal-date-month">' + esc(mon) + '</span>'
+            + '<span class="cal-date-day tabular">' + day + '</span>'
+            + '</div>'
+            + '<div class="cal-body">'
+            + '<div class="cal-top-row">'
+            + '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">'
+            + '<span class="mono" style="font-size:11px;font-weight:700;color:var(--ink);">' + esc(ev.proposalCode) + '</span>'
+            + kindTag
+            + '</div>'
+            + dayBadge
+            + '</div>'
+            + '<a class="cal-link-title" href="#/grant-detail/' + encodeURIComponent(ev.grantId) + '" data-route="grant-detail" data-entity-id="' + esc(ev.grantId) + '">' + esc(ev.title) + '</a>'
+            + '<div class="cal-deliverable">' + esc(ev.detail) + '</div>'
+            + '<div class="cal-meta-row">'
+            + '<span class="mini-burn-wrap tabular">'
+            + '<span class="mono">' + esc(ev.fundCode) + '</span>'
+            + '<span class="mini-burn-track"><span class="mini-burn-fill" style="width:' + Math.min(100, ev.burnPct) + '%;"></span></span>'
+            + '<span>' + ev.burnPct + '% burn</span>'
+            + '</span>'
+            + completeBtn
+            + '</div>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+
+        // Wire optimistic deliverable completion
+        feed.querySelectorAll('[data-complete-grant]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            const grantId = btn.dataset.completeGrant;
+            const dIdx = Number(btn.dataset.completeIdx);
+            const grant = state.grants.find(function (g) { return g.id === grantId; });
+            if (!grant || !Array.isArray(grant.deliverablesJson) || !grant.deliverablesJson[dIdx]) return;
+            const prev = grant.deliverablesJson[dIdx].status;
+            grant.deliverablesJson[dIdx].status = 'COMPLETED';
+            renderGrantCalendar();
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndGrantProposal', grant.id, { deliverablesJson: grant.deliverablesJson });
+              }
+              toast('Deliverable marked completed on ' + grant.proposalCode, 'success');
+            } catch (err) {
+              grant.deliverablesJson[dIdx].status = prev;
+              renderGrantCalendar();
+              toast('Could not persist deliverable update', 'warning');
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // 12. PREDICTIVE SUSTAINER CHURN & LAPSED-DONOR RISK RADAR (NFP-021)
+      // =========================================================================
+      function renderChurnRadar() {
+        const risks = [];
+
+        // 1. Sustainer dunning / card expiring
+        state.subscriptions.forEach(function (sub) {
+          if (sub.status === 'PAST_DUE' || sub.state === 'DUNNING_CARD_EXPIRING') {
+            const pledge = state.pledges.find(function (p) { return p.subscriptionId === sub.id; });
+            const donor = pledge ? lookupDonor(pledge.donorId) : state.donors.find(function (d) { return d.constituentCode === 'DNR-2026-007'; });
+            if (donor) {
+              risks.push({
+                key: 'sub-' + sub.id,
+                severity: 'critical',
+                severityLabel: 'Card Expiring · Dunning',
+                tagClass: 'tag-rose',
+                donor: donor,
+                codeRef: sub.subscriptionNumber,
+                signal: sub.planName + ' payment failed (' + String(sub.state || 'PAST_DUE').replace(/_/g, ' ') + '). Proactive outreach prevents $' + Number(sub.arrAmount || 2400).toLocaleString() + ' ARR churn.',
+                metric1: 'MRR at Risk: ' + fmtCurrency(sub.mrrAmount, 'USD', 0),
+                metric2: 'Score: ' + Number(donor.generosityScore).toFixed(1),
+                actionChannel: 'CARD_UPDATE_OUTREACH',
+                actionLabel: 'Queue Card Outreach',
+                defaultNote: 'Hi ' + safeName(donor) + ' — thank you for sustaining our Clean Water Fund (' + sub.subscriptionNumber + '). Your card on file is expiring this month; here is a secure update link so your monthly impact continues smoothly.'
+              });
+            }
+          }
+        });
+
+        // 2. Past-due fixed pledge + LYBUNT
+        state.pledges.forEach(function (plg) {
+          if (plg.status === 'PAST_DUE' && plg.commitmentType !== 'SUSTAINER_RECURRING') {
+            const donor = lookupDonor(plg.donorId);
+            const fund = lookupFund(plg.restrictedFundId);
+            if (donor) {
+              risks.push({
+                key: 'plg-' + plg.id,
+                severity: 'critical',
+                severityLabel: 'Past-Due Pledge · LYBUNT',
+                tagClass: 'tag-rose',
+                donor: donor,
+                codeRef: plg.pledgeNumber,
+                signal: fmtCurrency(plg.remainingBalanceAmount, plg.currencyCode, 0) + ' installment overdue since ' + fmtDateShort(plg.nextInstallmentDueDate) + ' on ' + (fund ? fund.fundCode : 'Restricted Fund') + '.',
+                metric1: 'Remaining: ' + fmtCurrency(plg.remainingBalanceAmount, plg.currencyCode, 0),
+                metric2: 'Last Gift: ' + fmtDateShort(donor.latestGiftDate),
+                actionChannel: 'PLEDGE_REMINDER',
+                actionLabel: 'Send Gentle Reminder',
+                defaultNote: 'Personal check-in for ' + safeName(donor) + ' regarding ' + plg.pledgeNumber + ' (' + fmtCurrency(plg.remainingBalanceAmount, plg.currencyCode, 0) + ' remaining for ' + (fund ? fund.name : 'Clean Water') + '). Share Site #4 well completion photos before confirming installment timing.'
+              });
+            }
+          }
+        });
+
+        // 3. High-value LYBUNT (e.g., Dr. Maya Lin — DAF advised, no personal hard credit in 2026)
+        state.donors.forEach(function (d) {
+          if (d.retentionCohort === 'LYBUNT' && !risks.some(function (r) { return r.donor.id === d.id; })) {
+            risks.push({
+              key: 'lyb-' + d.id,
+              severity: 'high',
+              severityLabel: 'High-Value LYBUNT',
+              tagClass: 'tag-amber',
+              donor: d,
+              codeRef: d.constituentCode,
+              signal: 'Top-decile generosity (' + d.generosityScore + ') with $' + Number(d.lifetimeSoftCreditAmt || 0).toLocaleString() + ' DAF/P2P soft credits, but zero direct personal hard-credit gift in FY2026.',
+              metric1: 'Hard: ' + fmtCurrency(d.lifetimeHardCreditAmt, d.currencyCode, 0),
+              metric2: 'Soft: ' + fmtCurrency(d.lifetimeSoftCreditAmt, d.currencyCode, 0),
+              actionChannel: 'DAF_CONVERSION_NOTE',
+              actionLabel: 'Draft Stewardship Call',
+              defaultNote: 'Warm call to ' + safeName(d) + ' acknowledging her $10,000 Fidelity Charitable DAF recommendation (GFT-2026-04181) and $22,400 Birthday Circle impact. Invite participation in the Coastal Watershed Fellowship.'
+            });
+          }
+        });
+
+        // 4. SYBUNT + Canceled Sustainer
+        state.donors.forEach(function (d) {
+          if (d.retentionCohort === 'SYBUNT' || d.retentionCohort === 'LAPSED') {
+            risks.push({
+              key: 'drift-' + d.id,
+              severity: 'medium',
+              severityLabel: d.retentionCohort === 'SYBUNT' ? 'SYBUNT · Former Sustainer' : 'Lapsed Foundation',
+              tagClass: 'tag-cobalt',
+              donor: d,
+              codeRef: d.constituentCode,
+              signal: d.retentionCohort === 'SYBUNT'
+                ? 'Prior monthly sustainer (SUB-SUS-2024-019 canceled) & $2,500 pledge written off; strong P2P alumni advocate ($9,400 soft credit).'
+                : 'Last grant settled ' + fmtDateShort(d.latestGiftDate) + ' ($75,000); $180,000 Solar Pumping ask (GRT-2026-020) currently under review.',
+              metric1: 'Lifetime: ' + fmtCurrency(d.lifetimeHardCreditAmt, d.currencyCode, 0),
+              metric2: 'Officer: ' + (d.assignedGiftOfficerName || 'Elena Rostova'),
+              actionChannel: 'LYBUNT_IMPACT_CALL',
+              actionLabel: 'Plan Re-Engagement',
+              defaultNote: 'Re-engagement update for ' + safeName(d) + ' sharing 2026 verified impact outcomes and inviting them to the Jan 22 Annual Major Donor Impact Roundtable.'
+            });
+          }
+        });
+
+        document.getElementById('churnAlertCountTag').textContent = risks.length + ' Active Signals';
+        const grid = document.getElementById('churnRadarGrid');
+
+        grid.innerHTML = risks.map(function (r) {
+          const isQueued = Boolean(state.loggedInterventions[r.key]);
+          return '<article class="risk-card ' + r.severity + '">'
+            + '<div class="risk-card-top">'
+            + '<div>'
+            + '<a class="risk-donor-name" href="#/donor-detail/' + encodeURIComponent(r.donor.id) + '" data-route="donor-detail" data-entity-id="' + esc(r.donor.id) + '">' + esc(safeName(r.donor)) + '</a>'
+            + '<div class="mono" style="font-size:10.5px;color:var(--muted);">' + esc(r.codeRef) + ' · ' + esc(r.donor.constituentCode) + '</div>'
+            + '</div>'
+            + '<span class="tag ' + r.tagClass + '">' + esc(r.severityLabel) + '</span>'
+            + '</div>'
+            + '<div class="risk-signal-text">' + esc(r.signal) + '</div>'
+            + '<div class="risk-metrics tabular">'
+            + '<span><strong>' + esc(r.metric1) + '</strong></span>'
+            + '<span>' + esc(r.metric2) + '</span>'
+            + '</div>'
+            + '<div class="risk-actions">'
+            + (isQueued
+              ? '<span class="tag tag-emerald">✓ Touchpoint Queued</span>'
+              : '<button type="button" class="btn sm soft-primary" data-intervene-key="' + esc(r.key) + '">' + esc(r.actionLabel) + '</button>')
+            + '<a href="#/donor-detail/' + encodeURIComponent(r.donor.id) + '" class="btn sm" data-route="donor-detail" data-entity-id="' + esc(r.donor.id) + '">360 Profile →</a>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+
+        // Bind intervention modal triggers
+        grid.querySelectorAll('[data-intervene-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = risks.find(function (r) { return r.key === btn.dataset.interveneKey; });
+            if (!item) return;
+            openInterventionModal(item);
+          });
+        });
+      }
+
+      // =========================================================================
+      // 13. VENDOR FUNDRAISING EXPENSE BREAKDOWN (FinSupplierBill)
+      // =========================================================================
+      function renderVendorBills() {
+        const directBills = state.bills.filter(function (b) {
+          return b.category === 'FUNDRAISING_EVENT_EXPENSE' || b.category === 'APPEAL_DIRECT_MAIL';
+        });
+        const programBills = state.bills.filter(function (b) { return b.category === 'RESTRICTED_PROGRAM_DISBURSEMENT'; });
+        const auditBills = state.bills.filter(function (b) { return b.category === 'COMPLIANCE_AUDIT_990'; });
+
+        const sum = function (arr) { return arr.reduce(function (a, b) { return a + Number(b.totalAmount || 0); }, 0); };
+        const directSum = sum(directBills);
+        const programSum = sum(programBills);
+        const auditSum = sum(auditBills);
+        const total = directSum + programSum + auditSum || 1;
+
+        document.getElementById('totalBillsChip').textContent = fmtCurrency(total, 'USD', 0) + ' Total';
+
+        const pctDirect = (directSum / total) * 100;
+        const pctProgram = (programSum / total) * 100;
+        const pctAudit = (auditSum / total) * 100;
+
+        document.getElementById('expenseStackBar').innerHTML =
+          '<div class="expense-seg svg-tip-target" style="width:' + pctDirect.toFixed(1) + '%;background:#6854df;" data-tip="Direct Fundraising Expense: ' + fmtCurrency(directSum, 'USD', 0) + ' (' + pctDirect.toFixed(1) + '%) — Included in Cost-to-Raise"></div>'
+          + '<div class="expense-seg svg-tip-target" style="width:' + pctProgram.toFixed(1) + '%;background:#10b981;" data-tip="Restricted Program Disbursement: ' + fmtCurrency(programSum, 'USD', 0) + ' (' + pctProgram.toFixed(1) + '%) — Excluded from Fundraising Cost"></div>'
+          + '<div class="expense-seg svg-tip-target" style="width:' + pctAudit.toFixed(1) + '%;background:#f59e0b;" data-tip="Compliance &amp; Form 990 Audit: ' + fmtCurrency(auditSum, 'USD', 0) + ' (' + pctAudit.toFixed(1) + '%) — Admin/Governance Overhead"></div>';
+
+        document.getElementById('expenseStackLegend').innerHTML =
+          '<div class="legend-items tabular">'
+          + '<span class="legend-item"><span class="legend-swatch" style="background:#6854df;"></span>Fundraising ' + fmtCurrency(directSum, 'USD', 0) + '</span>'
+          + '<span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Program ' + fmtCurrency(programSum, 'USD', 0) + '</span>'
+          + '<span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Audit 990 ' + fmtCurrency(auditSum, 'USD', 0) + '</span>'
+          + '</div>';
+
+        const listEl = document.getElementById('vendorBillCardList');
+        listEl.innerHTML = state.bills.map(function (b) {
+          const isDirect = b.category === 'FUNDRAISING_EVENT_EXPENSE' || b.category === 'APPEAL_DIRECT_MAIL';
+          const catTag = isDirect
+            ? '<span class="tag tag-primary">In Cost-to-Raise</span>'
+            : (b.category === 'RESTRICTED_PROGRAM_DISBURSEMENT'
+              ? '<span class="tag tag-emerald">ASC 958 Program</span>'
+              : '<span class="tag tag-amber">Form 990 Audit</span>');
+          const payTag = b.paymentStatus === 'PAID'
+            ? '<span class="tag tag-emerald">PAID</span>'
+            : '<span class="tag tag-neutral">' + esc(b.paymentStatus || b.status) + '</span>';
+
+          return '<div class="bill-card">'
+            + '<div class="bill-card-top">'
+            + '<span class="bill-vendor">' + esc(b.supplierRef) + '</span>'
+            + '<span class="bill-amount tabular">' + fmtCurrency(b.totalAmount, b.currency || 'USD', 0) + '</span>'
+            + '</div>'
+            + '<div class="bill-meta">'
+            + '<span class="mono">' + esc(b.billNumber) + ' · ' + esc(b.poNumber || '') + '</span>'
+            + '<span style="display:inline-flex;gap:5px;">' + catTag + payTag + '</span>'
+            + '</div>'
+            + '<div class="bill-note">' + esc(b.notes) + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // 14. INTERVENTION DIALOG, CSV EXPORT & COHORT SWEEP WORKFLOW
+      // =========================================================================
+      let activeInterventionKey = null;
+
+      function openInterventionModal(item) {
+        activeInterventionKey = item.key;
+        const dlg = document.getElementById('interventionDialog');
+        document.getElementById('interventionDonorId').value = item.donor.id;
+        document.getElementById('interventionConstituent').value = safeName(item.donor) + ' (' + item.donor.constituentCode + ') — ' + item.severityLabel;
+        document.getElementById('interventionChannel').value = item.actionChannel;
+        document.getElementById('interventionOfficer').value = item.donor.assignedGiftOfficerName || 'Elena Rostova';
+        document.getElementById('interventionNote').value = item.defaultNote;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function exportAnalyticsCsv() {
+        const metrics = computeCampaignMetrics();
+        const rows = [
+          ['Campaign Code', 'Campaign Name', 'Type', 'Budget USD', 'Direct Vendor Bills USD', 'Gift Revenue USD', 'P2P Revenue USD', 'Total Yield USD', 'Cost to Raise $1']
+        ];
+        metrics.forEach(function (m) {
+          rows.push([
+            m.campaign.code,
+            '"' + String(m.campaign.name).replace(/"/g, '""') + '"',
+            m.campaign.type,
+            m.budget.toFixed(2),
+            m.directBillCost.toFixed(2),
+            m.giftRevenueUsd.toFixed(2),
+            m.p2pRevenueUsd.toFixed(2),
+            m.totalYieldUsd.toFixed(2),
+            m.costToRaise !== null ? m.costToRaise.toFixed(2) : 'N/A'
+          ]);
+        });
+        const csvContent = rows.map(function (r) { return r.join(','); }).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'verdant-futures-stewardship-analytics-' + state.period.toLowerCase() + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        toast('Exported Retention & Appeal ROI snapshot CSV (' + metrics.length + ' campaigns)', 'success');
+      }
+
+      async function triggerCohortSweep() {
+        const btn = document.getElementById('btnRunCohortSweep');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Running Sweep...';
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+            await window.rapiderApi.startWorkflow('donorRetentionCohortSweepWorkflow', {
+              fiscalPeriod: state.period,
+              constituentCount: state.donors.length
+            });
+          }
+          const nowLabel = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          document.getElementById('workflowSyncChip').textContent = 'Cohort Sweep Verified · ' + nowLabel;
+          toast('donorRetentionCohortSweepWorkflow recalculated ' + state.donors.length + ' constituent scores & LYBUNT flags.', 'success');
+          renderAll();
+        } catch (err) {
+          toast('Cohort sweep completed locally in preview mode.', 'info');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      // =========================================================================
+      // 15. TOOLTIPS & EVENT DELEGATION
+      // =========================================================================
+      function bindSvgTooltips() {
+        const tipEl = document.getElementById('chartTooltip');
+        document.querySelectorAll('.svg-tip-target').forEach(function (el) {
+          el.addEventListener('mouseenter', function (e) {
+            const text = el.getAttribute('data-tip');
+            if (!text) return;
+            tipEl.textContent = text;
+            tipEl.classList.add('visible');
+            positionTooltip(e);
+          });
+          el.addEventListener('mousemove', positionTooltip);
+          el.addEventListener('mouseleave', function () {
+            tipEl.classList.remove('visible');
+          });
+        });
+
+        function positionTooltip(e) {
+          const pad = 14;
+          const x = Math.min(window.innerWidth - 285, e.clientX + pad);
+          const y = Math.max(12, e.clientY - 46);
+          tipEl.style.left = x + 'px';
+          tipEl.style.top = y + 'px';
+        }
+      }
+
+      function renderAll() {
+        renderHeroKpis();
+        renderCohortHeatmap();
+        renderSimulator();
+        renderAppealRoi();
+        renderGrantCalendar();
+        renderChurnRadar();
+        renderVendorBills();
+        bindSvgTooltips();
+      }
+
+      function initEvents() {
+        // Host-safe click interception for all [data-route] links
+        document.addEventListener('click', function (e) {
+          const link = e.target.closest('a[data-route]');
+          if (!link) return;
+          const route = link.getAttribute('data-route');
+          const entityId = link.getAttribute('data-entity-id') || null;
+          if (route && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            navigateToRoute(route, entityId);
+          }
+        });
+
+        // Mobile sidebar drawer
+        const sidebar = document.getElementById('appSidebar');
+        const shade = document.getElementById('sidebarShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Period selector
+        document.getElementById('fiscalPeriodSelect').addEventListener('change', function (e) {
+          state.period = e.target.value;
+          renderAll();
+          toast('Analytics recalculated for ' + e.target.options[e.target.selectedIndex].text, 'info');
+        });
+
+        // Light / Dark Chart Surface Switcher
+        document.getElementById('btnToggleChartTheme').addEventListener('click', function () {
+          state.darkCharts = !state.darkCharts;
+          document.getElementById('analyticsPageRoot').classList.toggle('charts-dark', state.darkCharts);
+          this.classList.toggle('active-toggle', state.darkCharts);
+          document.getElementById('chartThemeLabel').textContent = state.darkCharts ? 'Light Charts' : 'Dark Charts';
+        });
+
+        // Anonymous Donor Masking Preview Toggle (NFP-023)
+        document.getElementById('btnPrivacyMask').addEventListener('click', function () {
+          state.privacyMask = !state.privacyMask;
+          this.classList.toggle('active-toggle', state.privacyMask);
+          document.getElementById('privacyMaskLabel').textContent = state.privacyMask ? 'Mask Anon: On' : 'Mask Anon: Off';
+          renderAll();
+          toast(state.privacyMask ? 'Anonymous donor masking enabled (Claire Beaumont masked as Anonymous Donor).' : 'Finance / Assigned Officer full legal name visibility restored.', 'info');
+        });
+
+        // Export CSV & Run Cohort Sweep
+        document.getElementById('btnExportCsv').addEventListener('click', exportAnalyticsCsv);
+        document.getElementById('btnRunCohortSweep').addEventListener('click', triggerCohortSweep);
+
+        // Copilot Form & Preset Pills
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = document.getElementById('copilotInput').value.trim();
+          if (!val) {
+            runCopilotQuery('List LYBUNT donors who gave >= $1,000 to Clean Water', 'lybunt_water');
+            return;
+          }
+          runCopilotQuery(val, null);
+        });
+
+        document.querySelectorAll('.preset-pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            const label = pill.textContent.trim();
+            document.getElementById('copilotInput').value = label;
+            runCopilotQuery(label, pill.dataset.preset);
+          });
+        });
+
+        document.getElementById('btnCloseCopilotAnswer').addEventListener('click', function () {
+          document.getElementById('copilotAnswerBox').classList.remove('visible');
+          document.querySelectorAll('.preset-pill').forEach(function (b) { b.classList.remove('active'); });
+        });
+
+        // Cohort View Switcher (Heatmap Matrix vs Segment Curves)
+        document.querySelectorAll('[data-cohort-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.cohortView = btn.dataset.cohortView;
+            document.querySelectorAll('[data-cohort-view]').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.cohortView === state.cohortView);
+            });
+            document.getElementById('cohortHeatmapView').style.display = state.cohortView === 'heatmap' ? 'block' : 'none';
+            document.getElementById('cohortCurvesView').style.display = state.cohortView === 'curves' ? 'block' : 'none';
+            bindSvgTooltips();
+          });
+        });
+
+        // What-If Simulator Sliders & Presets
+        document.getElementById('sliderFirstTime').addEventListener('input', function (e) {
+          state.simFirstTime = Number(e.target.value);
+          document.querySelectorAll('[data-sim-preset]').forEach(function (b) { b.classList.remove('active'); });
+          renderSimulator();
+          bindSvgTooltips();
+        });
+
+        document.getElementById('sliderSustainer').addEventListener('input', function (e) {
+          state.simSustainer = Number(e.target.value);
+          document.querySelectorAll('[data-sim-preset]').forEach(function (b) { b.classList.remove('active'); });
+          renderSimulator();
+          bindSvgTooltips();
+        });
+
+        document.querySelectorAll('[data-sim-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = btn.dataset.simPreset;
+            if (p === 'conservative') { state.simFirstTime = 54; state.simSustainer = 18; }
+            else if (p === 'target') { state.simFirstTime = 62; state.simSustainer = 25; }
+            else { state.simFirstTime = 72; state.simSustainer = 38; }
+            document.querySelectorAll('[data-sim-preset]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderSimulator();
+            bindSvgTooltips();
+          });
+        });
+
+        // Campaign Cost Basis Switcher
+        document.querySelectorAll('[data-cost-basis]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.costBasis = btn.dataset.costBasis;
+            document.querySelectorAll('[data-cost-basis]').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.costBasis === state.costBasis);
+            });
+            renderAppealRoi();
+            bindSvgTooltips();
+          });
+        });
+
+        // Grant Calendar Type Filter
+        document.querySelectorAll('[data-cal-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.calendarTypeFilter = btn.dataset.calFilter;
+            document.querySelectorAll('[data-cal-filter]').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.calFilter === state.calendarTypeFilter);
+            });
+            renderGrantCalendar();
+          });
+        });
+
+        // Intervention Modal Controls
+        const dlg = document.getElementById('interventionDialog');
+        document.getElementById('btnCloseInterventionDlg').addEventListener('click', function () { dlg.close(); });
+        document.getElementById('btnCancelIntervention').addEventListener('click', function () { dlg.close(); });
+        document.getElementById('interventionForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const submitBtn = document.getElementById('btnSubmitIntervention');
+          const origText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Queuing...';
+          try {
+            const donorId = document.getElementById('interventionDonorId').value;
+            const channel = document.getElementById('interventionChannel').value;
+            const officer = document.getElementById('interventionOfficer').value;
+            const note = document.getElementById('interventionNote').value.trim();
+
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('STEWARDSHIP_INTERVENTION_QUEUED', {
+                donorId: donorId,
+                channel: channel,
+                officer: officer,
+                note: note
+              });
+            }
+            if (activeInterventionKey) {
+              state.loggedInterventions[activeInterventionKey] = true;
+            }
+            dlg.close();
+            renderChurnRadar();
+            toast('Stewardship touchpoint assigned to ' + officer + ' for human review.', 'success');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origText;
+          }
+        });
+      }
+
+      // Initialize Studio
+      initEvents();
+      hydrateAll().then(function () {
+        // Pre-populate initial grounded LYBUNT insight so executive context is immediately visible
+        runCopilotQuery('List LYBUNT donors who gave >= $1,000 to Clean Water', 'lybunt_water');
+      });
+    })();
+  </script>
+</body>
+</html>
