@@ -1,0 +1,4792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pledges &amp; Sustainers — Rapider Nonprofit Donor &amp; Fundraising Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5642cc;
+      --primary-soft: #f0edfd;
+      --primary-border: #d8d1fa;
+      --hero-bg: #252840;
+      --hero-bg-elevated: #2f3350;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --emerald: #047857;
+      --emerald-bright: #10b981;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bright: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-bright: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --cobalt: #4338ca;
+      --cobalt-soft: #eef2ff;
+      --cobalt-border: #c7d2fe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-tag: 5px;
+      --radius-btn: 9px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-suite {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .suite-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      display: inline-block;
+    }
+
+    .nav-section {
+      margin-bottom: 16px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #465168;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-compliance-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .org-compliance-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .org-compliance-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    /* Main Content */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 24px 28px 42px;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .fiscal-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #c2cadb;
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--rose-bright);
+      border-color: var(--rose-bright);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .btn.emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff !important;
+    }
+
+    .btn.emerald:hover:not(:disabled) {
+      background: #065f46;
+    }
+
+    .btn.ai-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.ai-btn:hover:not(:disabled) {
+      background: #e6e0fb;
+    }
+
+    .btn.amber-outline {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .btn.amber-outline:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+
+    .btn.rose-outline {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .btn.rose-outline:hover:not(:disabled) {
+      background: #ffe4e6;
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      padding: 6px 8px;
+      width: 31px;
+      height: 31px;
+    }
+
+    .btn.icon-only.danger-ghost {
+      color: var(--muted);
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    .btn.icon-only.danger-ghost:hover {
+      color: var(--rose);
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border-color: var(--cobalt-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-subtle); color: var(--muted); border-color: var(--border); }
+
+    /* Top Health Bar: Hero Receivable Card + 3 Specialized Metric Cards */
+    .health-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #c2c9e0;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero-value {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #b7c0d8;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conservation-mini-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .conservation-track {
+      height: 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .conservation-seg-paid { background: #10b981; height: 100%; }
+    .conservation-seg-wo { background: #f43f5e; height: 100%; }
+    .conservation-seg-rem { background: #818cf8; height: 100%; }
+
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hero-border);
+      font-size: 11.5px;
+      color: #c2c9e0;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.clickable:hover {
+      border-color: var(--primary-border);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.primary { background: var(--primary-soft); color: var(--primary); }
+    .kpi-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .kpi-icon.rose { background: var(--rose-soft); color: var(--rose); }
+    .kpi-icon.teal { background: var(--teal-soft); color: var(--teal); }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .kpi-value.tone-primary { color: var(--primary); }
+    .kpi-value.tone-emerald { color: var(--emerald); }
+    .kpi-value.tone-rose { color: var(--rose); }
+    .kpi-value.tone-teal { color: var(--teal); }
+
+    .kpi-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .kpi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+
+    .kpi-action-link {
+      font-weight: 600;
+      color: var(--primary);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .kpi-action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Proactive Churn & Past-Due Alert Strip (NFP-021) */
+    .churn-ribbon {
+      background: var(--surface);
+      border: 1px solid var(--rose-border);
+      border-left: 4px solid var(--rose-bright);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .churn-ribbon.healthy {
+      border-color: var(--emerald-border);
+      border-left-color: var(--emerald-bright);
+      background: var(--emerald-soft);
+    }
+
+    .churn-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .churn-pulse {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .churn-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .churn-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .churn-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Collapsible Cash-Flow Forecast Runway Panel (Inline SVG Chart) */
+    .forecast-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .forecast-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .forecast-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .forecast-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .forecast-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .forecast-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(240px, 0.9fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .forecast-body.collapsed {
+      display: none;
+    }
+
+    .forecast-svg-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .fund-receivable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fund-rec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .fund-rec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .fund-rec-bar {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .fund-rec-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* Core 40/60 Split-Pane Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(340px, 40%) minmax(0, 60%);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    /* Left Pane: Commitment Queue */
+    .queue-pane {
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 18px;
+      max-height: calc(100vh - 36px);
+    }
+
+    .queue-header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .queue-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .queue-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .anon-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      user-select: none;
+    }
+
+    .anon-toggle-label.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .anon-toggle-label input {
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .seg-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .seg-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      transition: all 0.14s ease;
+    }
+
+    .seg-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .seg-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .seg-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .seg-tab.past-due-tab:not(.active) {
+      border-color: var(--rose-border);
+      color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(23, 33, 55, 0.07);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .queue-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 136px;
+      gap: 8px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      transition: border-color 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .filter-select {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 0 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0 1px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 5px;
+      text-decoration: underline;
+    }
+
+    .clear-all-btn:hover {
+      color: var(--ink);
+    }
+
+    /* Scrollable Queue List */
+    .queue-list {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .queue-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .queue-item:hover {
+      border-color: #c5cbe0;
+      background: var(--surface-subtle);
+    }
+
+    .queue-item.selected {
+      border-color: var(--primary);
+      background: #faf9ff;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .queue-item.is-past-due:not(.selected) {
+      border-color: var(--rose-border);
+    }
+
+    .qi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qi-code-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .qi-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .qi-donor {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qi-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qi-balance-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qi-remaining {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qi-pct {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mini-progress-track {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .mini-progress-paid {
+      background: var(--emerald-bright);
+      height: 100%;
+    }
+
+    .mini-progress-wo {
+      background: #94a3b8;
+      height: 100%;
+    }
+
+    .qi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Pane: Commitment Inspector Canvas */
+    .inspector-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+    }
+
+    .inspector-head {
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .insp-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .insp-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .insp-donor-link {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .insp-donor-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .insp-submeta {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .fund-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid var(--cobalt-border);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .fund-link-pill:hover {
+      background: #e0e7ff;
+    }
+
+    .insp-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .inspector-body {
+      padding: 18px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Accounting Conservation Ledger Card */
+    .conservation-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .balance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .balance-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .balance-cell-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .balance-cell-val {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .balance-cell-val.emerald { color: var(--emerald); }
+    .balance-cell-val.rose { color: var(--rose); }
+    .balance-cell-val.primary { color: var(--primary); }
+
+    .conservation-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .conservation-big-track {
+      height: 12px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .conservation-equation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Conditional Cards: FinSubscription, Matching Verification, Write-Off Audit */
+    .domain-card {
+      border-radius: 12px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .domain-card.sustainer-card {
+      border-color: var(--primary-border);
+      background: #fcfbff;
+    }
+
+    .domain-card.sustainer-card.dunning {
+      border-color: var(--rose-border);
+      background: #fffafb;
+    }
+
+    .domain-card.matching-card {
+      border-color: var(--teal-border);
+      background: #f8fffe;
+    }
+
+    .domain-card.writeoff-card {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .domain-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .domain-card-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .sub-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sub-metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .sub-metric-k {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sub-metric-v {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .dunning-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+    }
+
+    .dunning-text {
+      font-size: 12.5px;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .match-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .match-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .match-check-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .match-check-left input {
+      accent-color: var(--teal);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Installment Schedule Timeline */
+    .timeline-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 22px;
+    }
+
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .inst-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inst-card.past-due {
+      border-color: var(--rose-border);
+      background: #fffafb;
+    }
+
+    .inst-card.paid {
+      border-color: var(--emerald-border);
+      background: #fbfffe;
+    }
+
+    .inst-card.written-off {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .inst-dot {
+      position: absolute;
+      left: -21px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border-strong);
+      background: #cbd5e1;
+    }
+
+    .inst-dot.paid { background: var(--emerald-bright); box-shadow: 0 0 0 2px var(--emerald-border); }
+    .inst-dot.past-due { background: var(--rose-bright); box-shadow: 0 0 0 2px var(--rose-border); }
+    .inst-dot.scheduled { background: var(--primary); box-shadow: 0 0 0 2px var(--primary-border); }
+    .inst-dot.pending { background: var(--amber-bright); box-shadow: 0 0 0 2px var(--amber-border); }
+    .inst-dot.written-off { background: #64748b; }
+
+    .inst-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .inst-head-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inst-seq {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .inst-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .inst-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .inst-note.rose {
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .inst-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inst-amount {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gift-ref-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .gift-ref-link:hover {
+      background: #d1fae5;
+    }
+
+    /* Inspector Footer */
+    .inspector-footer {
+      margin-top: auto;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-governance-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24);
+    }
+
+    .modal-dialog.wide {
+      max-width: 880px;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    /* Split Pledge Composer Layout inside Wide Modal */
+    .composer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .type-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .type-card-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .type-card-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .type-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .type-card-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .preview-rail {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-inst-list {
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-inst-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .governance-banner {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* Copilot Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      display: none;
+      justify-content: flex-end;
+      z-index: 85;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 470px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 48px rgba(15, 23, 42, 0.16);
+    }
+
+    .copilot-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      background: #e5defc;
+    }
+
+    .copilot-thread {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 18px;
+    }
+
+    .copilot-msg {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .copilot-msg.user {
+      background: var(--hero-bg);
+      color: #ffffff;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .citation-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .citation-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .copilot-form {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--surface-subtle);
+    }
+
+    .copilot-form input {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 120;
+    }
+
+    .toast {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast.success { border-left: 4px solid var(--emerald-bright); }
+    .toast.warning { border-left: 4px solid var(--amber-bright); }
+    .toast.error { border-left: 4px solid var(--rose-bright); }
+
+    /* Responsive */
+    @media (max-width: 1220px) {
+      .health-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .queue-pane {
+        position: static;
+        max-height: 460px;
+      }
+      .forecast-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 34px;
+      }
+      .composer-grid {
+        grid-template-columns: 1fr;
+      }
+      .balance-grid,
+      .sub-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .health-strip,
+      .form-row-2,
+      .type-cards,
+      .queue-controls {
+        grid-template-columns: 1fr;
+      }
+      h1.page-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="appSidebar" aria-label="Application navigation">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.28C.92 9.77 2.24 5.5 6.08 4.46c2.16-.58 4.42.16 5.92 1.88 1.5-1.72 3.76-2.46 5.92-1.88 3.84 1.04 5.16 5.31 3.41 8.26C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Verdant Futures</div>
+          <div class="brand-suite"><span class="suite-dot"></span>IND · Fundraising</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/dashboard" data-route="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                <span>Fundraising Hub</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/donors" data-route="donors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Constituent Donors</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/major-gifts-grants" data-route="major-gifts-grants">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg>
+                <span>Major Gifts &amp; Grants</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Giving &amp; Campaigns</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/gifts" data-route="gifts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>Gift &amp; DAF Ledger</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="#/pledges-sustainers" data-route="pledges-sustainers" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Pledges &amp; Sustainers</span>
+                <span class="nav-badge tabular" id="navPastDueBadge">0</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/peer-fundraisers" data-route="peer-fundraisers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Peer-to-Peer &amp; Appeals</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Funds &amp; Tax Compliance</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#/restricted-funds" data-route="restricted-funds">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                <span>Restricted Funds &amp; GL</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/tax-receipts" data-route="tax-receipts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                <span>Tax Receipts &amp; Gift Aid</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#/stewardship-analytics" data-route="stewardship-analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Retention &amp; Appeal ROI</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="org-compliance-card">
+          <div class="org-compliance-title">
+            <span>Receivables &amp; Dunning</span>
+            <span class="status-pill" id="dataSourcePill">SWR Sync</span>
+          </div>
+          <div class="org-compliance-meta">
+            Decimal128 Conservation · FinSubscription Dunning · Home WorkItem Write-Offs
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div class="eyebrow-row">
+              <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <span class="eyebrow">Giving &amp; Campaigns · Commitments &amp; Recurring Billing</span>
+              <span class="fiscal-chip tabular" id="commitmentCountChip">Loading commitments...</span>
+            </div>
+            <h1 class="page-title">Pledges &amp; Sustainers</h1>
+            <p class="subtitle">Monitor multi-year enforceable pledge schedules, FinSubscription recurring sustainers with proactive dunning intervention, employer matching claims, and governed Home WorkItem write-offs.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn ai-btn" id="btnOpenCopilot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Ask Sustainer Copilot</span>
+            </button>
+            <button type="button" class="btn" id="btnToggleForecast">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="0.5"/><rect x="12" y="6" width="3" height="11" rx="0.5"/><rect x="17" y="13" width="3" height="4" rx="0.5"/></svg>
+              <span id="forecastToggleLabel">Hide Cash-Flow Runway</span>
+            </button>
+            <button type="button" class="btn primary" id="btnCreatePledge" style="color:#ffffff !important;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Create Pledge Schedule</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top Sustainer & Pledge Health Bar -->
+        <section class="health-strip" aria-label="Pledge receivables and sustainer health metrics">
+          <!-- Hero Card: Total Pledged Receivables Remaining -->
+          <article class="hero-card">
+            <div>
+              <div class="hero-top">
+                <span class="hero-label">Pledged Receivables Remaining (USD)</span>
+                <span class="hero-badge tabular" id="heroConservationBadge">0.00 Variance</span>
+              </div>
+              <div class="hero-value tabular" id="kpiRemainingUsd">$0.00</div>
+              <div class="hero-sub tabular" id="kpiRemainingSub">
+                <span>Loading portfolio...</span>
+              </div>
+              <div class="conservation-mini-bar">
+                <div class="conservation-track" id="heroConservationTrack" aria-label="Portfolio conservation breakdown"></div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#aeb7d0;" class="tabular" id="heroConservationLegend">
+                  <span>Paid · Written Off · Remaining</span>
+                  <span>Decimal128 exact</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-foot tabular">
+              <span id="heroTotalPledgedFoot">Total Pledged: $0.00</span>
+              <a href="#/restricted-funds" data-route="restricted-funds" style="color:#ffffff;font-weight:600;">Restricted Funds →</a>
+            </div>
+          </article>
+
+          <!-- KPI 2: Active Sustainer MRR -->
+          <article class="kpi-card clickable" id="cardFilterSustainers">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">Active Sustainer MRR</span>
+                <span class="kpi-icon primary" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value tone-primary tabular" id="kpiSustainerMrr">$0.00</div>
+              <div class="kpi-desc tabular" id="kpiSustainerDesc">Linked FinSubscription recurring donors</div>
+            </div>
+            <div class="kpi-foot">
+              <span class="tag tag-primary tabular" id="kpiSustainerArrTag">$0 ARR</span>
+              <button type="button" class="kpi-action-link" data-quick-tab="SUSTAINER_RECURRING">Filter Sustainers →</button>
+            </div>
+          </article>
+
+          <!-- KPI 3: Past-Due & Churn Risk Alerts -->
+          <article class="kpi-card clickable" id="cardFilterPastDue">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">Past-Due &amp; Churn Risk</span>
+                <span class="kpi-icon rose" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value tone-rose tabular" id="kpiPastDueCount">0</div>
+              <div class="kpi-desc tabular" id="kpiPastDueDesc">Overdue installments &amp; expiring cards</div>
+            </div>
+            <div class="kpi-foot">
+              <span class="tag tag-rose tabular" id="kpiPastDueAmtTag">$0.00 at risk</span>
+              <button type="button" class="kpi-action-link" data-quick-tab="PAST_DUE">Triage Queue →</button>
+            </div>
+          </article>
+
+          <!-- KPI 4: Corporate Matching Claims Open -->
+          <article class="kpi-card clickable" id="cardFilterMatching">
+            <div>
+              <div class="kpi-head">
+                <span class="kpi-label">Matching Claims Open</span>
+                <span class="kpi-icon teal" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value tone-teal tabular" id="kpiMatchingOpen">$0.00</div>
+              <div class="kpi-desc tabular" id="kpiMatchingDesc">Pending employer batch verification</div>
+            </div>
+            <div class="kpi-foot">
+              <span class="tag tag-teal tabular" id="kpiMatchingTotalTag">$0 claimed</span>
+              <button type="button" class="kpi-action-link" data-quick-tab="MATCHING_CLAIM">Verify Claims →</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Churn & Past-Due Intervention Banner (NFP-021) -->
+        <section class="churn-ribbon" id="churnRibbon" aria-live="polite">
+          <div class="churn-left">
+            <div class="churn-pulse" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <div class="churn-title" id="churnRibbonTitle">Evaluating past-due installments &amp; FinSubscription dunning alerts...</div>
+              <div class="churn-meta" id="churnRibbonMeta">Syncing commitment schedules</div>
+            </div>
+          </div>
+          <div class="churn-actions" id="churnRibbonActions"></div>
+        </section>
+
+        <!-- Interactive SVG Cash-Flow Horizon & Restricted Fund Receivables Runway -->
+        <section class="forecast-panel" aria-label="Installment Cash-Flow Horizon">
+          <div class="forecast-head">
+            <div class="forecast-title-group">
+              <h2 class="forecast-title">Installment Cash-Flow Horizon &amp; Receivables by Fund</h2>
+              <span class="tag tag-neutral tabular" id="forecastHorizonChip">Scheduled &amp; Past-Due Tranches</span>
+            </div>
+            <div class="forecast-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#6854df;"></span>Multi-Year Pledges</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Recurring Sustainers</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#0f766e;"></span>Matching Claims</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#e11d48;"></span>Past-Due Recovery</span>
+            </div>
+          </div>
+          <div class="forecast-body" id="forecastBody">
+            <div class="forecast-svg-box" id="forecastSvgContainer"></div>
+            <div class="fund-receivable-list" id="fundReceivableList"></div>
+          </div>
+        </section>
+
+        <!-- 40 / 60 Master-Detail Split-Pane Workbench -->
+        <section class="workbench" aria-label="Commitments queue and installment inspector">
+          <!-- Left Pane (40%): Commitment Queue -->
+          <div class="pane queue-pane">
+            <div class="queue-header">
+              <div class="queue-title-row">
+                <h2 class="queue-title">Commitment Queue</h2>
+                <label class="anon-toggle-label" id="anonPreviewLabel" title="Preview how anonymous donors appear to non-Finance roles (NFP-023)">
+                  <input type="checkbox" id="chkAnonPreview" />
+                  <span>Anon-Safe Preview</span>
+                </label>
+              </div>
+
+              <div class="seg-tabs" id="queueTabs" role="tablist" aria-label="Filter commitments by category">
+                <button type="button" class="seg-tab active" data-tab="ALL" role="tab" aria-selected="true">
+                  All <span class="tab-count" id="cntAll">0</span>
+                </button>
+                <button type="button" class="seg-tab" data-tab="FIXED_MULTI_YEAR_PLEDGE" role="tab" aria-selected="false">
+                  Multi-Year <span class="tab-count" id="cntFixed">0</span>
+                </button>
+                <button type="button" class="seg-tab" data-tab="SUSTAINER_RECURRING" role="tab" aria-selected="false">
+                  Sustainers <span class="tab-count" id="cntSustainer">0</span>
+                </button>
+                <button type="button" class="seg-tab" data-tab="MATCHING_CLAIM" role="tab" aria-selected="false">
+                  Matching <span class="tab-count" id="cntMatching">0</span>
+                </button>
+                <button type="button" class="seg-tab past-due-tab" data-tab="PAST_DUE" role="tab" aria-selected="false">
+                  Past-Due <span class="tab-count" id="cntPastDue">0</span>
+                </button>
+              </div>
+
+              <div class="queue-controls">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="searchInput" placeholder="Search pledge #, donor, fund..." aria-label="Search commitments" />
+                </div>
+                <select class="filter-select" id="fundFilterSelect" aria-label="Filter by designated fund">
+                  <option value="ALL">All Funds</option>
+                </select>
+              </div>
+
+              <div class="active-filters-bar" id="activeFilterTagsBar" aria-label="Active filters"></div>
+            </div>
+
+            <div class="queue-list" id="queueList" role="listbox" aria-label="Pledge commitments"></div>
+          </div>
+
+          <!-- Right Pane (60%): Commitment Inspector Canvas -->
+          <div class="pane inspector-pane" id="inspectorPane" aria-live="polite">
+            <!-- Dynamically hydrated via renderInspector() -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Create / Edit Pledge Schedule (Split Form + Live Installment Preview) -->
+  <div class="modal-backdrop" id="pledgeModal" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="pledgeModalTitle">Create Pledge Schedule</h3>
+          <div class="modal-sub" id="pledgeModalSub">Configure commitment terms and preview exact Decimal128 cent-balanced installments.</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="pledgeModal" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="pledgeForm">
+        <div class="modal-body">
+          <div class="error-banner" id="pledgeFormError"></div>
+          <div class="composer-grid">
+            <div class="form-section">
+              <div class="field">
+                <label>Commitment Type</label>
+                <div class="type-cards" id="commitmentTypeCards">
+                  <button type="button" class="type-card-btn selected" data-ctype="FIXED_MULTI_YEAR_PLEDGE">
+                    <span class="type-card-title">Multi-Year Pledge</span>
+                    <span class="type-card-sub">Enforceable installments</span>
+                  </button>
+                  <button type="button" class="type-card-btn" data-ctype="SUSTAINER_RECURRING">
+                    <span class="type-card-title">Sustainer Recurring</span>
+                    <span class="type-card-sub">FinSubscription link</span>
+                  </button>
+                  <button type="button" class="type-card-btn" data-ctype="MATCHING_CLAIM">
+                    <span class="type-card-title">Matching Claim</span>
+                    <span class="type-card-sub">Corporate 1:1 batch</span>
+                  </button>
+                </div>
+                <input type="hidden" id="fldCommitmentType" value="FIXED_MULTI_YEAR_PLEDGE" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fldDonorId">Constituent Donor</label>
+                  <select id="fldDonorId" required></select>
+                </div>
+                <div class="field">
+                  <label for="fldStewardshipPhone">Stewardship Mobile (E.164)</label>
+                  <input type="tel" id="fldStewardshipPhone" placeholder="+1 415-890-2411" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fldFundId">Designated Fund (FASB ASC 958)</label>
+                <select id="fldFundId" required></select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fldTotalAmount">Total Pledged Amount</label>
+                  <input type="number" id="fldTotalAmount" step="0.01" min="1" value="12000" required />
+                </div>
+                <div class="field">
+                  <label for="fldCurrency">Currency</label>
+                  <select id="fldCurrency">
+                    <option value="USD">USD ($)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="CAD">CAD ($)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fldPledgedAt">Start / Pledge Date</label>
+                  <input type="date" id="fldPledgedAt" value="2026-12-14" required />
+                </div>
+                <div class="field">
+                  <label for="fldFrequency">Installment Frequency</label>
+                  <select id="fldFrequency">
+                    <option value="ANNUAL">Annual</option>
+                    <option value="SEMI_ANNUAL">Semi-Annual</option>
+                    <option value="QUARTERLY">Quarterly</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="CUSTOM">Custom Schedule</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fldInstallmentCount">Number of Installments</label>
+                  <input type="number" id="fldInstallmentCount" min="1" max="24" value="4" required />
+                </div>
+                <div class="field" id="subscriptionFieldWrap" style="display:none;">
+                  <label for="fldSubscriptionId">Linked FinSubscription</label>
+                  <select id="fldSubscriptionId"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Rail: Live Multi-Year Installment Preview -->
+            <div class="preview-rail">
+              <div class="section-eyebrow-row">
+                <span class="section-label">Live Installment Schedule Preview</span>
+                <span class="tag tag-emerald tabular" id="previewBalanceCheck">Exact Cent Match</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);" class="tabular" id="previewSummaryLine">
+                4 installments · $0.00 paid · $12,000.00 remaining
+              </div>
+              <div class="preview-inst-list" id="previewInstList"></div>
+              <div style="padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);" class="tabular" id="previewConservationLine">
+                Conservation: Paid $0.00 + Written Off $0.00 + Remaining $12,000.00 == Total $12,000.00
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="pledgeModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSavePledge" style="color:#ffffff !important;">Save Pledge Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Record Installment Payment -->
+  <div class="modal-backdrop" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="paymentModalTitle">Record Installment Payment</h3>
+          <div class="modal-sub" id="paymentModalSub">Apply cash/ACH/wire payment and post subledger gift credit.</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="paymentModal" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="paymentForm">
+        <div class="modal-body">
+          <div class="error-banner" id="paymentFormError"></div>
+          <div class="conservation-card" style="padding:12px 14px;" id="paymentContextBox"></div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="payAmount">Payment Amount</label>
+              <input type="number" id="payAmount" step="0.01" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="payTender">Tender Type</label>
+              <select id="payTender">
+                <option value="WIRE">Wire Transfer</option>
+                <option value="CARD_ACH">Card / ACH (FinPaymentIntent)</option>
+                <option value="CHECK">Check</option>
+                <option value="EMPLOYER_MATCH">Corporate Employer Match</option>
+                <option value="STOCK_SECURITIES">Appreciated Stock / Securities</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="payDate">Received Date</label>
+              <input type="date" id="payDate" value="2026-12-14" required />
+            </div>
+            <div class="field">
+              <label for="payReference">Gift Reference #</label>
+              <input type="text" id="payReference" readonly />
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);" class="tabular" id="payPostMathPreview"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="paymentModal">Cancel</button>
+          <button type="submit" class="btn emerald" id="btnSubmitPayment" style="color:#ffffff !important;">Apply Installment Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Governed Pledge Write-Off (Home WorkItem Request — Journey 3 / NFP-007) -->
+  <div class="modal-backdrop" id="writeOffModal" role="dialog" aria-modal="true" aria-labelledby="writeOffModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="writeOffModalTitle">Request Pledge Write-Off (Home WorkItem)</h3>
+          <div class="modal-sub">FASB ASC 958 Governance Control · Dual-Approval Required</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="writeOffModal" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="writeOffForm">
+        <div class="modal-body">
+          <div class="governance-banner">
+            <strong>Unilateral Write-Off Blocked (NFP-007 / SHARED-06):</strong> Writing off an enforceable pledge receivable requires Finance Controller &amp; Development Director sign-off via a Rapider Home <code>WorkItem</code>. Upon approval, a reversing <code>FinJournalEntry</code> posts automatically to General Ledger.
+          </div>
+          <div class="error-banner" id="writeOffFormError"></div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="woAmount">Write-Off Amount</label>
+              <input type="number" id="woAmount" step="0.01" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="woReasonCode">Write-Off Classification</label>
+              <select id="woReasonCode">
+                <option value="DONOR_HARDSHIP">Donor Financial Hardship</option>
+                <option value="UNCOLLECTIBLE_180D">Uncollectible (&gt; 180 Days Past Due)</option>
+                <option value="MUTUAL_RELEASE">Mutual Written Release</option>
+                <option value="ESTATE_SETTLEMENT">Estate / Probate Closure</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="woNotes">Audit Justification &amp; Supporting Outreach Log</label>
+            <textarea id="woNotes" rows="3" required placeholder="Summarize outreach attempts, donor communication date, and basis for receivable allowance adjustment..."></textarea>
+          </div>
+          <div style="font-size:12px;color:var(--muted);" class="tabular" id="woPostMathPreview"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="writeOffModal">Cancel</button>
+          <button type="submit" class="btn danger" id="btnSubmitWriteOff" style="color:#ffffff !important;">Submit Home WorkItem Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Custom Delete Confirmation Modal (#rapiderConfirmOkBtn) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="confirmTitle">Archive Pledge Commitment</h3>
+          <div class="modal-sub">Confirm soft-deletion from active queue</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13px;color:var(--ink);" id="confirmMessage"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete Commitment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Grounded Sustainer & Pledge Copilot (NFP-021 / NFP-024) -->
+  <div class="drawer-backdrop" id="copilotDrawer" role="dialog" aria-modal="true" aria-labelledby="copilotTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="copilotTitle">Pledge &amp; Sustainer Copilot</h3>
+          <div class="modal-sub">Grounded in live IndPledgeCommitment, FinSubscription &amp; Restricted Fund data</div>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseCopilot" aria-label="Close copilot">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div style="padding:14px 18px 10px;border-bottom:1px solid var(--border);background:var(--surface-subtle);">
+        <div class="section-label" style="margin-bottom:8px;">Quick Grounded Queries</div>
+        <div class="copilot-presets">
+          <button type="button" class="preset-btn" data-copilot-preset="churn">Identify all past-due pledges &amp; sustainers at churn risk</button>
+          <button type="button" class="preset-btn" data-copilot-preset="funds">Calculate outstanding pledge receivables by restricted fund</button>
+          <button type="button" class="preset-btn" data-copilot-preset="reminder">Draft a gentle installment reminder for Arthur Pendelton (PLG-2026-004)</button>
+        </div>
+      </div>
+      <div class="copilot-thread" id="copilotThread">
+        <div class="copilot-msg assistant">
+          <strong>Grounded Development Assistant ready.</strong> Every amount, installment date, and dunning state I cite comes directly from your loaded SWR records. External donor emails always require your explicit confirmation before sending.
+        </div>
+      </div>
+      <form class="copilot-form" id="copilotForm">
+        <input type="text" id="copilotInput" placeholder="Ask about overdue pledges, MRR risk, or draft a reminder..." />
+        <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * Utilities & Exact Decimal128 Cent-Precision Helpers (SHARED-03)
+       * ===================================================================== */
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toCents(n) {
+        var num = Number(n);
+        return Number.isFinite(num) ? Math.round(num * 100) : 0;
+      }
+
+      function fromCents(c) {
+        return Math.round(c) / 100;
+      }
+
+      function currencySymbol(code) {
+        if (code === 'GBP') return '£';
+        if (code === 'EUR') return '€';
+        if (code === 'CAD') return 'CA$';
+        return '$';
+      }
+
+      function fmtMoney(amount, currencyCode) {
+        var code = currencyCode || 'USD';
+        var sym = currencySymbol(code);
+        var val = fromCents(toCents(amount));
+        return sym + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        var parts = String(iso).slice(0, 10).split('-');
+        if (parts.length !== 3) return esc(iso);
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var m = months[parseInt(parts[1], 10) - 1] || parts[1];
+        return m + ' ' + parseInt(parts[2], 10) + ', ' + parts[0];
+      }
+
+      function daysOverdue(dueIso) {
+        if (!dueIso) return 0;
+        var ref = new Date('2026-12-14T12:00:00Z');
+        var due = new Date(String(dueIso).slice(0, 10) + 'T12:00:00Z');
+        if (isNaN(due.getTime())) return 0;
+        var diff = Math.floor((ref.getTime() - due.getTime()) / 86400000);
+        return diff > 0 ? diff : 0;
+      }
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+        }
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate([route]);
+          }
+          return;
+        }
+        window.location.hash = entityId
+          ? '#/' + route + '/' + encodeURIComponent(entityId)
+          : '#/' + route;
+      }
+
+      /* =====================================================================
+       * Authentic Domain Preview Hydration (aligned 1:1 with sample-data.json,
+       * using clean non-zero preview IDs when outside live Rapider host)
+       * ===================================================================== */
+      var PREVIEW_DONORS = [
+        { id: 'dnr-prev-001', constituentCode: 'DNR-2026-001', donorType: 'INDIVIDUAL', displayName: 'Dr. Maya Lin', stewardshipPhone: '+14158902411', retentionCohort: 'LYBUNT', generosityScore: 94.5, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'maya.lin@pacificresearch.org' },
+        { id: 'dnr-prev-002', constituentCode: 'DNR-2026-002', donorType: 'DAF_SPONSOR', displayName: 'Fidelity Charitable Gift Fund', stewardshipPhone: '+18009524438', retentionCohort: 'REPEAT_ACTIVE', generosityScore: 88, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'grants@fidelitycharitable.org' },
+        { id: 'dnr-prev-003', constituentCode: 'DNR-2026-003', donorType: 'FOUNDATION', displayName: 'Gates Regional Education Initiative', stewardshipPhone: '+12067093100', retentionCohort: 'REPEAT_ACTIVE', generosityScore: 98, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'grants@gatesregionaledu.org' },
+        { id: 'dnr-prev-004', constituentCode: 'DNR-2026-004', donorType: 'HOUSEHOLD', displayName: 'Alvarez-Chen Household', stewardshipPhone: '+12065550148', retentionCohort: 'SUSTAINER', generosityScore: 91.2, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'david.alvarez@cascadia-ventures.com' },
+        { id: 'dnr-prev-005', constituentCode: 'DNR-2026-005', donorType: 'INDIVIDUAL', displayName: 'Eleanor Whitmore', stewardshipPhone: '+442079460821', retentionCohort: 'SUSTAINER', generosityScore: 86.4, isAnonymousDefault: false, ukGiftAidActive: true, ukGiftAidSignedAt: '2024-03-14', assignedGiftOfficerName: 'Sophia Laurent', email: 'e.whitmore@thames-architects.co.uk' },
+        { id: 'dnr-prev-006', constituentCode: 'DNR-2026-006', donorType: 'CORPORATE', displayName: 'Meridian Cloud Systems Inc.', stewardshipPhone: '+14155550100', retentionCohort: 'REPEAT_ACTIVE', generosityScore: 89, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'csr-matching@meridiancloud.io' },
+        { id: 'dnr-prev-007', constituentCode: 'DNR-2026-007', donorType: 'INDIVIDUAL', displayName: 'Marcus Okafor', stewardshipPhone: '+14155550192', retentionCohort: 'SUSTAINER', generosityScore: 84, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'm.okafor@meridiancloud.io' },
+        { id: 'dnr-prev-008', constituentCode: 'DNR-2026-008', donorType: 'INDIVIDUAL', displayName: 'Hannah Lindqvist', stewardshipPhone: '+15035550164', retentionCohort: 'NEW_FIRST_TIME', generosityScore: 72.5, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'hannah.lindqvist@northstarbiolabs.com' },
+        { id: 'dnr-prev-009', constituentCode: 'DNR-2026-009', donorType: 'INDIVIDUAL', displayName: 'Arthur Pendelton', stewardshipPhone: '+13125550187', retentionCohort: 'LYBUNT', generosityScore: 79, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'arthur.pendelton@midwestcapital.net' },
+        { id: 'dnr-prev-010', constituentCode: 'DNR-2026-010', donorType: 'INDIVIDUAL', displayName: 'Priya Nair', stewardshipPhone: '+16175550133', retentionCohort: 'SYBUNT', generosityScore: 68.5, isAnonymousDefault: false, ukGiftAidActive: false, assignedGiftOfficerName: 'Sophia Laurent', email: 'priya.nair@beaconhillmed.org' },
+        { id: 'dnr-prev-011', constituentCode: 'DNR-2026-011', donorType: 'INDIVIDUAL', displayName: 'Claire Beaumont', stewardshipPhone: '+12125550175', retentionCohort: 'REPEAT_ACTIVE', generosityScore: 96.8, isAnonymousDefault: true, ukGiftAidActive: false, assignedGiftOfficerName: 'Elena Rostova', email: 'c.beaumont@beaumont-trust.org' }
+      ];
+
+      var PREVIEW_FUNDS = [
+        { id: 'fnd-prev-001', fundCode: 'FND-GEN-001', name: 'Unrestricted General Operating Fund', restrictionClass: 'UNRESTRICTED_GENERAL', revenueGlAccountCode: '4010-UNRESTR-REV' },
+        { id: 'fnd-prev-002', fundCode: 'FND-WTR-2026', name: 'Clean Water Access Restricted Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', revenueGlAccountCode: '4120-RESTR-WATER' },
+        { id: 'fnd-prev-003', fundCode: 'FND-LIT-2026', name: 'Regional Youth Literacy Initiative Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', revenueGlAccountCode: '4130-RESTR-LITERACY' },
+        { id: 'fnd-prev-004', fundCode: 'FND-SCH-2026', name: 'Youth STEM Scholarship Fund', restrictionClass: 'TIME_RESTRICTED', revenueGlAccountCode: '4140-TIME-SCHOLAR' },
+        { id: 'fnd-prev-005', fundCode: 'FND-EMR-2026', name: 'Rapid Emergency Relief Fund', restrictionClass: 'TEMPORARILY_PURPOSE_RESTRICTED', revenueGlAccountCode: '4150-RESTR-RELIEF' },
+        { id: 'fnd-prev-006', fundCode: 'FND-END-001', name: 'Verdant Founders Permanent Endowment', restrictionClass: 'PERMANENT_ENDOWMENT', revenueGlAccountCode: '4200-PERM-ENDOW' }
+      ];
+
+      var PREVIEW_SUBSCRIPTIONS = [
+        { id: 'sub-prev-001', subscriptionNumber: 'SUB-SUS-2026-001', planName: 'Verdant Circle Monthly Sustainer ($500/mo)', billingInterval: 'MONTHLY', monthlyRate: 500, mrrAmount: 500, arrAmount: 6000, autoRenew: true, startDate: '2026-01-01', currentPeriodStart: '2026-12-01', currentPeriodEnd: '2027-01-01', status: 'ACTIVE', state: 'ACTIVE', currencyCode: 'USD' },
+        { id: 'sub-prev-002', subscriptionNumber: 'SUB-SUS-2026-002', planName: 'UK Gift Aid Quarterly Sustainer (£400/qtr)', billingInterval: 'QUARTERLY', monthlyRate: 133.33, mrrAmount: 133.33, arrAmount: 1600, autoRenew: true, startDate: '2024-03-15', currentPeriodStart: '2026-10-01', currentPeriodEnd: '2027-01-01', status: 'ACTIVE', state: 'ACTIVE', currencyCode: 'GBP' },
+        { id: 'sub-prev-003', subscriptionNumber: 'SUB-SUS-2026-003', planName: 'Clean Water Monthly Sustainer ($200/mo)', billingInterval: 'MONTHLY', monthlyRate: 200, mrrAmount: 200, arrAmount: 2400, autoRenew: true, startDate: '2025-06-01', currentPeriodStart: '2026-11-01', currentPeriodEnd: '2026-12-01', status: 'PAST_DUE', state: 'DUNNING_CARD_EXPIRING', currencyCode: 'USD' },
+        { id: 'sub-prev-004', subscriptionNumber: 'SUB-SUS-2026-004', planName: 'Community Supporter Monthly ($50/mo)', billingInterval: 'MONTHLY', monthlyRate: 50, mrrAmount: 50, arrAmount: 600, autoRenew: true, startDate: '2026-12-13', currentPeriodStart: '2026-12-13', currentPeriodEnd: '2027-01-13', status: 'ACTIVE', state: 'ACTIVE', currencyCode: 'USD' }
+      ];
+
+      var PREVIEW_PLEDGES = [
+        {
+          id: 'plg-prev-001',
+          pledgeNumber: 'PLG-2026-001',
+          commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+          donorId: 'dnr-prev-003',
+          restrictedFundId: 'fnd-prev-003',
+          subscriptionId: null,
+          writeOffWorkItemId: null,
+          pledgedAt: '2026-10-20',
+          totalPledgedAmount: 250000,
+          paidToDateAmount: 125000,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 125000,
+          currencyCode: 'USD',
+          installmentFrequency: 'ANNUAL',
+          nextInstallmentDueDate: '2027-10-20',
+          installmentsJson: [
+            { seq: 1, dueDate: '2026-11-10', amount: 125000, status: 'PAID', giftNumber: 'GFT-2026-04184' },
+            { seq: 2, dueDate: '2027-10-20', amount: 125000, status: 'SCHEDULED', giftNumber: null }
+          ],
+          status: 'ACTIVE',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-002',
+          pledgeNumber: 'PLG-2026-002',
+          commitmentType: 'SUSTAINER_RECURRING',
+          donorId: 'dnr-prev-004',
+          restrictedFundId: 'fnd-prev-001',
+          subscriptionId: 'sub-prev-001',
+          writeOffWorkItemId: null,
+          pledgedAt: '2026-01-01',
+          totalPledgedAmount: 6000,
+          paidToDateAmount: 3500,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 2500,
+          currencyCode: 'USD',
+          installmentFrequency: 'MONTHLY',
+          nextInstallmentDueDate: '2027-01-01',
+          installmentsJson: [
+            { seq: 1, dueDate: '2026-10-01', amount: 500, status: 'PAID' },
+            { seq: 2, dueDate: '2026-11-01', amount: 500, status: 'PAID' },
+            { seq: 3, dueDate: '2026-12-01', amount: 500, status: 'PAID' },
+            { seq: 4, dueDate: '2027-01-01', amount: 500, status: 'SCHEDULED' }
+          ],
+          status: 'ACTIVE',
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-003',
+          pledgeNumber: 'PLG-2026-003',
+          commitmentType: 'SUSTAINER_RECURRING',
+          donorId: 'dnr-prev-005',
+          restrictedFundId: 'fnd-prev-002',
+          subscriptionId: 'sub-prev-002',
+          writeOffWorkItemId: null,
+          pledgedAt: '2026-01-15',
+          totalPledgedAmount: 1600,
+          paidToDateAmount: 1200,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 400,
+          currencyCode: 'GBP',
+          installmentFrequency: 'QUARTERLY',
+          nextInstallmentDueDate: '2027-01-15',
+          installmentsJson: [
+            { seq: 1, dueDate: '2026-03-01', amount: 400, status: 'PAID' },
+            { seq: 2, dueDate: '2026-06-01', amount: 400, status: 'PAID' },
+            { seq: 3, dueDate: '2026-12-01', amount: 400, status: 'PAID', giftNumber: 'GFT-2026-04186' },
+            { seq: 4, dueDate: '2027-01-15', amount: 400, status: 'SCHEDULED' }
+          ],
+          status: 'ACTIVE',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-004',
+          pledgeNumber: 'PLG-2026-004',
+          commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+          donorId: 'dnr-prev-009',
+          restrictedFundId: 'fnd-prev-002',
+          subscriptionId: null,
+          writeOffWorkItemId: null,
+          pledgedAt: '2025-04-15',
+          totalPledgedAmount: 10000,
+          paidToDateAmount: 5000,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 5000,
+          currencyCode: 'USD',
+          installmentFrequency: 'SEMI_ANNUAL',
+          nextInstallmentDueDate: '2026-10-15',
+          installmentsJson: [
+            { seq: 1, dueDate: '2025-10-15', amount: 5000, status: 'PAID' },
+            { seq: 2, dueDate: '2026-10-15', amount: 5000, status: 'PAST_DUE' }
+          ],
+          status: 'PAST_DUE',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-005',
+          pledgeNumber: 'PLG-2026-005',
+          commitmentType: 'MATCHING_CLAIM',
+          donorId: 'dnr-prev-006',
+          restrictedFundId: 'fnd-prev-004',
+          subscriptionId: null,
+          writeOffWorkItemId: null,
+          pledgedAt: '2026-11-24',
+          totalPledgedAmount: 5000,
+          paidToDateAmount: 2500,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 2500,
+          currencyCode: 'USD',
+          installmentFrequency: 'CUSTOM',
+          nextInstallmentDueDate: '2027-01-15',
+          installmentsJson: [
+            { seq: 1, dueDate: '2026-12-09', amount: 2500, status: 'PAID', giftNumber: 'GFT-2026-04185', matchedEmployee: 'Marcus Okafor' },
+            { seq: 2, dueDate: '2027-01-15', amount: 2500, status: 'PENDING_VERIFICATION', matchedEmployee: 'Q4 Employee Batch' }
+          ],
+          status: 'ACTIVE',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-006',
+          pledgeNumber: 'PLG-2026-006',
+          commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+          donorId: 'dnr-prev-011',
+          restrictedFundId: 'fnd-prev-006',
+          subscriptionId: null,
+          writeOffWorkItemId: null,
+          pledgedAt: '2025-01-10',
+          totalPledgedAmount: 50000,
+          paidToDateAmount: 50000,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 0,
+          currencyCode: 'USD',
+          installmentFrequency: 'ANNUAL',
+          nextInstallmentDueDate: null,
+          installmentsJson: [
+            { seq: 1, dueDate: '2025-11-15', amount: 25000, status: 'PAID' },
+            { seq: 2, dueDate: '2026-11-18', amount: 25000, status: 'PAID', giftNumber: 'GFT-2026-04183' }
+          ],
+          status: 'FULFILLED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-007',
+          pledgeNumber: 'PLG-2026-007',
+          commitmentType: 'FIXED_MULTI_YEAR_PLEDGE',
+          donorId: 'dnr-prev-010',
+          restrictedFundId: 'fnd-prev-004',
+          subscriptionId: null,
+          writeOffWorkItemId: 'wi-wo-prev-014',
+          pledgedAt: '2024-06-01',
+          totalPledgedAmount: 4000,
+          paidToDateAmount: 1500,
+          writtenOffAmount: 2500,
+          remainingBalanceAmount: 0,
+          currencyCode: 'USD',
+          installmentFrequency: 'QUARTERLY',
+          nextInstallmentDueDate: null,
+          installmentsJson: [
+            { seq: 1, dueDate: '2024-09-01', amount: 1500, status: 'PAID' },
+            { seq: 2, dueDate: '2025-03-01', amount: 2500, status: 'WRITTEN_OFF', approvalNote: 'Approved via Home WorkItem WI-WO-2026-14' }
+          ],
+          status: 'WRITTEN_OFF',
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'plg-prev-008',
+          pledgeNumber: 'PLG-2026-008',
+          commitmentType: 'SUSTAINER_RECURRING',
+          donorId: 'dnr-prev-007',
+          restrictedFundId: 'fnd-prev-002',
+          subscriptionId: 'sub-prev-003',
+          writeOffWorkItemId: null,
+          pledgedAt: '2026-01-01',
+          totalPledgedAmount: 2400,
+          paidToDateAmount: 1200,
+          writtenOffAmount: 0,
+          remainingBalanceAmount: 1200,
+          currencyCode: 'USD',
+          installmentFrequency: 'MONTHLY',
+          nextInstallmentDueDate: '2026-12-01',
+          installmentsJson: [
+            { seq: 1, dueDate: '2026-11-01', amount: 200, status: 'PAID' },
+            { seq: 2, dueDate: '2026-12-01', amount: 200, status: 'PAST_DUE', dunningAlert: 'Card expiring 12/26 — proactive outreach queued' }
+          ],
+          status: 'PAST_DUE',
+          version: 2,
+          isDeleted: false
+        }
+      ];
+
+      /* =====================================================================
+       * Application State
+       * ===================================================================== */
+      var state = {
+        pledges: [],
+        donors: [],
+        funds: [],
+        subscriptions: [],
+        donorById: {},
+        fundById: {},
+        subById: {},
+        activeTab: 'ALL',
+        search: '',
+        fundFilter: 'ALL',
+        anonPreview: false,
+        forecastExpanded: true,
+        selectedPledgeId: null,
+        editingPledgeId: null,
+        paymentTargetSeq: null,
+        deletingPledgeId: null,
+        pendingWriteOffRequests: {},
+        sentReminders: {},
+        cardUpdateSent: {},
+        matchChecklistState: {},
+        isLiveSwr: false
+      };
+
+      function rebuildMaps() {
+        state.donorById = {};
+        state.donors.forEach(function (d) { state.donorById[d.id] = d; });
+        state.fundById = {};
+        state.funds.forEach(function (f) { state.fundById[f.id] = f; });
+        state.subById = {};
+        state.subscriptions.forEach(function (s) { state.subById[s.id] = s; });
+      }
+
+      function normalizeInstallments(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'string') {
+          try {
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        return [];
+      }
+
+      function displayDonorName(donor) {
+        if (!donor) return 'Unassigned Constituent';
+        if (state.anonPreview && donor.isAnonymousDefault) {
+          return 'Anonymous Donor';
+        }
+        return donor.displayName || donor.constituentCode || 'Constituent';
+      }
+
+      function commitmentTypeLabel(type) {
+        if (type === 'FIXED_MULTI_YEAR_PLEDGE') return 'Multi-Year Pledge';
+        if (type === 'SUSTAINER_RECURRING') return 'Sustainer';
+        if (type === 'MATCHING_CLAIM') return 'Matching Claim';
+        return type || 'Commitment';
+      }
+
+      function commitmentTypeTagClass(type) {
+        if (type === 'FIXED_MULTI_YEAR_PLEDGE') return 'tag-cobalt';
+        if (type === 'SUSTAINER_RECURRING') return 'tag-primary';
+        if (type === 'MATCHING_CLAIM') return 'tag-teal';
+        return 'tag-neutral';
+      }
+
+      function statusTagHtml(pledge, sub) {
+        if (sub && sub.state === 'DUNNING_CARD_EXPIRING') {
+          return '<span class="tag tag-rose">Card Expiring · Dunning</span>';
+        }
+        if (pledge.status === 'PAST_DUE') return '<span class="tag tag-rose">Past Due</span>';
+        if (pledge.status === 'ACTIVE') return '<span class="tag tag-emerald">Active</span>';
+        if (pledge.status === 'FULFILLED') return '<span class="tag tag-primary">Fulfilled</span>';
+        if (pledge.status === 'WRITTEN_OFF') return '<span class="tag tag-neutral">Written Off</span>';
+        if (pledge.status === 'CANCELLED') return '<span class="tag tag-neutral">Cancelled</span>';
+        return '<span class="tag tag-neutral">' + esc(pledge.status) + '</span>';
+      }
+
+      /* =====================================================================
+       * SWR Data Loading (SHARED-04: findSWR without manual isDeleted filter)
+       * ===================================================================== */
+      async function loadAllData() {
+        var api = window.rapiderApi;
+        var pill = document.getElementById('dataSourcePill');
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            var results = await Promise.all([
+              api.findSWR('IndPledgeCommitment', { limit: 100 }),
+              api.findSWR('IndDonorProfile', { limit: 100 }),
+              api.findSWR('IndRestrictedFund', { limit: 100 }),
+              api.findSWR('FinSubscription', { limit: 100 })
+            ]);
+            var livePledges = Array.isArray(results[0]) ? results[0].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            var liveDonors = Array.isArray(results[1]) ? results[1].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            var liveFunds = Array.isArray(results[2]) ? results[2].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            var liveSubs = Array.isArray(results[3]) ? results[3].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+
+            state.pledges = livePledges.map(function (p) {
+              return Object.assign({}, p, { installmentsJson: normalizeInstallments(p.installmentsJson) });
+            });
+            state.donors = liveDonors;
+            state.funds = liveFunds;
+            state.subscriptions = liveSubs;
+            state.isLiveSwr = true;
+            if (pill) pill.textContent = 'Live SWR';
+          } catch (err) {
+            hydratePreviewFallback();
+          }
+        } else {
+          hydratePreviewFallback();
+        }
+
+        rebuildMaps();
+        populateFundDropdowns();
+        if (!state.selectedPledgeId || !state.pledges.some(function (p) { return p.id === state.selectedPledgeId; })) {
+          state.selectedPledgeId = state.pledges.length ? state.pledges[0].id : null;
+        }
+        renderAll();
+      }
+
+      function hydratePreviewFallback() {
+        state.pledges = PREVIEW_PLEDGES.map(function (p) {
+          return Object.assign({}, p, {
+            installmentsJson: p.installmentsJson.map(function (i) { return Object.assign({}, i); })
+          });
+        });
+        state.donors = PREVIEW_DONORS.slice();
+        state.funds = PREVIEW_FUNDS.slice();
+        state.subscriptions = PREVIEW_SUBSCRIPTIONS.slice();
+        state.isLiveSwr = false;
+        var pill = document.getElementById('dataSourcePill');
+        if (pill) pill.textContent = 'Preview Sync';
+      }
+
+      function populateFundDropdowns() {
+        var filterSel = document.getElementById('fundFilterSelect');
+        if (filterSel) {
+          var current = state.fundFilter;
+          filterSel.innerHTML = '<option value="ALL">All Funds</option>' +
+            state.funds.map(function (f) {
+              return '<option value="' + esc(f.id) + '">' + esc(f.fundCode) + ' · ' + esc(f.name) + '</option>';
+            }).join('');
+          filterSel.value = current;
+        }
+      }
+
+      /* =====================================================================
+       * Filtering & Calculations
+       * ===================================================================== */
+      function getFilteredPledges() {
+        var q = state.search.trim().toLowerCase();
+        return state.pledges.filter(function (p) {
+          if (state.activeTab === 'PAST_DUE') {
+            var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+            var isPastDue = p.status === 'PAST_DUE' || (sub && (sub.status === 'PAST_DUE' || sub.state === 'DUNNING_CARD_EXPIRING'));
+            if (!isPastDue) return false;
+          } else if (state.activeTab !== 'ALL') {
+            if (p.commitmentType !== state.activeTab) return false;
+          }
+          if (state.fundFilter !== 'ALL' && p.restrictedFundId !== state.fundFilter) {
+            return false;
+          }
+          if (q) {
+            var donor = state.donorById[p.donorId];
+            var fund = state.fundById[p.restrictedFundId];
+            var haystack = [
+              p.pledgeNumber,
+              p.commitmentType,
+              p.status,
+              displayDonorName(donor),
+              donor ? donor.constituentCode : '',
+              fund ? fund.fundCode : '',
+              fund ? fund.name : ''
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      /* =====================================================================
+       * Render Top Health Strip & Churn Banner
+       * ===================================================================== */
+      function renderHealthMetrics() {
+        var usdPledged = 0, usdPaid = 0, usdWo = 0, usdRem = 0;
+        var gbpRem = 0, gbpPledged = 0;
+        var pastDueList = [];
+        var pastDueAmtUsd = 0;
+        var matchingOpenUsd = 0, matchingTotalUsd = 0;
+
+        state.pledges.forEach(function (p) {
+          var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+          if (p.currencyCode === 'GBP') {
+            gbpPledged += toCents(p.totalPledgedAmount);
+            gbpRem += toCents(p.remainingBalanceAmount);
+          } else {
+            usdPledged += toCents(p.totalPledgedAmount);
+            usdPaid += toCents(p.paidToDateAmount);
+            usdWo += toCents(p.writtenOffAmount);
+            usdRem += toCents(p.remainingBalanceAmount);
+          }
+          var isRisk = p.status === 'PAST_DUE' || (sub && (sub.status === 'PAST_DUE' || sub.state === 'DUNNING_CARD_EXPIRING'));
+          if (isRisk) {
+            pastDueList.push(p);
+            var overdueInst = normalizeInstallments(p.installmentsJson).filter(function (i) { return i.status === 'PAST_DUE'; });
+            overdueInst.forEach(function (i) { pastDueAmtUsd += toCents(i.amount); });
+          }
+          if (p.commitmentType === 'MATCHING_CLAIM') {
+            matchingTotalUsd += toCents(p.totalPledgedAmount);
+            matchingOpenUsd += toCents(p.remainingBalanceAmount);
+          }
+        });
+
+        var varianceCents = Math.abs((usdPaid + usdWo + usdRem) - usdPledged);
+        var paidPct = usdPledged > 0 ? (usdPaid / usdPledged) * 100 : 0;
+        var woPct = usdPledged > 0 ? (usdWo / usdPledged) * 100 : 0;
+        var remPct = Math.max(0, 100 - paidPct - woPct);
+
+        document.getElementById('commitmentCountChip').textContent = state.pledges.length + ' Active Commitments';
+        document.getElementById('kpiRemainingUsd').textContent = fmtMoney(fromCents(usdRem), 'USD');
+        document.getElementById('heroConservationBadge').textContent = varianceCents === 0 ? '$0.00 Variance' : 'Check Balance';
+        document.getElementById('kpiRemainingSub').innerHTML =
+          (gbpRem > 0 ? '<span>+ ' + fmtMoney(fromCents(gbpRem), 'GBP') + ' GBP</span><span>·</span>' : '') +
+          '<span>' + fmtMoney(fromCents(usdPaid), 'USD') + ' paid</span><span>·</span>' +
+          '<span>' + fmtMoney(fromCents(usdWo), 'USD') + ' written off</span>';
+
+        document.getElementById('heroConservationTrack').innerHTML =
+          '<div class="conservation-seg-paid" style="width:' + paidPct.toFixed(1) + '%" title="Paid to Date"></div>' +
+          (woPct > 0 ? '<div class="conservation-seg-wo" style="width:' + Math.max(woPct, 1.4).toFixed(1) + '%" title="Written Off"></div>' : '') +
+          '<div class="conservation-seg-rem" style="width:' + remPct.toFixed(1) + '%" title="Remaining Receivable"></div>';
+
+        document.getElementById('heroConservationLegend').innerHTML =
+          '<span>' + paidPct.toFixed(1) + '% Paid · ' + woPct.toFixed(1) + '% Written Off · ' + remPct.toFixed(1) + '% Open</span>' +
+          '<span>Decimal128 verified</span>';
+
+        document.getElementById('heroTotalPledgedFoot').textContent =
+          'Total Pledged: ' + fmtMoney(fromCents(usdPledged), 'USD') + (gbpPledged > 0 ? ' + ' + fmtMoney(fromCents(gbpPledged), 'GBP') : '');
+
+        // Sustainer MRR across FinSubscription (ACTIVE + PAST_DUE dunning)
+        var totalMrrCents = 0;
+        var totalArrCents = 0;
+        var dunningMrrCents = 0;
+        var activeSubCount = 0;
+        state.subscriptions.forEach(function (s) {
+          if (s.status === 'CANCELED') return;
+          activeSubCount++;
+          totalMrrCents += toCents(s.mrrAmount);
+          totalArrCents += toCents(s.arrAmount);
+          if (s.status === 'PAST_DUE' || s.state === 'DUNNING_CARD_EXPIRING') {
+            dunningMrrCents += toCents(s.mrrAmount);
+          }
+        });
+
+        document.getElementById('kpiSustainerMrr').textContent = fmtMoney(fromCents(totalMrrCents), 'USD') + '/mo';
+        document.getElementById('kpiSustainerDesc').textContent = activeSubCount + ' active FinSubscriptions' + (dunningMrrCents > 0 ? ' · ' + fmtMoney(fromCents(dunningMrrCents), 'USD') + '/mo in dunning' : ' · 100% healthy');
+        document.getElementById('kpiSustainerArrTag').textContent = fmtMoney(fromCents(totalArrCents), 'USD') + ' ARR';
+
+        // Past-Due KPI & Sidebar Badge
+        document.getElementById('kpiPastDueCount').textContent = String(pastDueList.length);
+        document.getElementById('navPastDueBadge').textContent = String(pastDueList.length);
+        document.getElementById('navPastDueBadge').style.display = pastDueList.length > 0 ? 'inline-flex' : 'none';
+        document.getElementById('kpiPastDueDesc').textContent = pastDueList.length > 0
+          ? pastDueList.map(function (p) { return p.pledgeNumber; }).join(' · ') + ' need outreach'
+          : 'Zero overdue installments or expiring cards';
+        document.getElementById('kpiPastDueAmtTag').textContent = fmtMoney(fromCents(pastDueAmtUsd), 'USD') + ' overdue';
+
+        // Matching Claims KPI
+        document.getElementById('kpiMatchingOpen').textContent = fmtMoney(fromCents(matchingOpenUsd), 'USD');
+        document.getElementById('kpiMatchingDesc').textContent = matchingOpenUsd > 0
+          ? 'Meridian Cloud Q4 batch awaiting employee match verification'
+          : 'All corporate matching claims settled';
+        document.getElementById('kpiMatchingTotalTag').textContent = fmtMoney(fromCents(matchingTotalUsd), 'USD') + ' claimed';
+
+        // Render Churn Intervention Ribbon
+        renderChurnRibbon(pastDueList);
+      }
+
+      function renderChurnRibbon(pastDueList) {
+        var ribbon = document.getElementById('churnRibbon');
+        var titleEl = document.getElementById('churnRibbonTitle');
+        var metaEl = document.getElementById('churnRibbonMeta');
+        var actionsEl = document.getElementById('churnRibbonActions');
+
+        if (!pastDueList.length) {
+          ribbon.className = 'churn-ribbon healthy';
+          titleEl.textContent = '100% Pledge & Sustainer Health — Zero Past-Due Installments';
+          metaEl.textContent = 'All recurring FinSubscriptions and multi-year pledge schedules are current with zero dunning alerts.';
+          actionsEl.innerHTML = '<button type="button" class="btn sm" id="btnRibbonRunForecast">Review Cash-Flow Horizon</button>';
+          var btnF = document.getElementById('btnRibbonRunForecast');
+          if (btnF) {
+            btnF.addEventListener('click', function () {
+              state.forecastExpanded = true;
+              renderForecast();
+            });
+          }
+          return;
+        }
+
+        ribbon.className = 'churn-ribbon';
+        var summaries = pastDueList.map(function (p) {
+          var donor = state.donorById[p.donorId];
+          var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+          var reason = sub && sub.state === 'DUNNING_CARD_EXPIRING' ? 'Card expiring (DUNNING_CARD_EXPIRING)' : 'Past-due installment';
+          return p.pledgeNumber + ' (' + displayDonorName(donor) + ' — ' + reason + ')';
+        });
+
+        titleEl.textContent = pastDueList.length + ' Proactive Churn & Past-Due Alerts Requiring Intervention';
+        metaEl.textContent = summaries.join('  ·  ');
+
+        actionsEl.innerHTML = pastDueList.map(function (p) {
+          var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+          var label = sub && sub.state === 'DUNNING_CARD_EXPIRING'
+            ? 'Inspect ' + esc(p.pledgeNumber) + ' (Card Dunning)'
+            : 'Inspect ' + esc(p.pledgeNumber) + ' (Overdue)';
+          return '<button type="button" class="btn sm rose-outline" data-focus-pledge="' + esc(p.id) + '">' + label + '</button>';
+        }).join('');
+
+        actionsEl.querySelectorAll('[data-focus-pledge]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-focus-pledge');
+            state.selectedPledgeId = id;
+            state.activeTab = 'ALL';
+            renderAll();
+          });
+        });
+      }
+
+      /* =====================================================================
+       * Render Inline SVG Cash-Flow Horizon & Fund Receivables Breakdown
+       * ===================================================================== */
+      function renderForecast() {
+        var body = document.getElementById('forecastBody');
+        var toggleLbl = document.getElementById('forecastToggleLabel');
+        if (state.forecastExpanded) {
+          body.classList.remove('collapsed');
+          if (toggleLbl) toggleLbl.textContent = 'Hide Cash-Flow Runway';
+        } else {
+          body.classList.add('collapsed');
+          if (toggleLbl) toggleLbl.textContent = 'Show Cash-Flow Runway';
+          return;
+        }
+
+        // Group upcoming & past-due installments into 5 clean timeline buckets
+        var buckets = [
+          { key: 'PAST_DUE', label: 'Past Due', fixed: 0, sustainer: 0, matching: 0, pastDue: 0 },
+          { key: 'JAN_27', label: 'Jan 2027', fixed: 0, sustainer: 0, matching: 0, pastDue: 0 },
+          { key: 'Q1_27', label: 'Feb–Mar 27', fixed: 0, sustainer: 0, matching: 0, pastDue: 0 },
+          { key: 'Q2_Q3_27', label: 'Q2–Q3 27', fixed: 0, sustainer: 0, matching: 0, pastDue: 0 },
+          { key: 'Q4_27', label: 'Q4 2027', fixed: 0, sustainer: 0, matching: 0, pastDue: 0 }
+        ];
+
+        var fundTotals = {};
+        var totalOpenUsd = 0;
+
+        state.pledges.forEach(function (p) {
+          var rem = fromCents(toCents(p.remainingBalanceAmount));
+          if (rem > 0 && p.currencyCode !== 'GBP') {
+            totalOpenUsd += rem;
+            fundTotals[p.restrictedFundId] = (fundTotals[p.restrictedFundId] || 0) + rem;
+          }
+
+          var insts = normalizeInstallments(p.installmentsJson);
+          insts.forEach(function (inst) {
+            if (inst.status === 'PAID' || inst.status === 'WRITTEN_OFF') return;
+            var amt = fromCents(toCents(inst.amount));
+            var b = buckets[1];
+            if (inst.status === 'PAST_DUE') {
+              b = buckets[0];
+              b.pastDue += amt;
+              return;
+            }
+            var d = String(inst.dueDate || '');
+            if (d.indexOf('2027-01') === 0) b = buckets[1];
+            else if (d.indexOf('2027-02') === 0 || d.indexOf('2027-03') === 0) b = buckets[2];
+            else if (d >= '2027-04-01' && d <= '2027-09-30') b = buckets[3];
+            else b = buckets[4];
+
+            if (p.commitmentType === 'SUSTAINER_RECURRING') b.sustainer += amt;
+            else if (p.commitmentType === 'MATCHING_CLAIM') b.matching += amt;
+            else b.fixed += amt;
+          });
+
+          // Project monthly recurring sustainers across Feb-Mar & Q2-Q3 2027 for realistic runway
+          if (p.commitmentType === 'SUSTAINER_RECURRING' && p.status !== 'CANCELLED' && p.currencyCode === 'USD') {
+            var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+            var mrr = sub ? Number(sub.mrrAmount || 0) : 0;
+            if (mrr > 0) {
+              buckets[2].sustainer += mrr * 2;
+              buckets[3].sustainer += mrr * 6;
+              buckets[4].sustainer += mrr * 3;
+            }
+          }
+        });
+
+        // Build clean horizontal-scaled or log-friendly bar SVG so both $5k overdue and $125k grant tranche read clearly
+        var maxVal = 1000;
+        buckets.forEach(function (b) {
+          var sum = b.fixed + b.sustainer + b.matching + b.pastDue;
+          if (sum > maxVal) maxVal = sum;
+        });
+
+        var svgW = 640, svgH = 166, padL = 56, padR = 16, padT = 18, padB = 30;
+        var chartW = svgW - padL - padR;
+        var chartH = svgH - padT - padB;
+        var colW = chartW / buckets.length;
+        var barW = Math.min(54, colW * 0.52);
+
+        function scaleH(val) {
+          if (val <= 0) return 0;
+          // Square-root perceptual scale so $1k–$5k sustainer/overdue bars stay legible beside $125k multi-year grant
+          return Math.max(8, (Math.sqrt(val) / Math.sqrt(maxVal)) * (chartH - 6));
+        }
+
+        var barsSvg = '';
+        // Grid lines
+        [0, 0.35, 0.7, 1].forEach(function (ratio) {
+          var y = padT + chartH - ratio * chartH;
+          barsSvg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (svgW - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e9ecf3" stroke-dasharray="3,3" />';
+        });
+
+        buckets.forEach(function (b, idx) {
+          var total = b.fixed + b.sustainer + b.matching + b.pastDue;
+          var x = padL + idx * colW + (colW - barW) / 2;
+          var totalH = scaleH(total);
+          var curY = padT + chartH;
+
+          var segs = [
+            { val: b.pastDue, color: '#e11d48', label: 'Past-Due' },
+            { val: b.fixed, color: '#6854df', label: 'Multi-Year' },
+            { val: b.sustainer, color: '#10b981', label: 'Sustainer' },
+            { val: b.matching, color: '#0f766e', label: 'Matching' }
+          ];
+
+          segs.forEach(function (s) {
+            if (s.val <= 0 || total <= 0) return;
+            var h = Math.max(4, (s.val / total) * totalH);
+            curY -= h;
+            barsSvg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + s.color + '"><title>' + esc(b.label + ' · ' + s.label + ': ' + fmtMoney(s.val, 'USD')) + '</title></rect>';
+          });
+
+          var valLabel = total >= 1000 ? '$' + (total / 1000).toFixed(total >= 10000 ? 0 : 1) + 'k' : fmtMoney(total, 'USD');
+          barsSvg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + Math.max(12, curY - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#172137">' + esc(valLabel) + '</text>';
+          barsSvg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (svgH - 10) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#6e798f">' + esc(b.label) + '</text>';
+        });
+
+        document.getElementById('forecastSvgContainer').innerHTML =
+          '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="' + svgH + '" role="img" aria-label="Projected pledge and sustainer cash-flow horizon">' +
+          '<text x="8" y="24" font-size="10" font-weight="600" fill="#6e798f">Scale</text>' +
+          '<text x="8" y="37" font-size="9.5" fill="#6e798f">(√USD)</text>' +
+          barsSvg +
+          '</svg>';
+
+        // Right side: Outstanding Receivables by Restricted Fund
+        var fundEntries = Object.keys(fundTotals).map(function (fid) {
+          return { fund: state.fundById[fid], amount: fundTotals[fid] };
+        }).sort(function (a, b) { return b.amount - a.amount; });
+
+        var listEl = document.getElementById('fundReceivableList');
+        if (!fundEntries.length) {
+          listEl.innerHTML = '<div style="font-size:12px;color:var(--muted);">No open USD receivables by fund.</div>';
+          return;
+        }
+
+        listEl.innerHTML = fundEntries.slice(0, 4).map(function (entry) {
+          var f = entry.fund || { fundCode: 'FND', name: 'Designated Fund' };
+          var pct = totalOpenUsd > 0 ? (entry.amount / totalOpenUsd) * 100 : 0;
+          return '<div class="fund-rec-row">' +
+            '<div class="fund-rec-top">' +
+            '<span class="mono" style="font-weight:700;color:var(--primary);font-size:11px;">' + esc(f.fundCode) + '</span>' +
+            '<span class="tabular" style="font-weight:700;color:var(--ink);">' + esc(fmtMoney(entry.amount, 'USD')) + '</span>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(f.name) + '</div>' +
+            '<div class="fund-rec-bar"><div class="fund-rec-fill" style="width:' + Math.max(pct, 3).toFixed(1) + '%;"></div></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      /* =====================================================================
+       * Render Left Pane: Tabs, Active Filter Tags & Commitment Queue
+       * ===================================================================== */
+      function renderQueue() {
+        var counts = { ALL: state.pledges.length, FIXED_MULTI_YEAR_PLEDGE: 0, SUSTAINER_RECURRING: 0, MATCHING_CLAIM: 0, PAST_DUE: 0 };
+        state.pledges.forEach(function (p) {
+          if (counts[p.commitmentType] != null) counts[p.commitmentType]++;
+          var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+          if (p.status === 'PAST_DUE' || (sub && (sub.status === 'PAST_DUE' || sub.state === 'DUNNING_CARD_EXPIRING'))) {
+            counts.PAST_DUE++;
+          }
+        });
+
+        document.getElementById('cntAll').textContent = String(counts.ALL);
+        document.getElementById('cntFixed').textContent = String(counts.FIXED_MULTI_YEAR_PLEDGE);
+        document.getElementById('cntSustainer').textContent = String(counts.SUSTAINER_RECURRING);
+        document.getElementById('cntMatching').textContent = String(counts.MATCHING_CLAIM);
+        document.getElementById('cntPastDue').textContent = String(counts.PAST_DUE);
+
+        document.querySelectorAll('#queueTabs .seg-tab').forEach(function (btn) {
+          var isAct = btn.getAttribute('data-tab') === state.activeTab;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        renderActiveFilterTags();
+
+        var filtered = getFilteredPledges();
+        var listEl = document.getElementById('queueList');
+
+        if (!filtered.length) {
+          if (state.activeTab === 'PAST_DUE' && !state.search && state.fundFilter === 'ALL') {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<div class="empty-icon" style="background:var(--emerald-soft);color:var(--emerald);border-color:var(--emerald-border);">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '</div>' +
+              '<div class="empty-title">Zero past-due installments</div>' +
+              '<div class="empty-desc">100% pledge &amp; sustainer health across all schedules and recurring FinSubscriptions.</div>' +
+              '<button type="button" class="btn sm" id="btnResetQueueEmpty">View All Commitments</button>' +
+              '</div>';
+          } else {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<div class="empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>' +
+              '<div class="empty-title">No commitments match your filters</div>' +
+              '<div class="empty-desc">Adjust your search term, fund designation, or commitment tab to see schedules.</div>' +
+              '<button type="button" class="btn sm" id="btnResetQueueEmpty">Clear all filters</button>' +
+              '</div>';
+          }
+          var resetBtn = document.getElementById('btnResetQueueEmpty');
+          if (resetBtn) resetBtn.addEventListener('click', clearAllFilters);
+          return;
+        }
+
+        // Ensure selected item is visible or preserve selection
+        if (!filtered.some(function (p) { return p.id === state.selectedPledgeId; })) {
+          state.selectedPledgeId = filtered[0].id;
+        }
+
+        listEl.innerHTML = filtered.map(function (p) {
+          var donor = state.donorById[p.donorId];
+          var fund = state.fundById[p.restrictedFundId];
+          var sub = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+          var totalC = toCents(p.totalPledgedAmount);
+          var paidC = toCents(p.paidToDateAmount);
+          var woC = toCents(p.writtenOffAmount);
+          var paidPct = totalC > 0 ? Math.min(100, (paidC / totalC) * 100) : 0;
+          var woPct = totalC > 0 ? Math.min(100 - paidPct, (woC / totalC) * 100) : 0;
+          var isSelected = p.id === state.selectedPledgeId;
+          var isPastDue = p.status === 'PAST_DUE' || (sub && sub.state === 'DUNNING_CARD_EXPIRING');
+
+          return '<button type="button" class="queue-item' + (isSelected ? ' selected' : '') + (isPastDue ? ' is-past-due' : '') + '" data-select-pledge="' + esc(p.id) + '" role="option" aria-selected="' + (isSelected ? 'true' : 'false') + '">' +
+            '<div class="qi-top">' +
+              '<div class="qi-code-wrap">' +
+                '<span class="qi-code">' + esc(p.pledgeNumber) + '</span>' +
+                '<span class="tag ' + commitmentTypeTagClass(p.commitmentType) + '">' + esc(commitmentTypeLabel(p.commitmentType)) + '</span>' +
+              '</div>' +
+              statusTagHtml(p, sub) +
+            '</div>' +
+            '<div class="qi-donor">' + esc(displayDonorName(donor)) + (donor && donor.isAnonymousDefault ? ' <span class="tag tag-neutral" style="font-size:10px;padding:1px 5px;">Anon</span>' : '') + '</div>' +
+            '<div class="qi-meta">' +
+              '<span>' + esc(fund ? fund.fundCode : 'Unassigned Fund') + ' · ' + esc(p.installmentFrequency) + '</span>' +
+              '<span class="tabular">' + (p.nextInstallmentDueDate ? 'Next ' + fmtDate(p.nextInstallmentDueDate) : 'Closed') + '</span>' +
+            '</div>' +
+            '<div class="qi-balance-row">' +
+              '<span class="qi-remaining tabular">' + esc(fmtMoney(p.remainingBalanceAmount, p.currencyCode)) + ' <span style="font-size:11px;font-weight:500;color:var(--muted);">rem.</span></span>' +
+              '<span class="qi-pct tabular">' + paidPct.toFixed(0) + '% of ' + esc(fmtMoney(p.totalPledgedAmount, p.currencyCode)) + '</span>' +
+            '</div>' +
+            '<div class="mini-progress-track">' +
+              '<div class="mini-progress-paid" style="width:' + paidPct.toFixed(1) + '%"></div>' +
+              (woPct > 0 ? '<div class="mini-progress-wo" style="width:' + woPct.toFixed(1) + '%"></div>' : '') +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-select-pledge]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedPledgeId = btn.getAttribute('data-select-pledge');
+            renderQueue();
+            renderInspector();
+          });
+        });
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.activeTab !== 'ALL') {
+          var tabLabel = state.activeTab === 'PAST_DUE' ? 'Past-Due / Risk' : commitmentTypeLabel(state.activeTab);
+          chips.push('<span class="filter-chip">Category: ' + esc(tabLabel) + ' <button type="button" data-remove-filter="tab" aria-label="Remove category filter">&times;</button></span>');
+        }
+        if (state.fundFilter !== 'ALL') {
+          var f = state.fundById[state.fundFilter];
+          chips.push('<span class="filter-chip">Fund: ' + esc(f ? f.fundCode : state.fundFilter) + ' <button type="button" data-remove-filter="fund" aria-label="Remove fund filter">&times;</button></span>');
+        }
+        if (state.search.trim()) {
+          chips.push('<span class="filter-chip">Search: &ldquo;' + esc(state.search.trim()) + '&rdquo; <button type="button" data-remove-filter="search" aria-label="Remove search filter">&times;</button></span>');
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = chips.join('') + '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+
+        bar.querySelectorAll('[data-remove-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var k = btn.getAttribute('data-remove-filter');
+            if (k === 'tab') state.activeTab = 'ALL';
+            if (k === 'fund') {
+              state.fundFilter = 'ALL';
+              document.getElementById('fundFilterSelect').value = 'ALL';
+            }
+            if (k === 'search') {
+              state.search = '';
+              document.getElementById('searchInput').value = '';
+            }
+            renderQueue();
+            renderInspector();
+          });
+        });
+
+        var clearBtn = document.getElementById('btnClearAllFilters');
+        if (clearBtn) clearBtn.addEventListener('click', clearAllFilters);
+      }
+
+      function clearAllFilters() {
+        state.activeTab = 'ALL';
+        state.fundFilter = 'ALL';
+        state.search = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('fundFilterSelect').value = 'ALL';
+        renderQueue();
+        renderInspector();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      /* =====================================================================
+       * Render Right Pane: Rich Commitment Inspector Canvas
+       * ===================================================================== */
+      function renderInspector() {
+        var pane = document.getElementById('inspectorPane');
+        var pledge = state.pledges.find(function (p) { return p.id === state.selectedPledgeId; });
+
+        if (!pledge) {
+          pane.innerHTML =
+            '<div class="empty-state" style="margin:auto;">' +
+            '<div class="empty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>' +
+            '<div class="empty-title">Select a commitment to inspect</div>' +
+            '<div class="empty-desc">Choose any multi-year pledge, recurring sustainer, or matching-gift claim from the left queue to review installment timelines, Decimal128 balances, and governance controls.</div>' +
+            '<button type="button" class="btn primary sm" id="btnEmptyCreatePledge" style="color:#ffffff !important;">+ Create Pledge Schedule</button>' +
+            '</div>';
+          var btnC = document.getElementById('btnEmptyCreatePledge');
+          if (btnC) btnC.addEventListener('click', function () { openPledgeModal(null); });
+          return;
+        }
+
+        var donor = state.donorById[pledge.donorId];
+        var fund = state.fundById[pledge.restrictedFundId];
+        var sub = pledge.subscriptionId ? state.subById[pledge.subscriptionId] : null;
+        var installments = normalizeInstallments(pledge.installmentsJson);
+
+        // Decimal128 Conservation check
+        var totalC = toCents(pledge.totalPledgedAmount);
+        var paidC = toCents(pledge.paidToDateAmount);
+        var woC = toCents(pledge.writtenOffAmount);
+        var remC = toCents(pledge.remainingBalanceAmount);
+        var varianceC = Math.abs((paidC + woC + remC) - totalC);
+        var paidPct = totalC > 0 ? (paidC / totalC) * 100 : 0;
+        var woPct = totalC > 0 ? (woC / totalC) * 100 : 0;
+        var remPct = Math.max(0, 100 - paidPct - woPct);
+
+        var donorHref = donor ? '#/donor-detail/' + encodeURIComponent(donor.id) : '#/donors';
+        var pendingWo = state.pendingWriteOffRequests[pledge.id];
+
+        // Build conditional domain module HTML
+        var domainModuleHtml = '';
+
+        // Module A: Linked FinSubscription Sustainer Card (NFP-008 / NFP-021)
+        if (pledge.commitmentType === 'SUSTAINER_RECURRING') {
+          var isDunning = sub && (sub.state === 'DUNNING_CARD_EXPIRING' || sub.status === 'PAST_DUE');
+          var cardSent = !!state.cardUpdateSent[pledge.id];
+          domainModuleHtml +=
+            '<div class="domain-card sustainer-card' + (isDunning ? ' dunning' : '') + '">' +
+              '<div class="domain-card-head">' +
+                '<div>' +
+                  '<div class="section-label">Linked FinSubscription Recurring Engine (NFP-008)</div>' +
+                  '<h3 class="domain-card-title">' + esc(sub ? sub.planName : 'Recurring Sustainer Plan') + '</h3>' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="tag tag-neutral mono">' + esc(sub ? sub.subscriptionNumber : 'UNLINKED') + '</span>' +
+                  (isDunning
+                    ? '<span class="tag tag-rose">Churn Risk: High (86/100)</span>'
+                    : '<span class="tag tag-emerald">Churn Risk: Low (12/100)</span>') +
+                  (donor && donor.ukGiftAidActive ? '<span class="tag tag-emerald">UK Gift Aid 25% Active</span>' : '') +
+                '</div>' +
+              '</div>' +
+              (sub ? (
+                '<div class="sub-metrics-grid tabular">' +
+                  '<div class="sub-metric-box"><div class="sub-metric-k">Billing Interval</div><div class="sub-metric-v">' + esc(sub.billingInterval) + '</div></div>' +
+                  '<div class="sub-metric-box"><div class="sub-metric-k">MRR / ARR</div><div class="sub-metric-v">' + esc(fmtMoney(sub.mrrAmount, pledge.currencyCode)) + ' / ' + esc(fmtMoney(sub.arrAmount, pledge.currencyCode)) + '</div></div>' +
+                  '<div class="sub-metric-box"><div class="sub-metric-k">Current Period</div><div class="sub-metric-v">' + fmtDate(sub.currentPeriodStart) + ' – ' + fmtDate(sub.currentPeriodEnd) + '</div></div>' +
+                  '<div class="sub-metric-box"><div class="sub-metric-k">Auto-Renew · State</div><div class="sub-metric-v">' + (sub.autoRenew ? 'On' : 'Off') + ' · ' + esc(sub.state || sub.status) + '</div></div>' +
+                '</div>'
+              ) : '<div style="font-size:12.5px;color:var(--muted);">No FinSubscription linked yet. Edit this commitment to attach a canonical billing subscription.</div>') +
+              (isDunning ? (
+                '<div class="dunning-box">' +
+                  '<div>' +
+                    '<div class="dunning-text">Dunning Alert: ' + esc(sub.state) + ' — Payment method expiring 12/26</div>' +
+                    '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Proactive intervention protects ' + esc(fmtMoney(sub.arrAmount, pledge.currencyCode)) + '/yr in recurring Clean Water revenue.</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn sm primary" id="btnSendCardUpdate" style="color:#ffffff !important;"' + (cardSent ? ' disabled' : '') + '>' +
+                    (cardSent ? 'Card-Update Link Sent ✓' : 'Send Secure Card-Update Link') +
+                  '</button>' +
+                '</div>'
+              ) : '') +
+            '</div>';
+        }
+
+        // Module B: Corporate Employer Matching Verification Panel (NFP-009)
+        if (pledge.commitmentType === 'MATCHING_CLAIM') {
+          var chkState = state.matchChecklistState[pledge.id] || { eligible: true, giftVerified: true, portalSubmitted: false };
+          var marcusDonor = state.donors.find(function (d) { return d.displayName === 'Marcus Okafor'; });
+          var empHref = marcusDonor ? '#/donor-detail/' + encodeURIComponent(marcusDonor.id) : '#/donors';
+          domainModuleHtml +=
+            '<div class="domain-card matching-card">' +
+              '<div class="domain-card-head">' +
+                '<div>' +
+                  '<div class="section-label">Corporate Employer Matching Verification (NFP-009)</div>' +
+                  '<h3 class="domain-card-title">1:1 Employee Match Pipeline · Quarterly Disbursement</h3>' +
+                '</div>' +
+                '<span class="tag tag-teal">Zero GL Double-Count · Employee Soft Credit</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;">' +
+                '<div>Matched Employee Soft-Credit Attribution: <a href="' + empHref + '" class="insp-donor-link" style="font-size:13px;" data-donor-nav="' + esc(marcusDonor ? marcusDonor.id : '') + '">Marcus Okafor ($2,500.00)</a> + Q4 Employee Batch</div>' +
+                '<span class="tag tag-neutral">Policy Cap: $5,000 / employee / yr</span>' +
+              '</div>' +
+              '<div class="match-checklist">' +
+                '<label class="match-check-row"><span class="match-check-left"><input type="checkbox" data-match-chk="eligible"' + (chkState.eligible ? ' checked' : '') + ' /> <span>Employer 501(c)(3) match eligibility &amp; EIN verified on CrmAccount</span></span><span class="tag tag-emerald">Verified</span></label>' +
+                '<label class="match-check-row"><span class="match-check-left"><input type="checkbox" data-match-chk="giftVerified"' + (chkState.giftVerified ? ' checked' : '') + ' /> <span>Underlying employee hard gifts settled &amp; soft credits mapped</span></span><span class="tag tag-emerald">Reconciled</span></label>' +
+                '<label class="match-check-row"><span class="match-check-left"><input type="checkbox" data-match-chk="portalSubmitted"' + (chkState.portalSubmitted ? ' checked' : '') + ' /> <span>Q4 Employee Batch ($2,500.00) confirmed in corporate disbursement portal</span></span><span class="tag ' + (chkState.portalSubmitted ? 'tag-emerald' : 'tag-amber') + '">' + (chkState.portalSubmitted ? 'Ready to Settle' : 'Pending Verification') + '</span></label>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // Module C: Approved or Pending Governed Write-Off Audit Card (NFP-007 / Journey 3)
+        if (pledge.status === 'WRITTEN_OFF' || pledge.writtenOffAmount > 0 || pendingWo) {
+          domainModuleHtml +=
+            '<div class="domain-card writeoff-card">' +
+              '<div class="domain-card-head">' +
+                '<div>' +
+                  '<div class="section-label">Governed Pledge Write-Off Audit (Home WorkItem · SHARED-06)</div>' +
+                  '<h3 class="domain-card-title">' + (pendingWo ? 'Write-Off Approval Requested — ' + esc(pendingWo.workItemRef) : 'Approved Write-Off — Home WorkItem WI-WO-2026-14') + '</h3>' +
+                '</div>' +
+                (pendingWo
+                  ? '<span class="tag tag-amber">Pending Finance Controller Sign-Off</span>'
+                  : '<span class="tag tag-neutral">Posted to GL Allowance</span>') +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--muted);">' +
+                (pendingWo
+                  ? 'Requested write-off of <strong class="tabular" style="color:var(--ink);">' + esc(fmtMoney(pendingWo.amount, pledge.currencyCode)) + '</strong> (' + esc(pendingWo.reasonCode) + '). Notes: ' + esc(pendingWo.notes)
+                  : 'Uncollectible balance of <strong class="tabular" style="color:var(--ink);">' + esc(fmtMoney(pledge.writtenOffAmount, pledge.currencyCode)) + '</strong> written off via dual-approved Home WorkItem with reversing FinJournalEntry posted to Accounts Receivable Allowance.') +
+              '</div>' +
+            '</div>';
+        }
+
+        // Installment Schedule Timeline HTML
+        var timelineHtml = installments.map(function (inst) {
+          var st = inst.status || 'SCHEDULED';
+          var cardCls = st === 'PAID' ? 'paid' : (st === 'PAST_DUE' ? 'past-due' : (st === 'WRITTEN_OFF' ? 'written-off' : ''));
+          var dotCls = st === 'PAID' ? 'paid' : (st === 'PAST_DUE' ? 'past-due' : (st === 'PENDING_VERIFICATION' ? 'pending' : (st === 'WRITTEN_OFF' ? 'written-off' : 'scheduled')));
+          var badgeHtml = '';
+          if (st === 'PAID') badgeHtml = '<span class="tag tag-emerald">Paid</span>';
+          else if (st === 'PAST_DUE') badgeHtml = '<span class="tag tag-rose">Past Due · ' + daysOverdue(inst.dueDate) + 'd</span>';
+          else if (st === 'PENDING_VERIFICATION') badgeHtml = '<span class="tag tag-amber">Pending Verification</span>';
+          else if (st === 'WRITTEN_OFF') badgeHtml = '<span class="tag tag-neutral">Written Off</span>';
+          else badgeHtml = '<span class="tag tag-primary">Scheduled</span>';
+
+          var noteHtml = '';
+          if (inst.dunningAlert) noteHtml = '<div class="inst-note rose">' + esc(inst.dunningAlert) + '</div>';
+          else if (inst.approvalNote) noteHtml = '<div class="inst-note">' + esc(inst.approvalNote) + '</div>';
+          else if (inst.matchedEmployee) noteHtml = '<div class="inst-note">Matched employee attribution: <strong>' + esc(inst.matchedEmployee) + '</strong></div>';
+
+          var actionHtml = '';
+          if (st === 'PAID' && inst.giftNumber) {
+            actionHtml = '<a href="#/gifts" data-route="gifts" class="gift-ref-link">' + esc(inst.giftNumber) + ' →</a>';
+          } else if (st === 'PAST_DUE') {
+            var remSentKey = pledge.id + ':' + inst.seq;
+            var isRemSent = !!state.sentReminders[remSentKey];
+            actionHtml =
+              '<button type="button" class="btn sm amber-outline" data-send-reminder="' + esc(inst.seq) + '"' + (isRemSent ? ' disabled' : '') + '>' + (isRemSent ? 'Reminder Sent ✓' : 'Send Reminder') + '</button>' +
+              '<button type="button" class="btn sm emerald" data-pay-seq="' + esc(inst.seq) + '" style="color:#ffffff !important;">Apply Payment</button>';
+          } else if (st === 'SCHEDULED' || st === 'PENDING_VERIFICATION') {
+            actionHtml = '<button type="button" class="btn sm" data-pay-seq="' + esc(inst.seq) + '">' + (st === 'PENDING_VERIFICATION' ? 'Verify &amp; Settle' : 'Record Payment') + '</button>';
+          }
+
+          return '<div class="inst-card ' + cardCls + '">' +
+            '<span class="inst-dot ' + dotCls + '" aria-hidden="true"></span>' +
+            '<div class="inst-main">' +
+              '<div class="inst-head-row">' +
+                '<span class="inst-seq">INST #' + esc(inst.seq) + '</span>' +
+                '<span class="inst-date tabular">' + fmtDate(inst.dueDate) + '</span>' +
+                badgeHtml +
+              '</div>' +
+              noteHtml +
+            '</div>' +
+            '<div class="inst-right">' +
+              '<span class="inst-amount tabular">' + esc(fmtMoney(inst.amount, pledge.currencyCode)) + '</span>' +
+              actionHtml +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var canRecordPayment = remC > 0 && pledge.status !== 'WRITTEN_OFF' && pledge.status !== 'CANCELLED';
+        var canWriteOff = remC > 0 && pledge.status !== 'WRITTEN_OFF' && !pendingWo;
+
+        pane.innerHTML =
+          '<div class="inspector-head">' +
+            '<div style="min-width:0;">' +
+              '<div class="insp-id-row">' +
+                '<span class="insp-code">' + esc(pledge.pledgeNumber) + '</span>' +
+                '<span class="tag ' + commitmentTypeTagClass(pledge.commitmentType) + '">' + esc(commitmentTypeLabel(pledge.commitmentType)) + '</span>' +
+                statusTagHtml(pledge, sub) +
+                (donor && donor.isAnonymousDefault ? '<span class="tag tag-neutral">' + (state.anonPreview ? 'Masked (Volunteer View)' : 'Anonymous Default · Finance Visible') + '</span>' : '') +
+              '</div>' +
+              '<a href="' + donorHref + '" class="insp-donor-link" data-donor-nav="' + esc(donor ? donor.id : '') + '">' +
+                '<span>' + esc(displayDonorName(donor)) + '</span>' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+              '</a>' +
+              '<div class="insp-submeta">' +
+                '<a href="#/restricted-funds" data-route="restricted-funds" class="fund-link-pill">' +
+                  '<span class="mono">' + esc(fund ? fund.fundCode : 'FND') + '</span>' +
+                  '<span>' + esc(fund ? fund.name : 'Unassigned Fund') + '</span>' +
+                '</a>' +
+                '<span>Pledged ' + fmtDate(pledge.pledgedAt) + '</span>' +
+                '<span>·</span>' +
+                '<span>Frequency: <strong>' + esc(pledge.installmentFrequency) + '</strong></span>' +
+                (donor && donor.assignedGiftOfficerName ? '<span>·</span><span>Officer: ' + esc(donor.assignedGiftOfficerName) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="insp-head-actions">' +
+              '<button type="button" class="btn sm" id="btnEditSelectedPledge">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
+                '<span>Edit</span>' +
+              '</button>' +
+              '<button type="button" class="btn sm icon-only danger-ghost" id="btnDeleteSelectedPledge" title="Delete" aria-label="Delete">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="inspector-body">' +
+            // Accounting Conservation Card
+            '<div class="conservation-card">' +
+              '<div class="section-eyebrow-row">' +
+                '<span class="section-label">Decimal128 Accounting Conservation Ledger</span>' +
+                '<span class="tag ' + (varianceC === 0 ? 'tag-emerald' : 'tag-rose') + ' tabular">' + (varianceC === 0 ? 'Balanced · $0.00 Variance' : 'Variance Detected') + '</span>' +
+              '</div>' +
+              '<div class="balance-grid tabular">' +
+                '<div class="balance-cell"><div class="balance-cell-lbl">Total Pledged</div><div class="balance-cell-val">' + esc(fmtMoney(pledge.totalPledgedAmount, pledge.currencyCode)) + '</div></div>' +
+                '<div class="balance-cell"><div class="balance-cell-lbl">Paid to Date</div><div class="balance-cell-val emerald">' + esc(fmtMoney(pledge.paidToDateAmount, pledge.currencyCode)) + '</div></div>' +
+                '<div class="balance-cell"><div class="balance-cell-lbl">Written Off</div><div class="balance-cell-val' + (woC > 0 ? ' rose' : '') + '">' + esc(fmtMoney(pledge.writtenOffAmount, pledge.currencyCode)) + '</div></div>' +
+                '<div class="balance-cell"><div class="balance-cell-lbl">Remaining Balance</div><div class="balance-cell-val primary">' + esc(fmtMoney(pledge.remainingBalanceAmount, pledge.currencyCode)) + '</div></div>' +
+              '</div>' +
+              '<div class="conservation-visual">' +
+                '<div class="conservation-big-track">' +
+                  '<div class="conservation-seg-paid" style="width:' + paidPct.toFixed(1) + '%" title="Paid"></div>' +
+                  (woPct > 0 ? '<div class="conservation-seg-wo" style="width:' + woPct.toFixed(1) + '%" title="Written Off"></div>' : '') +
+                  '<div class="conservation-seg-rem" style="width:' + remPct.toFixed(1) + '%" title="Remaining"></div>' +
+                '</div>' +
+                '<div class="conservation-equation tabular">' +
+                  '<span>Paid (' + esc(fmtMoney(pledge.paidToDateAmount, pledge.currencyCode)) + ') + Written-Off (' + esc(fmtMoney(pledge.writtenOffAmount, pledge.currencyCode)) + ') + Remaining (' + esc(fmtMoney(pledge.remainingBalanceAmount, pledge.currencyCode)) + ') == Total (' + esc(fmtMoney(pledge.totalPledgedAmount, pledge.currencyCode)) + ')</span>' +
+                  '<span>' + paidPct.toFixed(1) + '% fulfilled</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            domainModuleHtml +
+
+            // Installment Schedule Timeline
+            '<div class="timeline-section">' +
+              '<div class="section-eyebrow-row">' +
+                '<span class="section-label">Installment Schedule Timeline (' + installments.length + ' Tranches)</span>' +
+                '<span class="tag tag-neutral tabular">' + (pledge.nextInstallmentDueDate ? 'Next Due: ' + fmtDate(pledge.nextInstallmentDueDate) : 'No Remaining Due Dates') + '</span>' +
+              '</div>' +
+              '<div class="timeline-list">' + (timelineHtml || '<div style="font-size:12.5px;color:var(--muted);">No installment tranches defined.</div>') + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="inspector-footer">' +
+            '<div class="footer-governance-note">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+              '<span>GL Dimension: <strong class="mono">' + esc(fund ? fund.revenueGlAccountCode || fund.fundCode : '4010-UNRESTR') + '</strong> · Concurrency v' + esc(pledge.version || 1) + '</span>' +
+            '</div>' +
+            '<div class="footer-cta-group">' +
+              '<button type="button" class="btn sm ai-btn" id="btnDraftPledgeReminder">Draft Stewardship Note</button>' +
+              '<button type="button" class="btn sm rose-outline" id="btnRequestWriteOff"' + (canWriteOff ? '' : ' disabled') + '>Request Write-Off (WorkItem)</button>' +
+              '<button type="button" class="btn sm primary" id="btnRecordInstallment" style="color:#ffffff !important;"' + (canRecordPayment ? '' : ' disabled') + '>Record Installment Payment</button>' +
+            '</div>' +
+          '</div>';
+
+        wireInspectorEvents(pledge);
+      }
+
+      function wireInspectorEvents(pledge) {
+        var pane = document.getElementById('inspectorPane');
+        pane.querySelectorAll('[data-donor-nav]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var did = a.getAttribute('data-donor-nav');
+            if (did) {
+              e.preventDefault();
+              navigateRoute('donor-detail', did);
+            }
+          });
+        });
+
+        pane.querySelectorAll('[data-route]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateRoute(a.getAttribute('data-route'));
+          });
+        });
+
+        var btnEdit = document.getElementById('btnEditSelectedPledge');
+        if (btnEdit) btnEdit.addEventListener('click', function () { openPledgeModal(pledge.id); });
+
+        var btnDel = document.getElementById('btnDeleteSelectedPledge');
+        if (btnDel) btnDel.addEventListener('click', function () { openDeleteConfirm(pledge); });
+
+        var btnPay = document.getElementById('btnRecordInstallment');
+        if (btnPay) btnPay.addEventListener('click', function () { openPaymentModal(pledge, null); });
+
+        var btnWo = document.getElementById('btnRequestWriteOff');
+        if (btnWo) btnWo.addEventListener('click', function () { openWriteOffModal(pledge); });
+
+        var btnDraft = document.getElementById('btnDraftPledgeReminder');
+        if (btnDraft) {
+          btnDraft.addEventListener('click', function () {
+            openCopilotDrawer();
+            runCopilotQuery('Draft a stewardship update and installment reminder for ' + pledge.pledgeNumber);
+          });
+        }
+
+        var btnCard = document.getElementById('btnSendCardUpdate');
+        if (btnCard) {
+          btnCard.addEventListener('click', function () {
+            state.cardUpdateSent[pledge.id] = true;
+            toast('Secure FinSubscription card-update portal link queued for ' + displayDonorName(state.donorById[pledge.donorId]), 'success');
+            renderInspector();
+          });
+        }
+
+        pane.querySelectorAll('[data-match-chk]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            var key = cb.getAttribute('data-match-chk');
+            var cur = state.matchChecklistState[pledge.id] || { eligible: true, giftVerified: true, portalSubmitted: false };
+            cur[key] = cb.checked;
+            state.matchChecklistState[pledge.id] = cur;
+            toast('Employer matching verification checklist updated.', 'info');
+            renderInspector();
+          });
+        });
+
+        pane.querySelectorAll('[data-send-reminder]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var seq = btn.getAttribute('data-send-reminder');
+            state.sentReminders[pledge.id + ':' + seq] = true;
+            toast('Installment #' + seq + ' gentle stewardship reminder queued via pledgeInstallmentAndWriteOffWorkflow.', 'success');
+            renderInspector();
+          });
+        });
+
+        pane.querySelectorAll('[data-pay-seq]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var seq = parseInt(btn.getAttribute('data-pay-seq'), 10);
+            openPaymentModal(pledge, seq);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHealthMetrics();
+        renderForecast();
+        renderQueue();
+        renderInspector();
+      }
+
+      /* =====================================================================
+       * Modal 1: Create / Edit Pledge Schedule + Live Installment Preview
+       * ===================================================================== */
+      function buildSchedulePreview(totalAmt, startIso, freq, count) {
+        var totalC = toCents(totalAmt);
+        var n = Math.max(1, Math.min(24, parseInt(count, 10) || 1));
+        var baseC = Math.floor(totalC / n);
+        var remC = totalC - baseC * n;
+        var baseDate = startIso ? new Date(startIso + 'T12:00:00Z') : new Date('2026-12-14T12:00:00Z');
+        if (isNaN(baseDate.getTime())) baseDate = new Date('2026-12-14T12:00:00Z');
+
+        var stepMonths = freq === 'MONTHLY' ? 1 : (freq === 'QUARTERLY' ? 3 : (freq === 'SEMI_ANNUAL' ? 6 : 12));
+        var list = [];
+        for (var i = 0; i < n; i++) {
+          var d = new Date(baseDate.getTime());
+          d.setUTCMonth(d.getUTCMonth() + i * stepMonths);
+          var iso = d.toISOString().slice(0, 10);
+          var amtC = baseC + (i === n - 1 ? remC : 0);
+          list.push({ seq: i + 1, dueDate: iso, amount: fromCents(amtC), status: 'SCHEDULED', giftNumber: null });
+        }
+        return list;
+      }
+
+      function updatePledgePreview() {
+        var total = Number(document.getElementById('fldTotalAmount').value || 0);
+        var cur = document.getElementById('fldCurrency').value || 'USD';
+        var start = document.getElementById('fldPledgedAt').value;
+        var freq = document.getElementById('fldFrequency').value;
+        var count = document.getElementById('fldInstallmentCount').value;
+
+        var rows = buildSchedulePreview(total, start, freq, count);
+        var sumC = rows.reduce(function (acc, r) { return acc + toCents(r.amount); }, 0);
+        var exact = sumC === toCents(total) && total > 0;
+
+        var badge = document.getElementById('previewBalanceCheck');
+        badge.textContent = exact ? 'Exact Cent Match' : 'Enter Amount';
+        badge.className = 'tag ' + (exact ? 'tag-emerald' : 'tag-amber') + ' tabular';
+
+        document.getElementById('previewSummaryLine').textContent =
+          rows.length + ' ' + freq.toLowerCase().replace('_', '-') + ' installments · Total ' + fmtMoney(total, cur);
+
+        document.getElementById('previewInstList').innerHTML = rows.map(function (r) {
+          return '<div class="preview-inst-row tabular">' +
+            '<span><strong class="mono" style="color:var(--primary);">#' + r.seq + '</strong> · ' + fmtDate(r.dueDate) + '</span>' +
+            '<strong>' + esc(fmtMoney(r.amount, cur)) + '</strong>' +
+            '</div>';
+        }).join('');
+
+        document.getElementById('previewConservationLine').textContent =
+          'Conservation: Paid ' + fmtMoney(0, cur) + ' + Written Off ' + fmtMoney(0, cur) + ' + Remaining ' + fmtMoney(total, cur) + ' == Total ' + fmtMoney(total, cur);
+      }
+
+      function openPledgeModal(editId) {
+        state.editingPledgeId = editId || null;
+        var modal = document.getElementById('pledgeModal');
+        var errEl = document.getElementById('pledgeFormError');
+        errEl.classList.remove('visible');
+
+        var donorSel = document.getElementById('fldDonorId');
+        donorSel.innerHTML = state.donors.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.displayName) + ' (' + esc(d.constituentCode) + ')</option>';
+        }).join('');
+
+        var fundSel = document.getElementById('fldFundId');
+        fundSel.innerHTML = state.funds.map(function (f) {
+          return '<option value="' + esc(f.id) + '">' + esc(f.fundCode) + ' · ' + esc(f.name) + '</option>';
+        }).join('');
+
+        var subSel = document.getElementById('fldSubscriptionId');
+        subSel.innerHTML = '<option value="">— Create / Link Later —</option>' +
+          state.subscriptions.map(function (s) {
+            return '<option value="' + esc(s.id) + '">' + esc(s.subscriptionNumber) + ' · ' + esc(s.planName) + '</option>';
+          }).join('');
+
+        var existing = editId ? state.pledges.find(function (p) { return p.id === editId; }) : null;
+        if (existing) {
+          document.getElementById('pledgeModalTitle').textContent = 'Edit Pledge Schedule · ' + existing.pledgeNumber;
+          document.getElementById('pledgeModalSub').textContent = 'Update commitment designation, frequency, or linked FinSubscription.';
+          setSelectedCommitmentType(existing.commitmentType);
+          donorSel.value = existing.donorId;
+          fundSel.value = existing.restrictedFundId;
+          document.getElementById('fldTotalAmount').value = existing.totalPledgedAmount;
+          document.getElementById('fldCurrency').value = existing.currencyCode || 'USD';
+          document.getElementById('fldPledgedAt').value = existing.pledgedAt || '2026-12-14';
+          document.getElementById('fldFrequency').value = existing.installmentFrequency || 'ANNUAL';
+          document.getElementById('fldInstallmentCount').value = Math.max(1, normalizeInstallments(existing.installmentsJson).length);
+          subSel.value = existing.subscriptionId || '';
+          var dObj = state.donorById[existing.donorId];
+          document.getElementById('fldStewardshipPhone').value = dObj ? (dObj.stewardshipPhone || '') : '';
+        } else {
+          document.getElementById('pledgeModalTitle').textContent = 'Create Pledge Schedule';
+          document.getElementById('pledgeModalSub').textContent = 'Configure commitment terms and preview exact Decimal128 cent-balanced installments.';
+          setSelectedCommitmentType('FIXED_MULTI_YEAR_PLEDGE');
+          document.getElementById('fldTotalAmount').value = '12000';
+          document.getElementById('fldCurrency').value = 'USD';
+          document.getElementById('fldPledgedAt').value = '2026-12-14';
+          document.getElementById('fldFrequency').value = 'QUARTERLY';
+          document.getElementById('fldInstallmentCount').value = '4';
+          subSel.value = '';
+          var firstDonor = state.donors[0];
+          if (firstDonor) {
+            donorSel.value = firstDonor.id;
+            document.getElementById('fldStewardshipPhone').value = firstDonor.stewardshipPhone || '';
+          }
+        }
+
+        updatePledgePreview();
+        modal.classList.add('open');
+      }
+
+      function setSelectedCommitmentType(ctype) {
+        document.getElementById('fldCommitmentType').value = ctype;
+        document.querySelectorAll('#commitmentTypeCards .type-card-btn').forEach(function (b) {
+          b.classList.toggle('selected', b.getAttribute('data-ctype') === ctype);
+        });
+        document.getElementById('subscriptionFieldWrap').style.display = ctype === 'SUSTAINER_RECURRING' ? 'flex' : 'none';
+      }
+
+      /* =====================================================================
+       * Modal 2: Record Installment Payment
+       * ===================================================================== */
+      function openPaymentModal(pledge, seqNum) {
+        state.paymentTargetSeq = seqNum;
+        var donor = state.donorById[pledge.donorId];
+        var fund = state.fundById[pledge.restrictedFundId];
+        var insts = normalizeInstallments(pledge.installmentsJson);
+        var targetInst = seqNum
+          ? insts.find(function (i) { return Number(i.seq) === Number(seqNum); })
+          : insts.find(function (i) { return i.status === 'PAST_DUE' || i.status === 'SCHEDULED' || i.status === 'PENDING_VERIFICATION'; });
+
+        var defaultAmt = targetInst ? targetInst.amount : pledge.remainingBalanceAmount;
+        if (toCents(defaultAmt) > toCents(pledge.remainingBalanceAmount)) {
+          defaultAmt = pledge.remainingBalanceAmount;
+        }
+
+        document.getElementById('paymentFormError').classList.remove('visible');
+        document.getElementById('paymentModalTitle').textContent = 'Record Payment · ' + pledge.pledgeNumber;
+        document.getElementById('paymentModalSub').textContent = 'Applies installment credit to ' + displayDonorName(donor) + ' and updates Decimal128 balance.';
+        document.getElementById('paymentContextBox').innerHTML =
+          '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;">' +
+            '<span><strong>' + esc(displayDonorName(donor)) + '</strong> · ' + esc(fund ? fund.fundCode : '') + '</span>' +
+            '<span class="tabular">Remaining: <strong>' + esc(fmtMoney(pledge.remainingBalanceAmount, pledge.currencyCode)) + '</strong></span>' +
+          '</div>';
+
+        document.getElementById('payAmount').value = fromCents(toCents(defaultAmt));
+        document.getElementById('payAmount').max = fromCents(toCents(pledge.remainingBalanceAmount));
+        document.getElementById('payTender').value = pledge.commitmentType === 'MATCHING_CLAIM'
+          ? 'EMPLOYER_MATCH'
+          : (pledge.commitmentType === 'SUSTAINER_RECURRING' ? 'CARD_ACH' : 'WIRE');
+        document.getElementById('payReference').value = 'GFT-2026-0' + (4191 + Math.floor(Math.random() * 80));
+
+        updatePaymentPreview(pledge);
+        document.getElementById('paymentModal').classList.add('open');
+      }
+
+      function updatePaymentPreview(pledge) {
+        var amtC = toCents(document.getElementById('payAmount').value);
+        var remC = toCents(pledge.remainingBalanceAmount);
+        var newRemC = Math.max(0, remC - amtC);
+        var newPaidC = toCents(pledge.paidToDateAmount) + amtC;
+        var statusTxt = newRemC === 0 ? 'FULFILLED' : 'ACTIVE';
+        document.getElementById('payPostMathPreview').textContent =
+          'After payment: Paid ' + fmtMoney(fromCents(newPaidC), pledge.currencyCode) +
+          ' · Remaining ' + fmtMoney(fromCents(newRemC), pledge.currencyCode) +
+          ' · Status -> ' + statusTxt;
+      }
+
+      /* =====================================================================
+       * Modal 3: Governed Pledge Write-Off (Home WorkItem)
+       * ===================================================================== */
+      function openWriteOffModal(pledge) {
+        document.getElementById('writeOffFormError').classList.remove('visible');
+        document.getElementById('woAmount').value = fromCents(toCents(pledge.remainingBalanceAmount));
+        document.getElementById('woAmount').max = fromCents(toCents(pledge.remainingBalanceAmount));
+        document.getElementById('woNotes').value = '';
+        document.getElementById('woPostMathPreview').textContent =
+          'Target: ' + pledge.pledgeNumber + ' · Current Remaining Receivable: ' + fmtMoney(pledge.remainingBalanceAmount, pledge.currencyCode) + ' (Pending Home WorkItem approval before GL posting)';
+        document.getElementById('writeOffModal').classList.add('open');
+      }
+
+      /* =====================================================================
+       * Modal 4: Custom Delete Confirm (#rapiderConfirmOkBtn)
+       * ===================================================================== */
+      function openDeleteConfirm(pledge) {
+        state.deletingPledgeId = pledge.id;
+        var donor = state.donorById[pledge.donorId];
+        var paidWarn = toCents(pledge.paidToDateAmount) > 0
+          ? ' Note: ' + fmtMoney(pledge.paidToDateAmount, pledge.currencyCode) + ' has already been paid on this commitment; historical settled gifts remain immutable in the GL.'
+          : '';
+        document.getElementById('confirmMessage').textContent =
+          'Archive commitment ' + pledge.pledgeNumber + ' (' + displayDonorName(donor) + ')?' + paidWarn;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      /* =====================================================================
+       * Grounded Sustainer & Pledge Copilot (NFP-021 / NFP-024)
+       * ===================================================================== */
+      function openCopilotDrawer() {
+        document.getElementById('copilotDrawer').classList.add('open');
+      }
+
+      function closeCopilotDrawer() {
+        document.getElementById('copilotDrawer').classList.remove('open');
+      }
+
+      function runCopilotQuery(promptText) {
+        var thread = document.getElementById('copilotThread');
+        var uDiv = document.createElement('div');
+        uDiv.className = 'copilot-msg user';
+        uDiv.textContent = promptText;
+        thread.appendChild(uDiv);
+
+        var lower = promptText.toLowerCase();
+        var replyHtml = '';
+        var citations = [];
+
+        if (lower.indexOf('arthur') !== -1 || lower.indexOf('reminder') !== -1 || lower.indexOf('draft') !== -1) {
+          var target = state.pledges.find(function (p) { return p.pledgeNumber === 'PLG-2026-004'; }) ||
+            state.pledges.find(function (p) { return p.id === state.selectedPledgeId; });
+          var d = target ? state.donorById[target.donorId] : null;
+          var f = target ? state.fundById[target.restrictedFundId] : null;
+          replyHtml =
+            '<strong>Stewardship Reminder Draft (Human Review Required):</strong><br/>' +
+            '<em>To: ' + esc(d ? d.displayName : 'Donor') + ' (' + esc(d ? d.email : '') + ')</em><br/><br/>' +
+            '&ldquo;Dear ' + esc(d ? d.displayName : 'Friend') + ', thank you for your generous commitment (' + esc(target ? target.pledgeNumber : '') + ') supporting the ' + esc(f ? f.name : 'Clean Water Access Restricted Fund') + '. ' +
+            'Your prior contribution of ' + esc(target ? fmtMoney(target.paidToDateAmount, target.currencyCode) : '$5,000.00') + ' is already advancing rural solar filtration wells. ' +
+            'We wanted to gently check in regarding the remaining ' + esc(target ? fmtMoney(target.remainingBalanceAmount, target.currencyCode) : '$5,000.00') + ' installment scheduled for ' + esc(target ? fmtDate(target.nextInstallmentDueDate) : 'Oct 15, 2026') + '. Please let Elena Rostova know if you would prefer to adjust the schedule or give via DAF.&rdquo;';
+          if (target) citations.push({ label: target.pledgeNumber, pledgeId: target.id });
+          if (d) citations.push({ label: d.constituentCode + ' · ' + d.displayName, donorId: d.id });
+        } else if (lower.indexOf('fund') !== -1 || lower.indexOf('receivable') !== -1) {
+          var byFund = {};
+          state.pledges.forEach(function (p) {
+            var rem = fromCents(toCents(p.remainingBalanceAmount));
+            if (rem > 0 && p.currencyCode === 'USD') {
+              byFund[p.restrictedFundId] = (byFund[p.restrictedFundId] || 0) + rem;
+            }
+          });
+          var lines = Object.keys(byFund).map(function (fid) {
+            var fObj = state.fundById[fid];
+            return '• <strong>' + esc(fObj ? fObj.fundCode : fid) + '</strong> (' + esc(fObj ? fObj.name : '') + '): <span class="tabular">' + esc(fmtMoney(byFund[fid], 'USD')) + '</span>';
+          });
+          replyHtml = '<strong>Outstanding USD Pledge Receivables by Restricted Fund:</strong><br/>' + lines.join('<br/>') +
+            '<br/><br/>All balances tie to zero-variance Decimal128 conservation across ' + state.pledges.length + ' commitments.';
+        } else {
+          var atRisk = state.pledges.filter(function (p) {
+            var s = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+            return p.status === 'PAST_DUE' || (s && s.state === 'DUNNING_CARD_EXPIRING');
+          });
+          var items = atRisk.map(function (p) {
+            var dn = state.donorById[p.donorId];
+            var s = p.subscriptionId ? state.subById[p.subscriptionId] : null;
+            citations.push({ label: p.pledgeNumber, pledgeId: p.id });
+            return '• <strong>' + esc(p.pledgeNumber) + '</strong> (' + esc(displayDonorName(dn)) + '): ' +
+              esc(fmtMoney(p.remainingBalanceAmount, p.currencyCode)) + ' remaining — ' +
+              (s && s.state === 'DUNNING_CARD_EXPIRING' ? 'FinSubscription ' + esc(s.subscriptionNumber) + ' card expiring 12/26' : 'Installment overdue since ' + fmtDate(p.nextInstallmentDueDate));
+          });
+          replyHtml = '<strong>Past-Due &amp; Sustainer Churn Risk Summary (' + atRisk.length + ' Flagged):</strong><br/>' +
+            (items.length ? items.join('<br/>') : 'No commitments are currently past due or in dunning.') +
+            '<br/><br/>Recommended next step: Dispatch card-update portal link to Marcus Okafor first to preserve $2,400/yr recurring Clean Water MRR.';
+        }
+
+        var aDiv = document.createElement('div');
+        aDiv.className = 'copilot-msg assistant';
+        aDiv.innerHTML = replyHtml + (citations.length ? '<div class="citation-row">' + citations.map(function (c) {
+          if (c.pledgeId) return '<button type="button" class="citation-pill" data-cite-pledge="' + esc(c.pledgeId) + '">' + esc(c.label) + '</button>';
+          return '<button type="button" class="citation-pill" data-cite-donor="' + esc(c.donorId) + '">' + esc(c.label) + '</button>';
+        }).join('') + '</div>' : '');
+
+        aDiv.querySelectorAll('[data-cite-pledge]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.selectedPledgeId = b.getAttribute('data-cite-pledge');
+            renderAll();
+            closeCopilotDrawer();
+          });
+        });
+        aDiv.querySelectorAll('[data-cite-donor]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            navigateRoute('donor-detail', b.getAttribute('data-cite-donor'));
+          });
+        });
+
+        thread.appendChild(aDiv);
+        thread.scrollTop = thread.scrollHeight;
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'nonprofit-donor-and-fundraising-management',
+            route: 'pledges-sustainers',
+            prompt: promptText
+          });
+        }
+      }
+
+      /* =====================================================================
+       * Global Event Bindings
+       * ===================================================================== */
+      function bindEvents() {
+        // Sidebar & navigation links
+        document.querySelectorAll('.sidebar .nav-link, .hero-foot a[data-route]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var r = a.getAttribute('data-route');
+            if (r) {
+              e.preventDefault();
+              navigateRoute(r);
+            }
+          });
+        });
+
+        // Mobile sidebar drawer
+        var mobileBtn = document.getElementById('btnMobileMenu');
+        var sidebar = document.getElementById('appSidebar');
+        var shade = document.getElementById('sidebarShade');
+        if (mobileBtn) {
+          mobileBtn.addEventListener('click', function () {
+            sidebar.classList.add('open');
+            shade.classList.add('open');
+          });
+        }
+        if (shade) {
+          shade.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            shade.classList.remove('open');
+          });
+        }
+
+        // Top actions
+        document.getElementById('btnCreatePledge').addEventListener('click', function () { openPledgeModal(null); });
+        document.getElementById('btnOpenCopilot').addEventListener('click', openCopilotDrawer);
+        document.getElementById('btnCloseCopilot').addEventListener('click', closeCopilotDrawer);
+        document.getElementById('btnToggleForecast').addEventListener('click', function () {
+          state.forecastExpanded = !state.forecastExpanded;
+          renderForecast();
+        });
+
+        // KPI Quick-Filter Cards
+        document.querySelectorAll('[data-quick-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            state.activeTab = btn.getAttribute('data-quick-tab');
+            renderQueue();
+            renderInspector();
+          });
+        });
+        document.getElementById('cardFilterSustainers').addEventListener('click', function () {
+          state.activeTab = 'SUSTAINER_RECURRING';
+          renderQueue();
+          renderInspector();
+        });
+        document.getElementById('cardFilterPastDue').addEventListener('click', function () {
+          state.activeTab = 'PAST_DUE';
+          renderQueue();
+          renderInspector();
+        });
+        document.getElementById('cardFilterMatching').addEventListener('click', function () {
+          state.activeTab = 'MATCHING_CLAIM';
+          renderQueue();
+          renderInspector();
+        });
+
+        // Queue Tabs, Search, Fund Filter & Anon-Safe Toggle
+        document.querySelectorAll('#queueTabs .seg-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeTab = btn.getAttribute('data-tab');
+            renderQueue();
+            renderInspector();
+          });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.search = e.target.value;
+          renderQueue();
+          renderInspector();
+        });
+
+        document.getElementById('fundFilterSelect').addEventListener('change', function (e) {
+          state.fundFilter = e.target.value;
+          renderQueue();
+          renderInspector();
+        });
+
+        document.getElementById('chkAnonPreview').addEventListener('change', function (e) {
+          state.anonPreview = e.target.checked;
+          document.getElementById('anonPreviewLabel').classList.toggle('active', state.anonPreview);
+          renderAll();
+          toast(state.anonPreview ? 'Anonymous-safe preview active (Volunteer / Public view).' : 'Finance-authorized legal donor names restored.', 'info');
+        });
+
+        // Modal Close Buttons
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-close-modal');
+            document.getElementById(id).classList.remove('open');
+          });
+        });
+
+        // Pledge Composer Live Preview & Type Cards
+        document.querySelectorAll('#commitmentTypeCards .type-card-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setSelectedCommitmentType(btn.getAttribute('data-ctype'));
+          });
+        });
+
+        ['fldTotalAmount', 'fldCurrency', 'fldPledgedAt', 'fldFrequency', 'fldInstallmentCount'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updatePledgePreview);
+          document.getElementById(id).addEventListener('change', updatePledgePreview);
+        });
+
+        document.getElementById('fldDonorId').addEventListener('change', function (e) {
+          var d = state.donorById[e.target.value];
+          if (d) document.getElementById('fldStewardshipPhone').value = d.stewardshipPhone || '';
+        });
+
+        // Submit Create / Edit Pledge Form
+        document.getElementById('pledgeForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var errEl = document.getElementById('pledgeFormError');
+          errEl.classList.remove('visible');
+          var btn = document.getElementById('btnSavePledge');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+
+          try {
+            var ctype = document.getElementById('fldCommitmentType').value;
+            var donorId = document.getElementById('fldDonorId').value;
+            var fundId = document.getElementById('fldFundId').value;
+            var total = fromCents(toCents(document.getElementById('fldTotalAmount').value));
+            var currency = document.getElementById('fldCurrency').value;
+            var pledgedAt = document.getElementById('fldPledgedAt').value;
+            var freq = document.getElementById('fldFrequency').value;
+            var count = parseInt(document.getElementById('fldInstallmentCount').value, 10) || 1;
+            var subId = ctype === 'SUSTAINER_RECURRING' ? (document.getElementById('fldSubscriptionId').value || null) : null;
+
+            if (total <= 0) {
+              throw new Error('Total pledged amount must be greater than zero.');
+            }
+
+            if (state.editingPledgeId) {
+              var existing = state.pledges.find(function (p) { return p.id === state.editingPledgeId; });
+              if (!existing) throw new Error('Commitment not found.');
+              var minAllowed = fromCents(toCents(existing.paidToDateAmount) + toCents(existing.writtenOffAmount));
+              if (toCents(total) < toCents(minAllowed)) {
+                throw new Error('Total pledged cannot be less than already paid + written off (' + fmtMoney(minAllowed, currency) + ').');
+              }
+              var updatedRem = fromCents(toCents(total) - toCents(existing.paidToDateAmount) - toCents(existing.writtenOffAmount));
+              var patch = {
+                commitmentType: ctype,
+                donorId: donorId,
+                restrictedFundId: fundId,
+                subscriptionId: subId,
+                totalPledgedAmount: total,
+                remainingBalanceAmount: updatedRem,
+                currencyCode: currency,
+                pledgedAt: pledgedAt,
+                installmentFrequency: freq,
+                version: (existing.version || 1) + 1
+              };
+
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('IndPledgeCommitment', existing.id, patch);
+                clearSwrCache();
+              }
+              Object.assign(existing, patch);
+              toast('Updated pledge schedule ' + existing.pledgeNumber + '.', 'success');
+            } else {
+              var insts = buildSchedulePreview(total, pledgedAt, freq, count);
+              var nextNum = 'PLG-2026-0' + String(state.pledges.length + 1).padStart(2, '0');
+              var payload = {
+                pledgeNumber: nextNum,
+                commitmentType: ctype,
+                donorId: donorId,
+                restrictedFundId: fundId,
+                subscriptionId: subId,
+                writeOffWorkItemId: null,
+                pledgedAt: pledgedAt,
+                totalPledgedAmount: total,
+                paidToDateAmount: 0,
+                writtenOffAmount: 0,
+                remainingBalanceAmount: total,
+                currencyCode: currency,
+                installmentFrequency: freq,
+                nextInstallmentDueDate: insts.length ? insts[0].dueDate : pledgedAt,
+                installmentsJson: insts,
+                status: 'ACTIVE',
+                version: 1,
+                isDeleted: false
+              };
+
+              var created = Object.assign({ id: 'plg-new-' + Date.now() }, payload);
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                var res = await window.rapiderApi.create('IndPledgeCommitment', payload);
+                if (res && res.id) created = Object.assign({}, res, { installmentsJson: normalizeInstallments(res.installmentsJson) });
+                clearSwrCache();
+              }
+              state.pledges.unshift(created);
+              state.selectedPledgeId = created.id;
+              state.activeTab = 'ALL';
+              toast('Created ' + created.pledgeNumber + ' with ' + insts.length + ' balanced installments.', 'success');
+            }
+
+            document.getElementById('pledgeModal').classList.remove('open');
+            renderAll();
+          } catch (err) {
+            errEl.textContent = err && err.message ? err.message : 'Unable to save pledge schedule.';
+            errEl.classList.add('visible');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Payment Amount Live Math
+        document.getElementById('payAmount').addEventListener('input', function () {
+          var pledge = state.pledges.find(function (p) { return p.id === state.selectedPledgeId; });
+          if (pledge) updatePaymentPreview(pledge);
+        });
+
+        // Submit Installment Payment
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var errEl = document.getElementById('paymentFormError');
+          errEl.classList.remove('visible');
+          var btn = document.getElementById('btnSubmitPayment');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Recording...';
+
+          try {
+            var pledge = state.pledges.find(function (p) { return p.id === state.selectedPledgeId; });
+            if (!pledge) throw new Error('No pledge selected.');
+            var payAmtC = toCents(document.getElementById('payAmount').value);
+            var remC = toCents(pledge.remainingBalanceAmount);
+            if (payAmtC <= 0 || payAmtC > remC) {
+              throw new Error('Payment amount must be greater than $0.00 and cannot exceed remaining balance (' + fmtMoney(fromCents(remC), pledge.currencyCode) + ').');
+            }
+
+            var giftRef = document.getElementById('payReference').value;
+            var newPaidC = toCents(pledge.paidToDateAmount) + payAmtC;
+            var newRemC = remC - payAmtC;
+            var insts = normalizeInstallments(pledge.installmentsJson).map(function (i) { return Object.assign({}, i); });
+
+            var matched = false;
+            for (var i = 0; i < insts.length; i++) {
+              var isTarget = state.paymentTargetSeq
+                ? Number(insts[i].seq) === Number(state.paymentTargetSeq)
+                : (insts[i].status === 'PAST_DUE' || insts[i].status === 'SCHEDULED' || insts[i].status === 'PENDING_VERIFICATION');
+              if (isTarget && !matched) {
+                insts[i].status = 'PAID';
+                insts[i].giftNumber = giftRef;
+                matched = true;
+              }
+            }
+
+            var nextOpen = insts.find(function (x) { return x.status === 'PAST_DUE' || x.status === 'SCHEDULED' || x.status === 'PENDING_VERIFICATION'; });
+            var hasOverdue = insts.some(function (x) { return x.status === 'PAST_DUE'; });
+            var newStatus = newRemC === 0 ? 'FULFILLED' : (hasOverdue ? 'PAST_DUE' : 'ACTIVE');
+
+            var patch = {
+              paidToDateAmount: fromCents(newPaidC),
+              remainingBalanceAmount: fromCents(newRemC),
+              installmentsJson: insts,
+              nextInstallmentDueDate: nextOpen ? nextOpen.dueDate : null,
+              status: newStatus,
+              version: (pledge.version || 1) + 1
+            };
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('IndPledgeCommitment', pledge.id, patch);
+              clearSwrCache();
+            }
+
+            Object.assign(pledge, patch);
+            if (pledge.subscriptionId && state.subById[pledge.subscriptionId] && !hasOverdue) {
+              state.subById[pledge.subscriptionId].status = 'ACTIVE';
+              state.subById[pledge.subscriptionId].state = 'ACTIVE';
+            }
+
+            document.getElementById('paymentModal').classList.remove('open');
+            toast('Applied ' + fmtMoney(fromCents(payAmtC), pledge.currencyCode) + ' (' + giftRef + ') to ' + pledge.pledgeNumber + '.', 'success');
+            renderAll();
+          } catch (err) {
+            errEl.textContent = err && err.message ? err.message : 'Unable to apply payment.';
+            errEl.classList.add('visible');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Submit Governed Write-Off Home WorkItem Request
+        document.getElementById('writeOffForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var errEl = document.getElementById('writeOffFormError');
+          errEl.classList.remove('visible');
+          var btn = document.getElementById('btnSubmitWriteOff');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Submitting WorkItem...';
+
+          try {
+            var pledge = state.pledges.find(function (p) { return p.id === state.selectedPledgeId; });
+            if (!pledge) throw new Error('No pledge selected.');
+            var woC = toCents(document.getElementById('woAmount').value);
+            var remC = toCents(pledge.remainingBalanceAmount);
+            var notes = document.getElementById('woNotes').value.trim();
+            var reasonCode = document.getElementById('woReasonCode').value;
+
+            if (woC <= 0 || woC > remC) {
+              throw new Error('Write-off amount must be between $0.01 and remaining balance (' + fmtMoney(fromCents(remC), pledge.currencyCode) + ').');
+            }
+            if (notes.length < 10) {
+              throw new Error('Please enter a detailed audit justification (minimum 10 characters) for Finance Controller review.');
+            }
+
+            var wiRef = 'WI-WO-2026-' + String(15 + Object.keys(state.pendingWriteOffRequests).length);
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              await window.rapiderApi.startWorkflow('pledgeInstallmentAndWriteOffWorkflow', {
+                action: 'REQUEST_WRITE_OFF_WORK_ITEM',
+                pledgeId: pledge.id,
+                pledgeNumber: pledge.pledgeNumber,
+                writeOffAmount: fromCents(woC),
+                reasonCode: reasonCode,
+                auditJustification: notes
+              });
+            }
+
+            state.pendingWriteOffRequests[pledge.id] = {
+              workItemRef: wiRef,
+              amount: fromCents(woC),
+              reasonCode: reasonCode,
+              notes: notes
+            };
+
+            document.getElementById('writeOffModal').classList.remove('open');
+            toast('Home WorkItem ' + wiRef + ' created for Finance Controller & Development Director sign-off.', 'warning');
+            renderInspector();
+          } catch (err) {
+            errEl.textContent = err && err.message ? err.message : 'Unable to submit write-off WorkItem.';
+            errEl.classList.add('visible');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Custom Delete Confirm Action (#rapiderConfirmOkBtn)
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Deleting...';
+
+          try {
+            var id = state.deletingPledgeId;
+            var target = state.pledges.find(function (p) { return p.id === id; });
+            if (target) {
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                await window.rapiderApi.deleteById('IndPledgeCommitment', id);
+                clearSwrCache();
+              }
+              state.pledges = state.pledges.filter(function (p) { return p.id !== id; });
+              state.selectedPledgeId = state.pledges.length ? state.pledges[0].id : null;
+              toast('Archived commitment ' + target.pledgeNumber + '.', 'success');
+            }
+            document.getElementById('confirmModal').classList.remove('open');
+            renderAll();
+          } catch (err) {
+            toast('Failed to archive commitment.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        });
+
+        // Copilot Drawer Presets & Form
+        document.querySelectorAll('[data-copilot-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            runCopilotQuery(btn.textContent.trim());
+          });
+        });
+
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('copilotInput');
+          var val = input.value.trim();
+          if (!val) return;
+          input.value = '';
+          runCopilotQuery(val);
+        });
+
+        // Close modals/drawer on Escape key
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            ['pledgeModal', 'paymentModal', 'writeOffModal', 'confirmModal'].forEach(function (id) {
+              document.getElementById(id).classList.remove('open');
+            });
+            closeCopilotDrawer();
+          }
+        });
+      }
+
+      /* =====================================================================
+       * Bootstrap
+       * ===================================================================== */
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
